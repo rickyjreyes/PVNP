@@ -377,6 +377,324 @@ theorem Phibar_le {n R : ℕ} (hR : D.fR n ≤ R) : D.Phibar n R ≤ D.mg n / 2 
     _ ≤ 1 / (2 * D.md * D.L) * Real.exp (-D.mex n) := mul_le_mul_of_nonneg_right hXt (Real.exp_pos _).le
     _ = D.mg n / 2 := by unfold mg mex; field_simp
 
+/-! #### Steps, order and precision -/
+
+noncomputable def fN (n R : ℕ) : ℝ :=
+  2 * PVNP.TaylorMajorant.rate (D.K0 n + 1) (D.Om R) (|D.β| * CA D.L ^ 2) (|D.γ| * CA D.L ^ 4) + 2
+noncomputable def Zc (n : ℕ) : ℝ := 4 * (Cdet D.L D.χ * (2 * D.K0 n + 1) + 1) * D.md * D.L + 1
+/-- The number of integration steps. -/
+def Nst (n N' : ℕ) : ℕ := D.tn * (n + 1) ^ D.te * N'
+noncomputable def fq (n R N' : ℕ) : ℝ :=
+  2 * (4 * (D.K0 n + 1) * (D.Nst n N' : ℝ) * D.Zc n + D.Lp n R * D.T n + D.mex n)
+noncomputable def fa (n R N' : ℕ) : ℝ :=
+  2 * (2 * (D.Nst n N' : ℝ) * D.Wsum R * D.Zc n + D.Lp n R * D.T n + D.mex n) + D.w
+
+theorem Zc_pos (n : ℕ) : 0 < D.Zc n := by
+  have := Cdet_nonneg D.L_pos D.χ; have := D.K0_nonneg n; have := D.L_pos
+  unfold Zc; positivity
+
+theorem eps1_ge (n : ℕ) : Real.exp (-D.mex n) / D.Zc n ≤ D.eps1 n := by
+  have hZ := D.Zc_pos n
+  have hC := Cdet_nonneg D.L_pos D.χ
+  have hK := D.K0_nonneg n
+  have hL := D.L_pos
+  have hmd : (1 : ℝ) ≤ D.md := by exact_mod_cast D.hmd
+  have hm := D.mex_nonneg n
+  have he : Real.exp (-D.mex n) ≤ 1 := by rw [Real.exp_le_one_iff]; linarith
+  unfold eps1
+  refine le_min ?_ ?_
+  · rw [div_le_one hZ]
+    have : 1 ≤ D.Zc n := by unfold Zc; have := mul_nonneg (mul_nonneg (by positivity :
+        (0:ℝ) ≤ 4 * (Cdet D.L D.χ * (2 * D.K0 n + 1) + 1)) (by positivity : (0:ℝ) ≤ D.md)) hL.le; linarith
+    linarith
+  · unfold mg mex Zc
+    rw [div_div]
+    have hc : 0 < 4 * (Cdet D.L D.χ * (2 * D.K0 n + 1) + 1) * (D.md * D.L) := by positivity
+    have h4 : 4 * (Cdet D.L D.χ * (2 * D.K0 n + 1) + 1) * D.md * D.L + 1 ≥
+        D.md * D.L * (4 * (Cdet D.L D.χ * (2 * D.K0 n + 1) + 1)) := by nlinarith
+    exact div_le_div_of_nonneg_left (Real.exp_pos _).le (by positivity) h4
+
+theorem c1_of {n R N' : ℕ} (hN : D.fN n R ≤ N') :
+    D.T n / (D.Nst n N' : ℝ) * (2 * PVNP.TaylorMajorant.rate (D.K0 n + 1) (D.Om R)
+      (|D.β| * CA D.L ^ 2) (|D.γ| * CA D.L ^ 4) + 2) ≤ 1 := by
+  have htn : (0 : ℝ) < D.tn := by exact_mod_cast D.htn
+  have htd : (1 : ℝ) ≤ D.td := by exact_mod_cast D.htd
+  have hf : 0 < D.fN n R := by
+    have hΩ : 0 ≤ D.Om R := by unfold Om; positivity
+    have := rate_nonneg (K := D.K0 n + 1) hΩ
+      (by have := CA_nonneg D.L_pos; positivity : (0:ℝ) ≤ |D.β| * CA D.L ^ 2)
+      (by have := CA_nonneg D.L_pos; positivity : (0:ℝ) ≤ |D.γ| * CA D.L ^ 4)
+    unfold fN
+    linarith
+  have hN0 : (0 : ℝ) < N' := lt_of_lt_of_le hf hN
+  have e : D.T n / (D.Nst n N' : ℝ) = 1 / (D.td * N') := by
+    unfold T Nst; push_cast; field_simp
+  rw [e, one_div_mul_eq_div, div_le_one (by positivity)]
+  have : D.fN n R ≤ D.td * N' := hN.trans (by nlinarith)
+  unfold fN at this
+  linarith
+
+theorem Lp_nonneg (n R : ℕ) : 0 ≤ D.Lp n R := add_nonneg (sq_nonneg _) (LF_nonneg _ _ _ _)
+
+theorem c2_of {n R N' q : ℕ} (hq : D.fq n R N' ≤ q) :
+    4 * (D.K0 n + 1) * (D.Nst n N' : ℝ) * Real.exp (D.Lp n R * D.T n) ≤ 2 ^ (q + 1) * D.eps1 n := by
+  have hZ := D.Zc_pos n
+  have hK := D.K0_nonneg n
+  have hm := D.mex_nonneg n
+  set P := 4 * (D.K0 n + 1) * (D.Nst n N' : ℝ) * D.Zc n with hP
+  set E := D.Lp n R * D.T n with hE
+  have hE0 : 0 ≤ E := mul_nonneg (D.Lp_nonneg n R) (D.T_nonneg n)
+  have hPE : P + E ≤ ((q : ℝ) + 1) / 2 + -D.mex n := by unfold fq at hq; linarith
+  have h2 := exp_half_le_two_pow (q + 1)
+  push_cast at h2
+  calc 4 * (D.K0 n + 1) * (D.Nst n N' : ℝ) * Real.exp E = P * Real.exp E / D.Zc n := by
+        rw [hP]; field_simp
+    _ ≤ Real.exp P * Real.exp E / D.Zc n := by
+        gcongr; exact le_exp_self' P
+    _ = Real.exp (P + E) / D.Zc n := by rw [Real.exp_add]
+    _ ≤ Real.exp (((q : ℝ) + 1) / 2 + -D.mex n) / D.Zc n := by gcongr
+    _ = Real.exp (((q : ℝ) + 1) / 2) * (Real.exp (-D.mex n) / D.Zc n) := by
+        rw [Real.exp_add]; ring
+    _ ≤ 2 ^ (q + 1) * D.eps1 n :=
+        mul_le_mul h2 (D.eps1_ge n) (by positivity) (by positivity)
+
+theorem c3_of {n R N' a : ℕ} (ha : D.fa n R N' ≤ a) :
+    2 * (D.Nst n N' : ℝ) * Real.exp (D.Lp n R * D.T n) * D.rho R (D.θd * 2 ^ a) ≤ D.eps1 n := by
+  have hZ := D.Zc_pos n
+  have hm := D.mex_nonneg n
+  have hθ : (1 : ℝ) ≤ D.θd := by exact_mod_cast D.hθd
+  set A : ℝ := D.θd * 2 ^ a with hA
+  have hA0 : 0 < A := by positivity
+  have hW0 : 0 ≤ D.Wsum R := by unfold Wsum; positivity
+  set P := 2 * (D.Nst n N' : ℝ) * D.Wsum R * D.Zc n with hP
+  set E := D.Lp n R * D.T n with hE
+  have hPE : P + E ≤ (a : ℝ) / 2 + -D.mex n := by
+    unfold fa at ha; have : (0 : ℝ) ≤ D.w := Nat.cast_nonneg _; linarith
+  have h2 : Real.exp ((a : ℝ) / 2) ≤ A := by
+    refine (exp_half_le_two_pow a).trans ?_
+    rw [hA]; nlinarith [pow_pos (show (0 : ℝ) < 2 by norm_num) a]
+  have hrho : D.rho R A ≤ D.Wsum R / A := div_le_div_of_nonneg_right (D.sum_wt_le R) hA0.le
+  calc 2 * (D.Nst n N' : ℝ) * Real.exp E * D.rho R A
+      ≤ 2 * (D.Nst n N' : ℝ) * Real.exp E * (D.Wsum R / A) := by gcongr
+    _ = P * Real.exp E / (D.Zc n * A) := by rw [hP]; field_simp
+    _ ≤ Real.exp P * Real.exp E / (D.Zc n * A) := by gcongr; exact le_exp_self' P
+    _ = Real.exp (P + E) / (D.Zc n * A) := by rw [Real.exp_add]
+    _ ≤ Real.exp ((a : ℝ) / 2 + -D.mex n) / (D.Zc n * A) := by gcongr
+    _ = Real.exp ((a : ℝ) / 2) / A * (Real.exp (-D.mex n) / D.Zc n) := by
+        rw [Real.exp_add]; field_simp
+    _ ≤ 1 * (Real.exp (-D.mex n) / D.Zc n) := by
+        gcongr; rw [div_le_one hA0]; exact h2
+    _ ≤ D.eps1 n := by rw [one_mul]; exact D.eps1_ge n
+
+/-- **The budget holds** at the length `n` once `R`, `N'`, `q` and `a` exceed their lower bounds. -/
+theorem budget_of {n R N' q a : ℕ} (hR : D.fR n ≤ R) (hN : D.fN n R ≤ N') (hN1 : 1 ≤ N')
+    (hq : D.fq n R N' ≤ q) (ha : D.fa n R N' ≤ a) :
+    Budget D n R q (D.Nst n N') (D.θd * 2 ^ a) := by
+  have hR0 : D.R0 n ≤ R := by
+    have h1 : (D.R0 n : ℝ) ≤ R := by
+      have : 0 ≤ D.Sinv n * (2 * D.md * D.L * D.Xc n + D.Yc n + D.mex n) / 2 := by
+        have := D.Xc_nonneg n; have := D.Yc_nonneg n; have := D.mex_nonneg n
+        have := D.T_nonneg n; have := KR_nonneg D.L_pos D.κ D.β D.γ (D.BRA_nonneg n)
+        have := D.L_pos
+        unfold Sinv; positivity
+      unfold fR at hR
+      have : (0 : ℝ) ≤ D.Rh := Nat.cast_nonneg _
+      linarith
+    exact_mod_cast h1
+  refine ⟨hR0, ?_, by have := D.hθd; positivity, D.c1_of hN, D.c2_of hq, D.c3_of ha,
+    D.Phibar_le (hR.trans (by linarith))⟩
+  unfold Nst
+  have := D.htn
+  have : 0 < (n + 1) ^ D.te := by positivity
+  exact Nat.one_le_iff_ne_zero.2 (by positivity)
+
+/-! #### The monomial parameters -/
+
+theorem pbr_mex : PBR (fun n => D.mex n) :=
+  PBR.cmul (Nat.cast_nonneg _) (PBR.pow PBR.nu (fun n => by positivity) _) (fun n => by positivity)
+
+theorem Sinv_nonneg (n : ℕ) : 0 ≤ D.Sinv n := by
+  have := D.T_nonneg n
+  have := KR_nonneg D.L_pos D.κ D.β D.γ (D.BRA_nonneg n)
+  unfold Sinv; positivity
+
+theorem pbr_Xc : PBR (fun n => D.Xc n) := by
+  have hL := D.L_pos
+  have hCA := CA_nonneg hL
+  have han := anorm_nonneg 1 D.χ
+  have hBR := D.pbr_BRA
+  have hG := pbr_G (β := D.β) (γ := D.γ) hL hBR D.BRA_nonneg
+  have hG0 : ∀ n, 0 ≤ G D.L D.β D.γ (BR D.L D.κ D.β D.γ (D.Abar n)) := fun n =>
+    G_nonneg _ _ _ (D.BRA_nonneg n)
+  have hP0 : ∀ n, 0 ≤ D.Abar n ^ 2 + G D.L D.β D.γ (BR D.L D.κ D.β D.γ (D.Abar n)) ^ 2 * D.T n :=
+    fun n => by have := D.T_nonneg n; positivity
+  have hP : PBR (fun n => D.Abar n ^ 2 + G D.L D.β D.γ (BR D.L D.κ D.β D.γ (D.Abar n)) ^ 2 * D.T n) :=
+    PBR.add (PBR.pow D.pbr_Abar D.Abar_nonneg 2) (PBR.mul (PBR.pow hG hG0 2) D.pbr_T
+      (fun n => by positivity) D.T_nonneg)
+  have h2 : PBR (fun n => 2 * BR D.L D.κ D.β D.γ (D.Abar n)) :=
+    PBR.cmul (by norm_num) hBR D.BRA_nonneg
+  have h20 : ∀ n, 0 ≤ 2 * BR D.L D.κ D.β D.γ (D.Abar n) := fun n => by
+    have := D.BRA_nonneg n; positivity
+  have h3 : PBR (fun n => CA D.L * anorm 1 D.χ * (2 * BR D.L D.κ D.β D.γ (D.Abar n))) :=
+    PBR.cmul (by positivity) h2 h20
+  have h30 : ∀ n, 0 ≤ CA D.L * anorm 1 D.χ * (2 * BR D.L D.κ D.β D.γ (D.Abar n)) := fun n => by
+    have := h20 n; positivity
+  exact PBR.mul h3 (PBR.sqrt hP hP0) h30 (fun n => Real.sqrt_nonneg _)
+
+theorem pbr_Yc : PBR (fun n => D.Yc n) := by
+  have hL := D.L_pos
+  have hKF := pbr_KF (β := D.β) (γ := D.γ) hL D.pbr_BRA D.BRA_nonneg
+  have hK0 : ∀ n, 0 ≤ KF D.L D.β D.γ (BR D.L D.κ D.β D.γ (D.Abar n)) := fun n => KF_nonneg _ _ _ _
+  have h1 : PBR (fun n => 2 * KF D.L D.β D.γ (BR D.L D.κ D.β D.γ (D.Abar n)) + 1) :=
+    PBR.add (PBR.cmul (by norm_num) hKF hK0) (PBR.const 1)
+  have h10 : ∀ n, 0 ≤ 2 * KF D.L D.β D.γ (BR D.L D.κ D.β D.γ (D.Abar n)) + 1 := fun n => by
+    have := hK0 n; positivity
+  refine PBR.mono (fun n => ?_) (PBR.mul h1 D.pbr_T h10 D.T_nonneg)
+  have := h10 n; have := D.T_nonneg n
+  unfold Yc
+  exact div_le_self (by positivity) (by norm_num)
+
+theorem pbr_fR : PBR (fun n => D.fR n) := by
+  have hL := D.L_pos
+  have hS0 := D.Sinv_nonneg
+  have hX0 := D.Xc_nonneg
+  have hY0 := D.Yc_nonneg
+  have hm0 := D.mex_nonneg
+  have hE0 : ∀ n, 0 ≤ 2 * D.md * D.L * D.Xc n + D.Yc n + D.mex n := fun n => by
+    have := hX0 n; have := hY0 n; have := hm0 n; positivity
+  have hE : PBR (fun n => 2 * D.md * D.L * D.Xc n + D.Yc n + D.mex n) :=
+    PBR.add (PBR.add (PBR.cmul (by positivity) D.pbr_Xc hX0) D.pbr_Yc) D.pbr_mex
+  refine PBR.mono (fun n => ?_) (PBR.add (PBR.add (PBR.mul D.pbr_Sinv hE hS0 hE0) D.pbr_R0)
+    (PBR.const (D.Rh : ℝ)))
+  have := hS0 n; have := hE0 n
+  unfold fR
+  have : D.Sinv n * (2 * D.md * D.L * D.Xc n + D.Yc n + D.mex n) / 2 ≤
+      D.Sinv n * (2 * D.md * D.L * D.Xc n + D.Yc n + D.mex n) := div_le_self (by positivity) (by norm_num)
+  linarith
+
+theorem pbr_Om {R : ℕ → ℕ} (hR : PBR (fun n => (R n : ℝ))) : PBR (fun n => D.Om (R n)) := by
+  have hR0 : ∀ n, (0 : ℝ) ≤ R n := fun n => Nat.cast_nonneg _
+  have h1 : PBR (fun n => (2 * Real.pi / D.L) ^ 2 * (2 * (R n : ℝ) ^ 2)) :=
+    PBR.cmul (sq_nonneg _) (PBR.cmul (by norm_num) (PBR.pow hR hR0 2) (fun n => by positivity))
+      (fun n => by positivity)
+  have h2 : PBR (fun n => |D.κ| + (2 * Real.pi / D.L) ^ 2 * (2 * (R n : ℝ) ^ 2)) :=
+    PBR.add (PBR.const _) h1
+  exact PBR.pow h2 (fun n => by positivity) 2
+
+theorem Om_nonneg (R : ℕ) : 0 ≤ D.Om R := by unfold Om; positivity
+
+theorem pbr_K1 : PBR (fun n => D.K0 n + 1) := PBR.add D.pbr_K0 (PBR.const 1)
+
+theorem pbr_fN {R : ℕ → ℕ} (hR : PBR (fun n => (R n : ℝ))) : PBR (fun n => D.fN n (R n)) := by
+  have hCA := CA_nonneg D.L_pos
+  have hr := pbr_rate (b := |D.β| * CA D.L ^ 2) (g := |D.γ| * CA D.L ^ 4) (by positivity)
+    (by positivity) D.pbr_K1 (fun n => by have := D.K0_nonneg n; positivity) (D.pbr_Om hR)
+    (fun n => D.Om_nonneg _)
+  have hr0 : ∀ n, 0 ≤ PVNP.TaylorMajorant.rate (D.K0 n + 1) (D.Om (R n)) (|D.β| * CA D.L ^ 2)
+      (|D.γ| * CA D.L ^ 4) := fun n => rate_nonneg (D.Om_nonneg _) (by positivity) (by positivity)
+  exact PBR.add (PBR.cmul (by norm_num) hr hr0) (PBR.const 2)
+
+theorem pbr_Lp {R : ℕ → ℕ} (hR : PBR (fun n => (R n : ℝ))) : PBR (fun n => D.Lp n (R n)) := by
+  have h1 : PBR (fun n => 2 * (D.K0 n + 1)) :=
+    PBR.cmul (by norm_num) D.pbr_K1 (fun n => by have := D.K0_nonneg n; positivity)
+  have h2 := pbr_LF (β := D.β) (γ := D.γ) D.L_pos h1 (fun n => by have := D.K0_nonneg n; positivity)
+  exact PBR.add (D.pbr_Om hR) h2
+
+theorem pbr_Zc : PBR (fun n => D.Zc n) := by
+  have hC := Cdet_nonneg D.L_pos D.χ
+  have hL := D.L_pos
+  have h1 : PBR (fun n => Cdet D.L D.χ * (2 * D.K0 n + 1) + 1) :=
+    PBR.add (PBR.cmul hC (PBR.add (PBR.cmul (by norm_num) D.pbr_K0 D.K0_nonneg) (PBR.const 1))
+      (fun n => by have := D.K0_nonneg n; positivity)) (PBR.const 1)
+  have h10 : ∀ n, 0 ≤ Cdet D.L D.χ * (2 * D.K0 n + 1) + 1 := fun n => by
+    have := D.K0_nonneg n; positivity
+  refine PBR.mono (fun n => le_of_eq ?_) (PBR.add (PBR.cmul (r := 4 * D.md * D.L) (by positivity)
+    h1 h10) (PBR.const 1))
+  unfold Zc; ring
+
+theorem pbr_Nst {N' : ℕ → ℕ} (hN : PBR (fun n => (N' n : ℝ))) :
+    PBR (fun n => (D.Nst n (N' n) : ℝ)) := by
+  have h1 : PBR (fun n => (D.tn : ℝ) * ((n : ℝ) + 1) ^ D.te) :=
+    PBR.cmul (Nat.cast_nonneg _) (PBR.pow PBR.nu (fun n => by positivity) _) (fun n => by positivity)
+  refine PBR.mono (fun n => le_of_eq ?_) (PBR.mul h1 hN (fun n => by positivity)
+    (fun n => Nat.cast_nonneg _))
+  unfold Nst; push_cast; ring
+
+theorem pbr_fq {R N' : ℕ → ℕ} (hR : PBR (fun n => (R n : ℝ))) (hN : PBR (fun n => (N' n : ℝ))) :
+    PBR (fun n => D.fq n (R n) (N' n)) := by
+  have hK0 := D.K0_nonneg
+  have hZ0 : ∀ n, 0 ≤ D.Zc n := fun n => (D.Zc_pos n).le
+  have h1 : PBR (fun n => 4 * (D.K0 n + 1)) :=
+    PBR.cmul (by norm_num) D.pbr_K1 (fun n => by have := hK0 n; positivity)
+  have h2 : PBR (fun n => 4 * (D.K0 n + 1) * (D.Nst n (N' n) : ℝ)) :=
+    PBR.mul h1 (D.pbr_Nst hN) (fun n => by have := hK0 n; positivity) (fun n => Nat.cast_nonneg _)
+  have h3 : PBR (fun n => 4 * (D.K0 n + 1) * (D.Nst n (N' n) : ℝ) * D.Zc n) :=
+    PBR.mul h2 D.pbr_Zc (fun n => by have := hK0 n; positivity) hZ0
+  have h4 : PBR (fun n => D.Lp n (R n) * D.T n) :=
+    PBR.mul (D.pbr_Lp hR) D.pbr_T (fun n => D.Lp_nonneg _ _) D.T_nonneg
+  have h5 := PBR.add (PBR.add h3 h4) D.pbr_mex
+  have h50 : ∀ n, 0 ≤ 4 * (D.K0 n + 1) * (D.Nst n (N' n) : ℝ) * D.Zc n + D.Lp n (R n) * D.T n +
+      D.mex n := fun n => by
+    have := hK0 n; have := hZ0 n; have := D.Lp_nonneg n (R n); have := D.T_nonneg n
+    have := D.mex_nonneg n; positivity
+  exact PBR.cmul (by norm_num) h5 h50
+
+theorem pbr_fa {R N' : ℕ → ℕ} (hR : PBR (fun n => (R n : ℝ))) (hN : PBR (fun n => (N' n : ℝ))) :
+    PBR (fun n => D.fa n (R n) (N' n)) := by
+  have hZ0 : ∀ n, 0 ≤ D.Zc n := fun n => (D.Zc_pos n).le
+  have hW0 : ∀ n, 0 ≤ D.Wsum (R n) := fun n => by unfold Wsum; positivity
+  have h1 : PBR (fun n => 2 * (D.Nst n (N' n) : ℝ)) :=
+    PBR.cmul (by norm_num) (D.pbr_Nst hN) (fun n => Nat.cast_nonneg _)
+  have h2 : PBR (fun n => 2 * (D.Nst n (N' n) : ℝ) * D.Wsum (R n)) :=
+    PBR.mul h1 (D.pbr_Wsum hR) (fun n => by positivity) hW0
+  have h3 : PBR (fun n => 2 * (D.Nst n (N' n) : ℝ) * D.Wsum (R n) * D.Zc n) :=
+    PBR.mul h2 D.pbr_Zc (fun n => by have := hW0 n; positivity) hZ0
+  have h4 : PBR (fun n => D.Lp n (R n) * D.T n) :=
+    PBR.mul (D.pbr_Lp hR) D.pbr_T (fun n => D.Lp_nonneg _ _) D.T_nonneg
+  have h5 := PBR.add (PBR.add h3 h4) D.pbr_mex
+  have h50 : ∀ n, 0 ≤ 2 * (D.Nst n (N' n) : ℝ) * D.Wsum (R n) * D.Zc n + D.Lp n (R n) * D.T n +
+      D.mex n := fun n => by
+    have := hW0 n; have := hZ0 n; have := D.Lp_nonneg n (R n); have := D.T_nonneg n
+    have := D.mex_nonneg n; positivity
+  exact PBR.add (PBR.cmul (by norm_num) h5 h50) (PBR.const _)
+
+theorem fR_ge (n : ℕ) : ((D.R0 n : ℝ)) + D.Rh ≤ D.fR n := by
+  have := D.Sinv_nonneg n; have := D.Xc_nonneg n; have := D.Yc_nonneg n; have := D.mex_nonneg n
+  have := D.L_pos
+  have : 0 ≤ D.Sinv n * (2 * D.md * D.L * D.Xc n + D.Yc n + D.mex n) / 2 := by positivity
+  unfold fR; linarith
+
+theorem fa_ge (n R N' : ℕ) : (D.w : ℝ) ≤ D.fa n R N' := by
+  have := D.Zc_pos n; have := D.Lp_nonneg n R; have := D.T_nonneg n; have := D.mex_nonneg n
+  have : 0 ≤ D.Wsum R := by unfold Wsum; positivity
+  have : 0 ≤ 2 * (2 * (D.Nst n N' : ℝ) * D.Wsum R * D.Zc n + D.Lp n R * D.T n + D.mex n) := by
+    positivity
+  unfold fa; linarith
+
+/-- **Polynomial parameter selection.** There are monomials `R(n) = cR (n+1)^dR`,
+`N'(n) = cN (n+1)^dN`, `q(n) = cq (n+1)^dq` and `a(n) = ca (n+1)^da` for which the four budget
+conditions hold at every input length, the cutoff box contains the data box and the detector box,
+and the precision exponent covers the input word width. -/
+theorem budget_exists : ∃ cR dR cN dN cq dq ca da : ℕ, 1 ≤ cN ∧ ∀ n : ℕ,
+    Budget D n (cR * (n + 1) ^ dR) (cq * (n + 1) ^ dq) (D.Nst n (cN * (n + 1) ^ dN))
+      (D.θd * 2 ^ (ca * (n + 1) ^ da)) ∧ D.Rh ≤ cR * (n + 1) ^ dR ∧ D.w ≤ ca * (n + 1) ^ da := by
+  obtain ⟨cR, dR, -, hR⟩ := PBR.nat_bound D.pbr_fR
+  have hRp : PBR (fun n => ((cR * (n + 1) ^ dR : ℕ) : ℝ)) := pbr_mono
+  obtain ⟨cN, dN, hcN, hN⟩ := PBR.nat_bound (D.pbr_fN hRp)
+  have hNp : PBR (fun n => ((cN * (n + 1) ^ dN : ℕ) : ℝ)) := pbr_mono
+  obtain ⟨cq, dq, -, hq⟩ := PBR.nat_bound (D.pbr_fq hRp hNp)
+  obtain ⟨ca, da, -, ha⟩ := PBR.nat_bound (D.pbr_fa hRp hNp)
+  refine ⟨cR, dR, cN, dN, cq, dq, ca, da, hcN, fun n => ⟨D.budget_of (hR n) (hN n) ?_ (hq n) (ha n),
+    ?_, ?_⟩⟩
+  · have : 0 < (n + 1) ^ dN := by positivity
+    exact Nat.one_le_iff_ne_zero.2 (by positivity)
+  · have h1 : (D.Rh : ℝ) ≤ ((cR * (n + 1) ^ dR : ℕ) : ℝ) := by
+      have := D.fR_ge n; have : (0 : ℝ) ≤ D.R0 n := Nat.cast_nonneg _
+      linarith [hR n]
+    exact_mod_cast h1
+  · have h1 : (D.w : ℝ) ≤ ((ca * (n + 1) ^ da : ℕ) : ℝ) := (D.fa_ge _ _ _).trans (ha n)
+    exact_mod_cast h1
+
 end RDev
 
 end PVNP.Eval
