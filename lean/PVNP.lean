@@ -359,3 +359,7 @@ import PVNP.EvalWords
 import PVNP.EvalLevel
 -- Phase XXXII: the products of one order of the integer Taylor recurrence as a register program.
 import PVNP.EvalRec
+-- Phase XXXII: register programs on integer files (composable specifications, counted loops).
+import PVNP.EvalSpec
+-- Phase XXXII: the mode loop of one order of the integer Taylor recurrence, with exact values.
+import PVNP.EvalMode
