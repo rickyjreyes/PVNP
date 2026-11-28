@@ -1,0 +1,239 @@
+import PVNP.EvalParams
+
+/-!
+# Straight-line register programs for the evaluator's setup
+
+`SI` is a small instruction set (addition, subtraction, multiplication, left shift, division,
+copy, clear) whose macros share the scratch registers `S1 … S4` and the unit `O1`. `SL.spec`
+proves once, by induction on the list, that a straight-line list of such instructions runs with
+the composed effect and the summed cost; `rep` repeats a straight-line body a counted number of
+times. The setup of the evaluator is assembled from these.
+-/
+
+namespace PVNP.Discrete.SweepReg.Ev
+
+open PVNP.Discrete PVNP.Discrete.Sweep PVNP.Discrete.SweepArith PVNP.Discrete.SweepReg RProg
+open PVNP.Eval
+open PVNP.Torus (Z2)
+
+/-- The straight-line instructions. -/
+inductive SInstr
+  | add (t a b : Fin KK)
+  | sub (t a b : Fin KK)
+  | mul (t a b : Fin KK)
+  | shl (t s : Fin KK)
+  | div (q r a d : Fin KK)
+  | mov (t a : Fin KK)
+  | clr (t : Fin KK)
+
+namespace SInstr
+
+def prog : SInstr → RProg KK
+  | add t a b => .prim (.add t a b)
+  | sub t a b => .prim (.sub t a b)
+  | mul t a b => cmul t a b S1 S2 S3
+  | shl t s => cshl t s S1 O1
+  | div q r a d => cdiv q r a d S1 S2 S3 S4 O1
+  | mov t a => RProg.mov t a
+  | clr t => RProg.clr t
+
+def eff : SInstr → (Fin KK → ℤ) → Fin KK → ℤ
+  | add t a b => fAdd t a b
+  | sub t a b => fSub t a b
+  | mul t a b => fMul t a b
+  | shl t s => fShl t s
+  | div q r a d => fCdiv q r a d
+  | mov t a => fMov t a
+  | clr t => fClr t
+
+def pre : SInstr → ℕ → (Fin KK → ℤ) → Prop
+  | mul _ _ _ => pMul S1 S2 S3
+  | shl _ s => pShl s S1 O1
+  | div _ _ a d => pCdiv a d S1 S2 S3 S4 O1
+  | _ => pT
+
+def cost : SInstr → ℕ → (Fin KK → ℤ) → ℕ
+  | mul _ _ _ => cMul
+  | shl _ _ => cShl
+  | div _ _ _ _ => cCdiv
+  | _ => cP
+
+/-- The reserved registers: the scratch of the macros and the unit. -/
+def rsv : List (Fin KK) := [S1, S2, S3, S4, O1]
+
+/-- The registers an instruction writes. -/
+def tgt : SInstr → List (Fin KK)
+  | add t _ _ => [t]
+  | sub t _ _ => [t]
+  | mul t _ _ => [t]
+  | shl t _ => [t]
+  | div q r _ _ => [q, r]
+  | mov t _ => [t]
+  | clr t => [t]
+
+/-- Well-formedness: no reserved register is written, and the macro side conditions hold. -/
+def ok : SInstr → Prop
+  | mul t _ b => t ∉ rsv ∧ b ≠ S1
+  | div q r _ d => q ∉ rsv ∧ r ∉ rsv ∧ q ≠ r ∧ d ≠ r ∧ d ≠ q
+  | i => ∀ t ∈ i.tgt, t ∉ rsv
+
+theorem spec (i : SInstr) (h : i.ok) : ASpec i.prog i.pre i.eff i.cost := by
+  cases i with
+  | add t a b => exact aspec_add t a b
+  | sub t a b => exact aspec_sub t a b
+  | mul t a b =>
+    obtain ⟨h1, h2⟩ := h
+    simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1
+    exact aspec_mul h1.1 h1.2.1 h1.2.2.1 (by decide) (by decide) (by decide) h2
+  | shl t s =>
+    have h1 := h t (by simp [tgt])
+    simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1
+    exact aspec_shl h1.1 (by decide) h1.2.2.2.2
+  | div q r a d =>
+    obtain ⟨h1, h2, h3, h4, h5⟩ := h
+    simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1 h2
+    exact aspec_cdiv h3 h1.1 h1.2.1 h1.2.2.1 h1.2.2.2.1 h2.1 h2.2.1 h2.2.2.1 h2.2.2.2.1
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+      (Ne.symm h1.2.2.2.2) (Ne.symm h2.2.2.2.2) (by decide) (by decide) (by decide) (by decide)
+      h4 h5
+  | mov t a => exact aspec_mov t a
+  | clr t => exact aspec_clr t
+
+/-- An instruction leaves every register it does not write unchanged. -/
+theorem eff_frame (i : SInstr) {m : Fin KK} (hm : m ∉ i.tgt) (σ : Fin KK → ℤ) : i.eff σ m = σ m := by
+  cases i <;> simp only [tgt, List.mem_cons, List.not_mem_nil, or_false, not_or] at hm <;>
+    simp [eff, fAdd, fSub, fMul, fShl, fCdiv, fMov, fClr, Function.update_apply, hm]
+
+/-- The cost of every instruction is at most `cI N`. -/
+def cI (N : ℕ) : ℕ := 20 * (N + 5) * (2 * N + 2)
+
+theorem cost_le (i : SInstr) (N : ℕ) (σ : Fin KK → ℤ) : i.cost N σ ≤ cI N := by
+  cases i <;> simp only [cost, cP, cMul, cShl, cCdiv, mulCost, cI] <;> nlinarith
+
+end SInstr
+
+/-! ### Straight-line lists -/
+
+namespace SL
+
+def prog : List SInstr → RProg KK
+  | [] => RProg.mov O1 O1
+  | i :: l => .seq i.prog (prog l)
+
+def eff : List SInstr → (Fin KK → ℤ) → Fin KK → ℤ
+  | [] => fun σ => σ
+  | i :: l => fun σ => eff l (i.eff σ)
+
+def pre : List SInstr → ℕ → (Fin KK → ℤ) → Prop
+  | [] => pT
+  | i :: l => fun N σ => i.pre N σ ∧ pre l N (i.eff σ)
+
+def cost : List SInstr → ℕ → (Fin KK → ℤ) → ℕ
+  | [] => cP
+  | i :: l => fun N σ => i.cost N σ + cost l N (i.eff σ)
+
+theorem spec : ∀ l : List SInstr, (∀ i ∈ l, i.ok) → ASpec (prog l) (pre l) (eff l) (cost l)
+  | [], _ => ASpec.congrF (aspec_mov O1 O1) fun σ => by
+      funext m
+      simp only [fMov, Function.update_apply, eff]
+      split_ifs with h <;> simp [h]
+  | i :: l, h => (SInstr.spec i (h i (List.mem_cons_self ..))).seq
+      (spec l fun j hj => h j (List.mem_cons_of_mem _ hj))
+
+theorem eff_append (l₁ l₂ : List SInstr) (σ : Fin KK → ℤ) :
+    eff (l₁ ++ l₂) σ = eff l₂ (eff l₁ σ) := by
+  induction l₁ generalizing σ with
+  | nil => rfl
+  | cons i l ih => exact ih (i.eff σ)
+
+theorem pre_append (l₁ l₂ : List SInstr) (N : ℕ) (σ : Fin KK → ℤ) :
+    pre (l₁ ++ l₂) N σ ↔ pre l₁ N σ ∧ pre l₂ N (eff l₁ σ) := by
+  induction l₁ generalizing σ with
+  | nil => simp [pre, pT, eff]
+  | cons i l ih =>
+    simp only [List.cons_append, pre, eff]
+    rw [ih]
+    tauto
+
+theorem cost_le (l : List SInstr) (N : ℕ) (σ : Fin KK → ℤ) :
+    cost l N σ ≤ (l.length + 1) * SInstr.cI N := by
+  induction l generalizing σ with
+  | nil => simp [cost, cP, SInstr.cI]; nlinarith
+  | cons i l ih =>
+    simp only [cost, List.length_cons]
+    have := SInstr.cost_le i N σ
+    have := ih (i.eff σ)
+    nlinarith
+
+/-- The registers a list writes. -/
+def tgt : List SInstr → List (Fin KK)
+  | [] => []
+  | i :: l => i.tgt ++ tgt l
+
+theorem eff_frame (l : List SInstr) {m : Fin KK} (hm : m ∉ tgt l) (σ : Fin KK → ℤ) :
+    eff l σ m = σ m := by
+  induction l generalizing σ with
+  | nil => rfl
+  | cons i l ih =>
+    simp only [tgt, List.mem_append, not_or] at hm
+    simp only [eff]
+    rw [ih hm.2, SInstr.eff_frame i hm.1]
+
+end SL
+
+/-! ### Blocks -/
+
+/-- `t := c`. -/
+def cstL (t : Fin KK) (c : ℕ) : List SInstr := SInstr.clr t :: List.replicate c (SInstr.add t t O1)
+
+theorem eff_rep_add (t : Fin KK) (ht : t ≠ O1) :
+    ∀ (c : ℕ) (σ : Fin KK → ℤ), σ O1 = 1 →
+      SL.eff (List.replicate c (SInstr.add t t O1)) σ = Function.update σ t (σ t + c)
+  | 0, σ, _ => by simp [SL.eff]
+  | c + 1, σ, h1 => by
+    simp only [List.replicate_succ, SL.eff]
+    have h1' : (SInstr.eff (SInstr.add t t O1) σ) O1 = 1 := by
+      simp [SInstr.eff, fAdd, Function.update_apply, Ne.symm ht, h1]
+    rw [eff_rep_add t ht c _ h1']
+    funext m
+    simp only [SInstr.eff, fAdd, Function.update_apply]
+    split_ifs <;> simp_all; ring
+
+theorem cstL_eff (t : Fin KK) (c : ℕ) (ht : t ≠ O1) (σ : Fin KK → ℤ) (h1 : σ O1 = 1) :
+    SL.eff (cstL t c) σ = Function.update σ t c := by
+  simp only [cstL, SL.eff]
+  rw [eff_rep_add t ht c _ (by simp [SInstr.eff, fClr, Function.update_apply, Ne.symm ht, h1])]
+  funext m
+  simp [SInstr.eff, fClr, Function.update_apply]
+  split_ifs <;> simp_all
+
+theorem cstL_pre (t : Fin KK) (c : ℕ) (N : ℕ) (σ : Fin KK → ℤ) : SL.pre (cstL t c) N σ := by
+  simp only [cstL, SL.pre]
+  refine ⟨trivial, ?_⟩
+  generalize SInstr.eff (SInstr.clr t) σ = τ
+  induction c generalizing τ with
+  | zero => trivial
+  | succ c ih => exact ⟨trivial, ih _⟩
+
+theorem cstL_ok (t : Fin KK) (c : ℕ) (ht : t ∉ SInstr.rsv) : ∀ i ∈ cstL t c, i.ok := by
+  intro i hi
+  simp only [cstL, List.mem_cons, List.mem_replicate] at hi
+  rcases hi with rfl | ⟨-, rfl⟩ <;> simpa [SInstr.ok, SInstr.tgt] using ht
+
+theorem cstL_length (t : Fin KK) (c : ℕ) : (cstL t c).length = c + 1 := by simp [cstL]
+
+theorem cstL_tgt (t : Fin KK) (c : ℕ) : ∀ m ∈ SL.tgt (cstL t c), m = t := by
+  intro m hm
+  simp only [cstL, SL.tgt, SInstr.tgt, List.cons_append, List.nil_append, List.mem_cons] at hm
+  rcases hm with rfl | hm
+  · rfl
+  · induction c with
+    | zero => simp [SL.tgt] at hm
+    | succ c ih =>
+      simp only [List.replicate_succ, SL.tgt, SInstr.tgt, List.cons_append, List.nil_append,
+        List.mem_cons] at hm
+      rcases hm with rfl | hm
+      · rfl
+      · exact ih hm
+
+end PVNP.Discrete.SweepReg.Ev
