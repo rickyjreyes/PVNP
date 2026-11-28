@@ -365,3 +365,5 @@ import PVNP.EvalSpec
 import PVNP.EvalMode
 -- Phase XXXII: the integer Taylor recurrence over all orders as a register program (level loop).
 import PVNP.EvalOrder
+-- Phase XXXII: one integration step on the TM (packed Horner sum over orders, rounding loop).
+import PVNP.EvalStep
