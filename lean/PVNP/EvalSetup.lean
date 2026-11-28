@@ -16,6 +16,48 @@ open PVNP.Discrete PVNP.Discrete.Sweep PVNP.Discrete.SweepArith PVNP.Discrete.Sw
 open PVNP.Eval
 open PVNP.Torus (Z2)
 
+/-- `t := t + k · r_{O1}`. -/
+def addN (t : Fin KK) : ℕ → RProg KK
+  | 0 => RProg.mov O1 O1
+  | k + 1 => .seq (.prim (.add t t O1)) (addN t k)
+
+/-- `t := t · r_b^k`. -/
+def mulN (t b : Fin KK) : ℕ → RProg KK
+  | 0 => RProg.mov O1 O1
+  | k + 1 => .seq (cmul t t b S1 S2 S3) (mulN t b k)
+
+theorem aspec_nop : ASpec (RProg.mov O1 O1 : RProg KK) pT (fun σ => σ) cP :=
+  ASpec.congrF (aspec_mov O1 O1) fun σ => by
+    funext m
+    simp only [fMov, Function.update_apply]
+    split_ifs with h <;> simp [h]
+
+theorem aspec_addN (t : Fin KK) (ht : t ≠ O1) : ∀ k : ℕ,
+    ASpec (addN t k) pT (fun σ => Function.update σ t (σ t + k * σ O1)) (fun N _ => (k + 1) * (2 * N + 2))
+  | 0 => (ASpec.congrF aspec_nop fun σ => by simp).mono fun N σ _ => ⟨trivial, by simp [cP]⟩
+  | k + 1 => by
+    refine (ASpec.congrF ((aspec_add t t O1).seq (aspec_addN t ht k)) fun σ => ?_).mono
+      fun N σ _ => ⟨⟨trivial, trivial⟩, le_of_eq (by simp only [cP]; ring)⟩
+    funext m
+    simp only [fAdd, Function.update_apply, if_neg (Ne.symm ht)]
+    split_ifs <;> simp_all; ring
+
+theorem aspec_mulN (t b : Fin KK) (htb : t ≠ b) (h1 : t ≠ S1) (h2 : t ≠ S2) (h3 : t ≠ S3)
+    (hb : b ≠ S1) : ∀ k : ℕ,
+    ASpec (mulN t b k) (pMul S1 S2 S3) (fun σ => Function.update σ t (σ t * σ b ^ k))
+      (fun N _ => k * mulCost N + (2 * N + 2))
+  | 0 => (ASpec.congrF aspec_nop fun σ => by simp).mono fun N σ _ => ⟨trivial, by simp [cP]⟩
+  | k + 1 => by
+    refine (ASpec.congrF ((aspec_mul h1 h2 h3 (by decide) (by decide) (by decide) hb).seq
+      (aspec_mulN t b htb h1 h2 h3 hb k)) fun σ => ?_).mono
+      fun N σ hp => ⟨⟨hp, ?_⟩, le_of_eq (by simp only [cMul]; ring)⟩
+    · funext m
+      simp only [fMul, Function.update_apply, if_neg (Ne.symm htb)]
+      split_ifs <;> simp_all; ring
+    · obtain ⟨a1, a2, a3⟩ := hp
+      refine ⟨?_, ?_, ?_⟩ <;> simp only [fMul, Function.update_apply] <;>
+        simp [Ne.symm h1, Ne.symm h2, Ne.symm h3, a1, a2, a3]
+
 /-- The straight-line instructions. -/
 inductive SInstr
   | add (t a b : Fin KK)
@@ -29,6 +71,10 @@ inductive SInstr
   | crd (t V E e mask half : Fin KK) (Wb M : ℕ)
   /-- Add `w · 2^e` to `O`. -/
   | cwr (O w e : Fin KK)
+  /-- `t := c`. -/
+  | cst (t : Fin KK) (c : ℕ)
+  /-- `t := r_b^k`. -/
+  | pow (t b : Fin KK) (k : ℕ)
 
 namespace SInstr
 
@@ -42,6 +88,8 @@ def prog : SInstr → RProg KK
   | clr t => RProg.clr t
   | crd t V E e mask half _ _ => RProg.crd t V E e S1 mask half O1
   | cwr O w e => RProg.cwr O w e S1 S2 O1
+  | cst t c => .seq (RProg.clr t) (addN t c)
+  | pow t b k => .seq (.seq (RProg.clr t) (addN t 1)) (mulN t b k)
 
 def eff : SInstr → (Fin KK → ℤ) → Fin KK → ℤ
   | add t a b => fAdd t a b
@@ -53,6 +101,8 @@ def eff : SInstr → (Fin KK → ℤ) → Fin KK → ℤ
   | clr t => fClr t
   | crd t V E e _ _ Wb _ => fCrd Wb t V E e
   | cwr O w e => fCwr O w e
+  | cst t c => fun σ => Function.update σ t (c * σ O1)
+  | pow t b k => fun σ => Function.update σ t (σ O1 * σ b ^ k)
 
 def pre : SInstr → ℕ → (Fin KK → ℤ) → Prop
   | mul _ _ _ => pMul S1 S2 S3
@@ -60,6 +110,7 @@ def pre : SInstr → ℕ → (Fin KK → ℤ) → Prop
   | div _ _ a d => pCdiv a d S1 S2 S3 S4 O1
   | crd _ V E e mask half Wb M => pCrd Wb M V E e S1 mask half O1
   | cwr _ _ e => pCwr e S1 S2 O1
+  | pow _ _ _ => pMul S1 S2 S3
   | _ => pT
 
 def cost : SInstr → ℕ → (Fin KK → ℤ) → ℕ
@@ -68,7 +119,15 @@ def cost : SInstr → ℕ → (Fin KK → ℤ) → ℕ
   | div _ _ _ _ => cCdiv
   | crd _ _ _ _ _ _ _ _ => cCrd
   | cwr _ _ _ => cCwr
+  | cst _ c => fun N _ => (c + 2) * (2 * N + 2)
+  | pow _ _ k => fun N _ => 3 * (2 * N + 2) + (k * mulCost N + (2 * N + 2))
   | _ => cP
+
+/-- The cost weight of an instruction. -/
+def wt : SInstr → ℕ
+  | cst _ c => c + 2
+  | pow _ _ k => k + 4
+  | _ => 1
 
 /-- The reserved registers: the scratch of the macros and the unit. -/
 def rsv : List (Fin KK) := [S1, S2, S3, S4, O1]
@@ -84,6 +143,8 @@ def tgt : SInstr → List (Fin KK)
   | clr t => [t]
   | crd t _ _ _ _ _ _ _ => [t]
   | cwr O _ _ => [O]
+  | cst t _ => [t]
+  | pow t _ _ => [t]
 
 /-- Well-formedness: no reserved register is written, and the macro side conditions hold. -/
 def ok : SInstr → Prop
@@ -91,6 +152,7 @@ def ok : SInstr → Prop
   | div q r _ d => q ∉ rsv ∧ r ∉ rsv ∧ q ≠ r ∧ d ≠ r ∧ d ≠ q
   | crd t _ _ e mask half _ _ => t ∉ rsv ∧ t ≠ mask ∧ t ≠ half ∧ t ≠ e ∧ mask ≠ S1 ∧ half ≠ S1
   | cwr O _ e => O ∉ rsv ∧ e ≠ S1
+  | pow t b _ => t ∉ rsv ∧ t ≠ b ∧ b ≠ S1
   | i => ∀ t ∈ i.tgt, t ∉ rsv
 
 theorem spec (i : SInstr) (h : i.ok) : ASpec i.prog i.pre i.eff i.cost := by
@@ -122,17 +184,42 @@ theorem spec (i : SInstr) (h : i.ok) : ASpec i.prog i.pre i.eff i.cost := by
     obtain ⟨h1, h2⟩ := h
     simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1
     exact aspec_cwr (by decide) (by decide) (by decide) (Ne.symm h2) h1.1 h1.2.1
+  | cst t c =>
+    have h1 := h t (by simp [tgt])
+    simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1
+    refine (ASpec.congrF ((aspec_clr t).seq (aspec_addN t h1.2.2.2.2 c)) fun σ => ?_).mono
+      fun N σ _ => ⟨⟨trivial, trivial⟩, le_of_eq (by simp only [cP, cost]; ring)⟩
+    funext m
+    simp only [eff, fClr, Function.update_apply]
+    split_ifs <;> simp_all
+  | pow t b k =>
+    obtain ⟨h1, h2, h3⟩ := h
+    simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1
+    refine (ASpec.congrF (((aspec_clr t).seq (aspec_addN t h1.2.2.2.2 1)).seq
+      (aspec_mulN t b h2 h1.1 h1.2.1 h1.2.2.1 h3 k)) fun σ => ?_).mono
+      fun N σ hp => ⟨⟨⟨trivial, trivial⟩, ?_⟩, le_of_eq (by simp only [cP, cost]; ring)⟩
+    · funext m
+      simp only [eff, fClr, Function.update_apply]
+      split_ifs <;> simp_all
+    · obtain ⟨a1, a2, a3⟩ := hp
+      refine ⟨?_, ?_, ?_⟩ <;> simp only [fClr, Function.update_apply] <;>
+        simp [Ne.symm h1.1, Ne.symm h1.2.1, Ne.symm h1.2.2.1, a1, a2, a3]
 
 /-- An instruction leaves every register it does not write unchanged. -/
 theorem eff_frame (i : SInstr) {m : Fin KK} (hm : m ∉ i.tgt) (σ : Fin KK → ℤ) : i.eff σ m = σ m := by
   cases i <;> simp only [tgt, List.mem_cons, List.not_mem_nil, or_false, not_or] at hm <;>
-    simp [eff, fAdd, fSub, fMul, fShl, fCdiv, fMov, fClr, fCrd, fCwr, Function.update_apply, hm]
+    simp [eff, fAdd, fSub, fMul, fShl, fCdiv, fMov, fClr, fCrd, fCwr, hm]
 
 /-- The cost of every instruction is at most `cI N`. -/
 def cI (N : ℕ) : ℕ := 20 * (N + 5) * (2 * N + 2)
 
-theorem cost_le (i : SInstr) (N : ℕ) (σ : Fin KK → ℤ) : i.cost N σ ≤ cI N := by
-  cases i <;> simp only [cost, cP, cMul, cShl, cCdiv, cCrd, cCwr, mulCost, cI] <;> nlinarith
+theorem cost_le (i : SInstr) (N : ℕ) (σ : Fin KK → ℤ) : i.cost N σ ≤ i.wt * cI N := by
+  have hb : 2 * N + 2 ≤ cI N := by unfold cI; nlinarith
+  have hm : mulCost N ≤ cI N := by unfold cI mulCost; nlinarith
+  cases i
+  case cst t c => simp only [cost, wt]; exact Nat.mul_le_mul_left _ hb
+  case pow t b k => simp only [cost, wt]; have := Nat.mul_le_mul_left k hm; nlinarith
+  all_goals simp only [cost, wt, cP, cMul, cShl, cCdiv, cCrd, cCwr, mulCost, cI]; nlinarith
 
 end SInstr
 
@@ -179,12 +266,17 @@ theorem pre_append (l₁ l₂ : List SInstr) (N : ℕ) (σ : Fin KK → ℤ) :
     rw [ih]
     tauto
 
+/-- The total cost weight of a list. -/
+def wt : List SInstr → ℕ
+  | [] => 1
+  | i :: l => i.wt + wt l
+
 theorem cost_le (l : List SInstr) (N : ℕ) (σ : Fin KK → ℤ) :
-    cost l N σ ≤ (l.length + 1) * SInstr.cI N := by
+    cost l N σ ≤ wt l * SInstr.cI N := by
   induction l generalizing σ with
-  | nil => simp [cost, cP, SInstr.cI]; nlinarith
+  | nil => simp [cost, wt, cP, SInstr.cI]; nlinarith
   | cons i l ih =>
-    simp only [cost, List.length_cons]
+    simp only [cost, wt]
     have := SInstr.cost_le i N σ
     have := ih (i.eff σ)
     nlinarith
@@ -217,7 +309,7 @@ theorem eff_rep_add (t : Fin KK) (ht : t ≠ O1) :
   | c + 1, σ, h1 => by
     simp only [List.replicate_succ, SL.eff]
     have h1' : (SInstr.eff (SInstr.add t t O1) σ) O1 = 1 := by
-      simp [SInstr.eff, fAdd, Function.update_apply, Ne.symm ht, h1]
+      simp [SInstr.eff, fAdd, Ne.symm ht, h1]
     rw [eff_rep_add t ht c _ h1']
     funext m
     simp only [SInstr.eff, fAdd, Function.update_apply]
@@ -226,7 +318,7 @@ theorem eff_rep_add (t : Fin KK) (ht : t ≠ O1) :
 theorem cstL_eff (t : Fin KK) (c : ℕ) (ht : t ≠ O1) (σ : Fin KK → ℤ) (h1 : σ O1 = 1) :
     SL.eff (cstL t c) σ = Function.update σ t c := by
   simp only [cstL, SL.eff]
-  rw [eff_rep_add t ht c _ (by simp [SInstr.eff, fClr, Function.update_apply, Ne.symm ht, h1])]
+  rw [eff_rep_add t ht c _ (by simp [SInstr.eff, fClr, Ne.symm ht, h1])]
   funext m
   simp [SInstr.eff, fClr, Function.update_apply]
   split_ifs <;> simp_all
@@ -316,7 +408,7 @@ theorem run_rep (c : Fin KK) (body : List SInstr) (hok : ∀ i ∈ body, i.ok) (
     (fun j τ => j ≤ k ∧ τ = (repG c body)^[k - j] σ)
     (fun j τ ⟨hj, hτ⟩ => by
       refine ⟨?_, lt_of_le_of_lt (by exact_mod_cast hj : (j : ℤ) ≤ k) hk⟩
-      rw [hτ, (hctr _).1, hck]; push_cast; omega)
+      rw [hτ, (hctr _).1, hck]; omega)
     (fun j τ ⟨hj, hτ⟩ => by
       have hj' : k - (j + 1) < k := by omega
       obtain ⟨hp, hcB⟩ := hpre (k - (j + 1)) hj'
