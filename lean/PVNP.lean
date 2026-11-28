@@ -369,3 +369,5 @@ import PVNP.EvalOrder
 import PVNP.EvalStep
 -- Phase XXXII: the integration loop on the TM (rounded Taylor steps, exact values and costs).
 import PVNP.EvalInteg
+-- Phase XXXII: the detector readout on the TM (two Kronecker products, centre word, comparison).
+import PVNP.EvalReadout
