@@ -481,4 +481,231 @@ structure Budget (D : RDev) (n R q Nst : ℕ) (A : ℝ) : Prop where
   c3 : 2 * Nst * Real.exp (D.Lp n R * D.T n) * D.rho R A ≤ D.eps1 n
   c4 : D.Phibar n R ≤ D.mg n / 2
 
+namespace RDev
+
+open PVNP.Analytic PVNP.DetectorDynamic PVNP.ContinuumPrecision PVNP.DetectorPDE
+
+variable (D : RDev)
+
+/-- The cutoff error of `pde_detector_poly` at the actual datum is at most its value at the
+uniform data bound. -/
+theorem Phi_le (n R : ℕ) {v : ℓ2} (hv : Supported (box (D.R0 n)) v)
+    (hA : anorm (D.σ0 n) v ≤ D.Abar n) :
+    CA D.L * anorm (σpoly D.L D.κ D.β D.γ (D.σ0 n) (anorm (D.σ0 n) v) (D.T n)) D.χ *
+        (2 * BR D.L D.κ D.β D.γ (anorm (D.σ0 n) v)) *
+        Real.exp (-(2 * σpoly D.L D.κ D.β D.γ (D.σ0 n) (anorm (D.σ0 n) v) (D.T n) *
+          ((R : ℝ) + 1))) *
+        Real.sqrt ((asq (σpoly D.L D.κ D.β D.γ (D.σ0 n) (anorm (D.σ0 n) v) (D.T n)) v +
+            G D.L D.β D.γ (BR D.L D.κ D.β D.γ (anorm (D.σ0 n) v)) ^ 2 * D.T n) *
+          Real.exp ((2 * KF D.L D.β D.γ (BR D.L D.κ D.β D.γ (anorm (D.σ0 n) v)) + 1) * D.T n)) ≤
+      D.Phibar n R := by
+  have hL := D.L_pos
+  have hγ := D.γ_pos
+  have hT := D.T_nonneg n
+  have hσ := D.σ0_pos n
+  set a := anorm (D.σ0 n) v with ha_def
+  have ha0 : 0 ≤ a := anorm_nonneg _ _
+  have hsp := σpoly_spec hL D.κ D.β D.γ (σ₀ := D.σ0 n) (A₀ := a) (T := D.T n) hσ.le hT
+  set σp := σpoly D.L D.κ D.β D.γ (D.σ0 n) a (D.T n) with hσp
+  have hsb : σpoly D.L D.κ D.β D.γ (D.σ0 n) (D.Abar n) (D.T n) ≤ σp := σpoly_anti hL hγ hT ha0 hA
+  have hBR := BR_mono (κ := D.κ) (β := D.β) hL hγ ha0 hA
+  have hBR0 := BR_nonneg' (L := D.L) (κ := D.κ) (β := D.β) (γ := D.γ) a
+  have hχ : anorm σp D.χ ≤ anorm (D.σ0 n) D.χ := anorm_mono_fin (mkB_supported _ _ _) hsp.2.1
+  have hasq : asq σp v ≤ D.Abar n ^ 2 := by
+    have h1 := asq_mono_fin hv hsp.2.1
+    have h2 : asq (D.σ0 n) v = a ^ 2 := by rw [ha_def, anorm, Real.sq_sqrt (asq_nonneg _ _)]
+    nlinarith
+  have hG := G_mono (β := D.β) (γ := D.γ) hL hBR0 hBR
+  have hG0 := G_nonneg D.L D.β D.γ hBR0
+  have hKF := KF_mono (β := D.β) (γ := D.γ) hL hBR0 hBR
+  have hCA := CA_nonneg hL
+  have han := anorm_nonneg σp D.χ
+  have hχ0 := anorm_nonneg (D.σ0 n) D.χ
+  have hBRA := BR_nonneg' (L := D.L) (κ := D.κ) (β := D.β) (γ := D.γ) (D.Abar n)
+  unfold Phibar sbar
+  gcongr
+
+set_option maxHeartbeats 2000000 in
+/-- **Analytic correctness of the integer evaluator.** If the budget conditions hold at the input
+length, and the integer states `Cs j` start from the encoded datum scaled by `A` and follow the
+Galerkin Taylor steps of size `T/Nst` up to the rounding error `ρ`, then the device's decision is
+the comparison of the readout integer with `θ A² A_h L`, and every scaled state stays in the ball
+of radius `K₀ + 1`. -/
+theorem eval_correct {Lang : Set (List Bool)} (hD : D.Decides Lang) (x : List Bool)
+    {R q Nst : ℕ} {A : ℝ} (hb : Budget D x.length R q Nst A)
+    (Cs : ℕ → Z2 → GaussianInt) (hsupp : ∀ j, ∀ k ∉ box R, Cs j k = 0)
+    (h0 : ∀ k, (Cs 0 k : ℂ) / (A : ℂ) = co D.L (D.u0 x) k)
+    (hstep : ∀ j, ‖mkB D.L R (fun k => (Cs (j + 1) k : ℂ) / (A : ℂ)) -
+      taylorStep D.L D.κ D.β D.γ (box R) q (D.T x.length / Nst)
+        (mkB D.L R (fun k => (Cs j k : ℂ) / (A : ℂ)))‖ ≤ D.rho R A) :
+    (x ∈ Lang ↔ D.θ * (A ^ 2 * D.Ah * D.L) <
+      ((cprod (R + D.Rh) (cprod R (grev (ord0 (Cs Nst))) (ord0 D.H)) (ord0 (Cs Nst)) 0
+        (0, 0)).re : ℝ)) ∧
+    ∀ j ≤ Nst, ‖mkB D.L R (fun k => (Cs j k : ℂ) / (A : ℂ))‖ ≤ D.K0 x.length + 1 := by
+  set n := x.length with hn
+  have hL := D.L_pos
+  have hγ := D.γ_pos
+  have hT := D.T_nonneg n
+  have hσ := D.σ0_pos n
+  have hA := hb.hA
+  set ũ : ℕ → ℓ2 := fun j => mkB D.L R (fun k => (Cs j k : ℂ) / (A : ℂ)) with hũ
+  set u₀ := D.u0 x with hu₀
+  have hu₀s : Supported (box (D.R0 n)) u₀ := D.u0_supported x
+  have hu₀R : Supported (box R) u₀ := fun k hk => hu₀s k (fun h => hk (box_mono hb.hR0 h))
+  have hũ0 : ũ 0 = u₀ := (mkB_congr fun k _ => h0 k).trans (eq_mkB hu₀R).symm
+  have hnorm : ‖u₀‖ ≤ D.Abar n := D.norm_u0_le x
+  have hK0 : 0 ≤ D.K0 n := D.K0_nonneg n
+  have hAb := D.Abar_nonneg n
+  -- the Galerkin solution
+  obtain ⟨W, hW0, hWs, hWd, hWb⟩ :=
+    exists_uniform_galerkin (κ := D.κ) (β := D.β) hL hγ (box R) hnorm
+  have hW0' : W 0 = u₀ := by rw [hW0, trunc_eq_self hu₀R]
+  -- the PDE solution and its interaction picture
+  obtain ⟨u, ⟨hu0, husol⟩, -⟩ := global_wellposed (κ := D.κ) (β := D.β) hL hγ u₀
+  have hdec := hD x u hu0 husol
+  set w : ℝ → ℓ2 := fun s => U D.L D.κ (-s) (u s) with hw_def
+  have hw : ∀ t, HasDerivAt w (Gf D.L D.κ D.β D.γ t (w t)) t := fun t =>
+    ode_of_isSolution hL husol t
+  have hw0 : w 0 = u₀ := by simp only [hw_def, neg_zero, U_zero, hu0]
+  have hwb : ∀ t, ‖w t‖ ≤ D.K0 n := by
+    intro t
+    simp only [hw_def]
+    rw [norm_U]
+    have h1 := norm_le_apriori (κ := D.κ) (β := D.β) hL hγ (u t)
+    obtain ⟨hm, hh⟩ := conservation hL husol t
+    rw [hm, hh, hu0] at h1
+    exact h1.trans (initial_radius_upper hL hγ hnorm)
+  -- the integrator after every number of steps
+  have hε := D.eps1_pos n
+  have hε1 := D.eps1_le_one n
+  have hρ : 0 ≤ D.rho R A := div_nonneg (Finset.sum_nonneg fun k _ => (wt_pos _ _).le) hA.le
+  have hΩ : 0 ≤ D.Om R := sq_nonneg _
+  have hLp : 0 ≤ D.Lp n R := add_nonneg hΩ (LF_nonneg _ _ _ _)
+  have hint : ∀ j, 1 ≤ j → j ≤ Nst →
+      ‖ũ j - U D.L D.κ ((j : ℝ) * (D.T n / Nst)) (W ((j : ℝ) * (D.T n / Nst)))‖ ≤ D.eps1 n := by
+    intro j hj1 hjN
+    have hj : (1 : ℝ) ≤ j := by exact_mod_cast hj1
+    have hjN' : (j : ℝ) ≤ Nst := by exact_mod_cast hjN
+    have hTj : 0 ≤ (j : ℝ) * (D.T n / Nst) := by positivity
+    have hsz : (j : ℝ) * (D.T n / Nst) / j = D.T n / Nst := by field_simp
+    have hTjT : (j : ℝ) * (D.T n / Nst) ≤ D.T n := by
+      rw [mul_div_assoc', div_le_iff₀ (by linarith)]
+      nlinarith
+    have hexp : Real.exp (D.Lp n R * ((j : ℝ) * (D.T n / Nst))) ≤ Real.exp (D.Lp n R * D.T n) :=
+      Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hTjT hLp)
+    have e : D.Om R + LF D.L D.β D.γ (2 * (D.K0 n + 1)) = D.Lp n R := rfl
+    refine certified_integrator (u := fun s => U D.L D.κ s (W s)) (ũ := ũ) hL
+      (fun t => hasDerivAt_phys hL hWs hWd t) hK0 hΩ (fun k hk => D.om_le_Om hk)
+      (fun t => by rw [norm_U]; exact hWb t) hTj hε hε1 hρ j q hj1 ?_ ?_ ?_ ?_ ?_
+    · rw [hsz]; exact hb.c1
+    · rw [e]
+      calc 4 * (D.K0 n + 1) * (j : ℝ) * Real.exp (D.Lp n R * ((j : ℝ) * (D.T n / Nst)))
+          ≤ 4 * (D.K0 n + 1) * Nst * Real.exp (D.Lp n R * D.T n) := by
+            have h4 : 0 ≤ 4 * (D.K0 n + 1) := by positivity
+            exact mul_le_mul (mul_le_mul_of_nonneg_left hjN' h4) hexp (Real.exp_pos _).le
+              (by positivity)
+        _ ≤ 2 ^ (q + 1) * D.eps1 n := hb.c2
+    · rw [e]
+      calc 2 * (j : ℝ) * Real.exp (D.Lp n R * ((j : ℝ) * (D.T n / Nst))) * D.rho R A
+          ≤ 2 * Nst * Real.exp (D.Lp n R * D.T n) * D.rho R A := by
+            refine mul_le_mul_of_nonneg_right ?_ hρ
+            exact mul_le_mul (by linarith) hexp (Real.exp_pos _).le (by positivity)
+        _ ≤ D.eps1 n := hb.c3
+    · show ũ 0 = U D.L D.κ 0 (W 0)
+      rw [U_zero, hW0']
+      exact hũ0
+    · intro i
+      rw [hsz]
+      exact hstep i
+  have hbnd : ∀ j ≤ Nst, ‖ũ j‖ ≤ D.K0 n + 1 := by
+    intro j hj
+    rcases Nat.eq_zero_or_pos j with rfl | hj1
+    · rw [hũ0]
+      have := le_uniformRadius (L := D.L) hAb D.κ D.β D.γ
+      have : D.Abar n ≤ D.K0 n := this
+      linarith
+    · have h1 := hint j hj1 hj
+      have h2 : ‖U D.L D.κ ((j : ℝ) * (D.T n / Nst)) (W ((j : ℝ) * (D.T n / Nst)))‖ ≤ D.K0 n := by
+        rw [norm_U]; exact hWb _
+      calc ‖ũ j‖ = ‖(ũ j - U D.L D.κ ((j : ℝ) * (D.T n / Nst)) (W ((j : ℝ) * (D.T n / Nst)))) +
+            U D.L D.κ ((j : ℝ) * (D.T n / Nst)) (W ((j : ℝ) * (D.T n / Nst)))‖ := by
+            rw [sub_add_cancel]
+        _ ≤ _ := norm_add_le _ _
+        _ ≤ D.eps1 n + D.K0 n := add_le_add h1 h2
+        _ ≤ D.K0 n + 1 := by linarith
+  have hNst : (0 : ℝ) < Nst := by exact_mod_cast hb.hNst
+  have hTN : (Nst : ℝ) * (D.T n / Nst) = D.T n := by field_simp
+  have hfin := hint Nst hb.hNst le_rfl
+  rw [hTN] at hfin
+  -- the detector: PDE versus Galerkin
+  have hreal := rev_co_det (L := D.L) D.Rh D.H (D.Ah : ℝ) D.hHerm
+  have hasq : asq (D.σ0 n) u₀ ≤ (2 * D.K0 n + D.Abar n + 1) ^ 2 := by
+    have h1 := D.anorm_u0_le x
+    have h2 : asq (D.σ0 n) u₀ = anorm (D.σ0 n) u₀ ^ 2 := by
+      rw [anorm, Real.sq_sqrt (asq_nonneg _ _)]
+    rw [h2]
+    have h3 := anorm_nonneg (D.σ0 n) u₀
+    nlinarith
+  have hM : 0 < 2 * D.K0 n + D.Abar n + 1 := by linarith
+  have hχs : ASum (D.σ0 n) D.χ := asum_fin (mkB_supported _ _ _) _
+  have hB : ‖w 0‖ ≤ D.Abar n := by rw [hw0]; exact hnorm
+  have hRM : 2 * D.K0 n ≤ 2 * D.K0 n + D.Abar n + 1 := by linarith
+  have ha : ASum (D.σ0 n) (w 0) := by rw [hw0]; exact asum_fin hu₀s _
+  have h0' : asq (D.σ0 n) (w 0) ≤ (2 * D.K0 n + D.Abar n + 1) ^ 2 := by rw [hw0]; exact hasq
+  have hS : ∀ k ∉ box R, ((R : ℝ) + 1) ≤ size k := fun k hk => size_ge hk
+  have hW0'' : W 0 = trunc (box R) (w 0) := by rw [hW0, hw0]
+  have hRB : uniformRadius D.L D.κ D.β D.γ (D.Abar n) ≤ D.K0 n := le_rfl
+  have hpde := pde_detector_poly hL hγ hreal hσ hM hT hχs hw hB hwb hRB hRM ha h0' hS hWs hWd
+    hW0''
+  rw [hw0] at hpde
+  have hU : U D.L D.κ (D.T n) (w (D.T n)) = u (D.T n) := U_U_neg _ _ _ _
+  rw [hU] at hpde
+  -- the readout
+  have hUW : ‖U D.L D.κ (D.T n) (W (D.T n))‖ ≤ D.K0 n := by rw [norm_U]; exact hWb _
+  have hũN := hbnd Nst le_rfl
+  have hC := Cdet_nonneg hL D.χ
+  have hlip := Jdet_lipschitz hL hreal (ũ Nst) (U D.L D.κ (D.T n) (W (D.T n)))
+  have herr : |Jdet D.L D.χ (ũ Nst) - Jdet D.L D.χ (u (D.T n))| < D.mg n := by
+    have e1 : |Jdet D.L D.χ (ũ Nst) - Jdet D.L D.χ (U D.L D.κ (D.T n) (W (D.T n)))| ≤
+        D.mg n / 4 := by
+      refine hlip.trans ?_
+      refine le_trans ?_ (D.Cdet_eps1 n)
+      have hs : ‖ũ Nst‖ + ‖U D.L D.κ (D.T n) (W (D.T n))‖ ≤ 2 * D.K0 n + 1 := by linarith
+      have h0' : 0 ≤ ‖ũ Nst‖ + ‖U D.L D.κ (D.T n) (W (D.T n))‖ := by positivity
+      calc Cdet D.L D.χ * (‖ũ Nst‖ + ‖U D.L D.κ (D.T n) (W (D.T n))‖) *
+            ‖ũ Nst - U D.L D.κ (D.T n) (W (D.T n))‖
+          ≤ Cdet D.L D.χ * (2 * D.K0 n + 1) * D.eps1 n := by
+            refine mul_le_mul (mul_le_mul_of_nonneg_left hs hC) hfin (norm_nonneg _) ?_
+            positivity
+        _ = _ := rfl
+    have e2 : |Jdet D.L D.χ (U D.L D.κ (D.T n) (W (D.T n))) - Jdet D.L D.χ (u (D.T n))| ≤
+        D.mg n / 2 := by
+      rw [abs_sub_comm]
+      exact hpde.trans ((D.Phi_le n R hu₀s (D.anorm_u0_le x)).trans hb.c4)
+    have := D.mg_pos n
+    calc |Jdet D.L D.χ (ũ Nst) - Jdet D.L D.χ (u (D.T n))|
+        ≤ |Jdet D.L D.χ (ũ Nst) - Jdet D.L D.χ (U D.L D.κ (D.T n) (W (D.T n)))| +
+          |Jdet D.L D.χ (U D.L D.κ (D.T n) (W (D.T n))) - Jdet D.L D.χ (u (D.T n))| :=
+          abs_sub_le _ _ _
+      _ ≤ D.mg n / 4 + D.mg n / 2 := add_le_add e1 e2
+      _ < D.mg n := by linarith
+  have hAh : (0 : ℝ) < D.Ah := by exact_mod_cast D.hAh
+  have hJ : Jdet D.L D.χ (ũ Nst) =
+      ((cprod (R + D.Rh) (cprod R (grev (ord0 (Cs Nst))) (ord0 D.H)) (ord0 (Cs Nst)) 0
+        (0, 0)).re : ℝ) / (A ^ 2 * D.Ah * D.L) :=
+    Jdet_int hL R D.Rh (Cs Nst) D.H hA hAh (hsupp Nst) D.hH D.hHerm
+  have hpos : 0 < A ^ 2 * D.Ah * D.L := by positivity
+  refine ⟨⟨fun hx => ?_, fun hlt => ?_⟩, hbnd⟩
+  · have h1 := hdec.1 hx
+    have h3 : D.θ < Jdet D.L D.χ (ũ Nst) := by linarith [(abs_lt.1 herr).1]
+    rw [hJ, lt_div_iff₀ hpos] at h3
+    exact h3
+  · by_contra hx
+    have h1 := hdec.2 hx
+    have h3 : Jdet D.L D.χ (ũ Nst) < D.θ := by linarith [(abs_lt.1 herr).2]
+    rw [hJ, div_lt_iff₀ hpos] at h3
+    linarith
+
+end RDev
+
 end PVNP.Eval
