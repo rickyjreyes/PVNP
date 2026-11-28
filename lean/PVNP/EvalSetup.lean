@@ -25,6 +25,10 @@ inductive SInstr
   | div (q r a d : Fin KK)
   | mov (t a : Fin KK)
   | clr (t : Fin KK)
+  /-- Read the word at bit `e` of `V + E` (offset binary, width `Wb`, at most `M` words). -/
+  | crd (t V E e mask half : Fin KK) (Wb M : ℕ)
+  /-- Add `w · 2^e` to `O`. -/
+  | cwr (O w e : Fin KK)
 
 namespace SInstr
 
@@ -36,6 +40,8 @@ def prog : SInstr → RProg KK
   | div q r a d => cdiv q r a d S1 S2 S3 S4 O1
   | mov t a => RProg.mov t a
   | clr t => RProg.clr t
+  | crd t V E e mask half _ _ => RProg.crd t V E e S1 mask half O1
+  | cwr O w e => RProg.cwr O w e S1 S2 O1
 
 def eff : SInstr → (Fin KK → ℤ) → Fin KK → ℤ
   | add t a b => fAdd t a b
@@ -45,17 +51,23 @@ def eff : SInstr → (Fin KK → ℤ) → Fin KK → ℤ
   | div q r a d => fCdiv q r a d
   | mov t a => fMov t a
   | clr t => fClr t
+  | crd t V E e _ _ Wb _ => fCrd Wb t V E e
+  | cwr O w e => fCwr O w e
 
 def pre : SInstr → ℕ → (Fin KK → ℤ) → Prop
   | mul _ _ _ => pMul S1 S2 S3
   | shl _ s => pShl s S1 O1
   | div _ _ a d => pCdiv a d S1 S2 S3 S4 O1
+  | crd _ V E e mask half Wb M => pCrd Wb M V E e S1 mask half O1
+  | cwr _ _ e => pCwr e S1 S2 O1
   | _ => pT
 
 def cost : SInstr → ℕ → (Fin KK → ℤ) → ℕ
   | mul _ _ _ => cMul
   | shl _ _ => cShl
   | div _ _ _ _ => cCdiv
+  | crd _ _ _ _ _ _ _ _ => cCrd
+  | cwr _ _ _ => cCwr
   | _ => cP
 
 /-- The reserved registers: the scratch of the macros and the unit. -/
@@ -70,11 +82,15 @@ def tgt : SInstr → List (Fin KK)
   | div q r _ _ => [q, r]
   | mov t _ => [t]
   | clr t => [t]
+  | crd t _ _ _ _ _ _ _ => [t]
+  | cwr O _ _ => [O]
 
 /-- Well-formedness: no reserved register is written, and the macro side conditions hold. -/
 def ok : SInstr → Prop
   | mul t _ b => t ∉ rsv ∧ b ≠ S1
   | div q r _ d => q ∉ rsv ∧ r ∉ rsv ∧ q ≠ r ∧ d ≠ r ∧ d ≠ q
+  | crd t _ _ e mask half _ _ => t ∉ rsv ∧ t ≠ mask ∧ t ≠ half ∧ t ≠ e ∧ mask ≠ S1 ∧ half ≠ S1
+  | cwr O _ e => O ∉ rsv ∧ e ≠ S1
   | i => ∀ t ∈ i.tgt, t ∉ rsv
 
 theorem spec (i : SInstr) (h : i.ok) : ASpec i.prog i.pre i.eff i.cost := by
@@ -98,17 +114,25 @@ theorem spec (i : SInstr) (h : i.ok) : ASpec i.prog i.pre i.eff i.cost := by
       h4 h5
   | mov t a => exact aspec_mov t a
   | clr t => exact aspec_clr t
+  | crd t V E e mask half Wb M =>
+    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
+    simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1
+    exact aspec_crd h1.1 h1.2.2.2.2 (by decide) h2 h3 h4 (Ne.symm h5) (Ne.symm h6) Wb M
+  | cwr O w e =>
+    obtain ⟨h1, h2⟩ := h
+    simp only [rsv, List.mem_cons, List.not_mem_nil, or_false, not_or] at h1
+    exact aspec_cwr (by decide) (by decide) (by decide) (Ne.symm h2) h1.1 h1.2.1
 
 /-- An instruction leaves every register it does not write unchanged. -/
 theorem eff_frame (i : SInstr) {m : Fin KK} (hm : m ∉ i.tgt) (σ : Fin KK → ℤ) : i.eff σ m = σ m := by
   cases i <;> simp only [tgt, List.mem_cons, List.not_mem_nil, or_false, not_or] at hm <;>
-    simp [eff, fAdd, fSub, fMul, fShl, fCdiv, fMov, fClr, Function.update_apply, hm]
+    simp [eff, fAdd, fSub, fMul, fShl, fCdiv, fMov, fClr, fCrd, fCwr, Function.update_apply, hm]
 
 /-- The cost of every instruction is at most `cI N`. -/
 def cI (N : ℕ) : ℕ := 20 * (N + 5) * (2 * N + 2)
 
 theorem cost_le (i : SInstr) (N : ℕ) (σ : Fin KK → ℤ) : i.cost N σ ≤ cI N := by
-  cases i <;> simp only [cost, cP, cMul, cShl, cCdiv, mulCost, cI] <;> nlinarith
+  cases i <;> simp only [cost, cP, cMul, cShl, cCdiv, cCrd, cCwr, mulCost, cI] <;> nlinarith
 
 end SInstr
 
@@ -235,5 +259,76 @@ theorem cstL_tgt (t : Fin KK) (c : ℕ) : ∀ m ∈ SL.tgt (cstL t c), m = t := 
       rcases hm with rfl | hm
       · rfl
       · exact ih hm
+
+/-! ### Counted repetition -/
+
+/-- Repeat `body` while the counter `c` is nonzero, decrementing it after each pass. -/
+def rep (c : Fin KK) (body : List SInstr) : RProg KK :=
+  .loop c (SL.prog (body ++ [SInstr.sub c c O1]))
+
+/-- One pass of a repetition. -/
+def repG (c : Fin KK) (body : List SInstr) : (Fin KK → ℤ) → Fin KK → ℤ :=
+  SL.eff (body ++ [SInstr.sub c c O1])
+
+theorem repG_ctr (c : Fin KK) (body : List SInstr) (hcO : c ≠ O1) (hc : c ∉ SL.tgt body)
+    (hO : O1 ∉ SL.tgt body) (σ : Fin KK → ℤ) (h1 : σ O1 = 1) : ∀ i, (repG c body)^[i] σ c = σ c - i ∧
+      (repG c body)^[i] σ O1 = 1
+  | 0 => by simp [h1]
+  | i + 1 => by
+    obtain ⟨ih1, ih2⟩ := repG_ctr c body hcO hc hO σ h1 i
+    rw [Function.iterate_succ_apply']
+    set τ := (repG c body)^[i] σ
+    have e1 : repG c body τ c = τ c - 1 := by
+      simp only [repG, SL.eff_append, SL.eff, SInstr.eff, fSub]
+      rw [Function.update_apply, if_pos rfl, SL.eff_frame body hc, SL.eff_frame body hO, ih2]
+    have e2 : repG c body τ O1 = 1 := by
+      simp only [repG, SL.eff_append, SL.eff, SInstr.eff, fSub]
+      rw [Function.update_apply, if_neg (Ne.symm hcO), SL.eff_frame body hO, ih2]
+    refine ⟨?_, e2⟩
+    rw [e1, ih1]
+    push_cast
+    ring
+
+/-- **Counted repetition.** From a file with counter `k`, the loop runs `k` passes. -/
+theorem run_rep (c : Fin KK) (body : List SInstr) (hok : ∀ i ∈ body, i.ok) (hcr : c ∉ SInstr.rsv)
+    (hc : c ∉ SL.tgt body) (hO : O1 ∉ SL.tgt body) (N B k : ℕ) (σ : Fin KK → ℤ) (h1 : σ O1 = 1)
+    (hck : σ c = k) (hk : (k : ℤ) < 2 ^ N)
+    (hpre : ∀ j < k, SL.pre body N ((repG c body)^[j] σ) ∧
+      SL.cost (body ++ [SInstr.sub c c O1]) N ((repG c body)^[j] σ) ≤ B)
+    (l : List (RC KK)) (hl : l.length = N) (hr : rv l = fun i => tc N (σ i)) :
+    ∃ l' cst, Run (rep c body) l l' cst ∧ l'.length = N ∧
+      rv l' = (fun i => tc N ((repG c body)^[k] σ i)) ∧ cst ≤ k * (2 * N + 2 + B) + (2 * N + 2) := by
+  have hok' : ∀ i ∈ body ++ [SInstr.sub c c O1], i.ok := by
+    intro i hi
+    rw [List.mem_append] at hi
+    rcases hi with hi | hi
+    · exact hok i hi
+    · simp only [List.mem_singleton] at hi
+      subst hi
+      intro t ht
+      simp only [SInstr.tgt, List.mem_singleton] at ht
+      rw [ht]; exact hcr
+  have hP := SL.spec _ hok'
+  have hcO : c ≠ O1 := by
+    intro h; apply hcr; rw [h]; simp [SInstr.rsv]
+  have hctr := repG_ctr c body hcO hc hO σ h1
+  obtain ⟨l', cst, r, hn, hv, -, hcst⟩ := aspec_loop hP N B
+    (fun j τ => j ≤ k ∧ τ = (repG c body)^[k - j] σ)
+    (fun j τ ⟨hj, hτ⟩ => by
+      refine ⟨?_, lt_of_le_of_lt (by exact_mod_cast hj : (j : ℤ) ≤ k) hk⟩
+      rw [hτ, (hctr _).1, hck]; push_cast; omega)
+    (fun j τ ⟨hj, hτ⟩ => by
+      have hj' : k - (j + 1) < k := by omega
+      obtain ⟨hp, hcB⟩ := hpre (k - (j + 1)) hj'
+      refine ⟨?_, ?_, by omega, ?_⟩
+      · rw [hτ, SL.pre_append]
+        exact ⟨hp, trivial, trivial⟩
+      · rw [hτ]; exact hcB
+      · rw [hτ]
+        show repG c body ((repG c body)^[k - (j + 1)] σ) = (repG c body)^[k - j] σ
+        rw [← Function.iterate_succ_apply' (repG c body)]
+        congr 1; omega)
+    k l σ hl hr ⟨le_rfl, by simp⟩
+  exact ⟨l', cst, r, hn, hv, hcst⟩
 
 end PVNP.Discrete.SweepReg.Ev
