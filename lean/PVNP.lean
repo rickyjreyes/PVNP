@@ -363,3 +363,5 @@ import PVNP.EvalRec
 import PVNP.EvalSpec
 -- Phase XXXII: the mode loop of one order of the integer Taylor recurrence, with exact values.
 import PVNP.EvalMode
+-- Phase XXXII: the integer Taylor recurrence over all orders as a register program (level loop).
+import PVNP.EvalOrder
