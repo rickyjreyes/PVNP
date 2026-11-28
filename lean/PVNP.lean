@@ -367,3 +367,5 @@ import PVNP.EvalMode
 import PVNP.EvalOrder
 -- Phase XXXII: one integration step on the TM (packed Horner sum over orders, rounding loop).
 import PVNP.EvalStep
+-- Phase XXXII: the integration loop on the TM (rounded Taylor steps, exact values and costs).
+import PVNP.EvalInteg
