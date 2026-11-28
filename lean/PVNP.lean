@@ -357,3 +357,5 @@ import PVNP.EvalTaylor
 import PVNP.EvalWords
 -- Phase XXXII: bookkeeping for one order of the integer Taylor recurrence.
 import PVNP.EvalLevel
+-- Phase XXXII: the products of one order of the integer Taylor recurrence as a register program.
+import PVNP.EvalRec

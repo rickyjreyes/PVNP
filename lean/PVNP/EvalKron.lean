@@ -18,7 +18,9 @@ multiplication of two integers**.
 * **Decoding** (`kv_decode`, `digit_sum`). For digit width `W ≥ 2s + 1` and integer
   coefficients in `[−⌊X/2⌋, X − ⌊X/2⌋)`, adding the constant `⌊X/2⌋ Σ_p X^p` (`excess`) turns the
   Kronecker value into a number whose base-`X` digits are `⌊X/2⌋ + f(n, k)` at the exponents of
-  `(n, k)` (`ex_digits`, `ex_inj`, `ex_lt`).
+  `(n, k)` (`ex_digits`, `ex_inj`, `ex_lt`), for any number of digits `M ≥ (q + 1) W²`.
+* `kv_offset`: moving an array to a larger offset multiplies its Kronecker value by a power of
+  the base.
 -/
 
 namespace PVNP.Eval
@@ -298,13 +300,12 @@ theorem ex_lt {W s q n : ℕ} {k : ℤ × ℤ} (hk : k ∈ box s) (hW : 2 * s + 
 /-- **Decoding.** With digit width `W ≥ 2s + 1` and coefficients in `[−⌊X/2⌋, X − ⌊X/2⌋)`, the
 Kronecker value plus the excess constant is a number whose base-`X` digits are the words
 `⌊X/2⌋ + f(n, k)` at the exponents of `(n, k)`. -/
-theorem kv_decode (X W s q : ℕ) {f : ℕ → ℤ × ℤ → ℤ} (hW : 2 * s + 1 ≤ W)
+theorem kv_decode (X W s q M : ℕ) {f : ℕ → ℤ × ℤ → ℤ} (hW : 2 * s + 1 ≤ W)
+    (hM : (q + 1) * (W * W) ≤ M)
     (hb : ∀ n k, -((X / 2 : ℕ) : ℤ) ≤ f n k ∧ f n k < ((X - X / 2 : ℕ) : ℤ)) :
     ∃ w : ℕ → ℕ, (∀ p, w p < X) ∧
-      kv X W s q f + (excess X ((q + 1) * (W * W)) : ℤ) =
-        ((∑ p ∈ range ((q + 1) * (W * W)), w p * X ^ p : ℕ) : ℤ) ∧
+      kv X W s q f + (excess X M : ℤ) = ((∑ p ∈ range M, w p * X ^ p : ℕ) : ℤ) ∧
       ∀ n ≤ q, ∀ k ∈ box s, (w (ex W s n k) : ℤ) = ((X / 2 : ℕ) : ℤ) + f n k := by
-  set M := (q + 1) * (W * W)
   set D := range (q + 1) ×ˢ box s
   let φ : ℕ → ℤ := fun p => ∑ a ∈ D.filter (fun a => ex W s a.1 a.2 = p), f a.1 a.2
   have hfib : ∀ p, φ p = 0 ∨ ∃ a ∈ D, ex W s a.1 a.2 = p ∧ φ p = f a.1 a.2 := by
@@ -355,8 +356,8 @@ theorem kv_decode (X W s q : ℕ) {f : ℕ → ℤ × ℤ → ℤ} (hW : 2 * s +
     exact_mod_cast this
   · -- the Kronecker value regrouped by exponent
     have hmaps : ∀ a ∈ D, ex W s a.1 a.2 ∈ range M := fun a ha =>
-      Finset.mem_range.2 (ex_lt (Finset.mem_product.1 ha).2 hW
-        (by have := Finset.mem_range.1 (Finset.mem_product.1 ha).1; omega))
+      Finset.mem_range.2 (lt_of_lt_of_le (ex_lt (Finset.mem_product.1 ha).2 hW
+        (by have := Finset.mem_range.1 (Finset.mem_product.1 ha).1; omega)) hM)
     have hkv : kv X W s q f = ∑ p ∈ range M, φ p * (X : ℤ) ^ p := by
       rw [kv_eq, ← Finset.sum_fiberwise_of_maps_to hmaps]
       refine Finset.sum_congr rfl fun p _ => ?_
@@ -383,5 +384,28 @@ theorem kv_decode (X W s q : ℕ) {f : ℕ → ℤ × ℤ → ℤ} (hW : 2 * s +
         exact ⟨Finset.mem_product.2 ⟨Finset.mem_range.2 (by omega), hk⟩, rfl⟩
     show ∑ a ∈ D.filter (fun a => ex W s a.1 a.2 = ex W s n k), f a.1 a.2 = f n k
     rw [hfiber, Finset.sum_singleton]
+
+/-- **Changing the offset.** For an array supported on the box of radius `s`, the Kronecker
+value with offset `s + d` is `X^{d (1 + W)}` times the one with offset `s`. -/
+theorem kv_offset (X W s d q : ℕ) {f : ℕ → ℤ × ℤ → R} (hf : Supp s q f) :
+    kv X W (s + d) q f = (X : R) ^ (d * (1 + W)) * kv X W s q f := by
+  unfold kv
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  have hsub : box s ⊆ box (s + d) := by
+    intro k hk
+    rw [mem_box] at hk ⊢
+    push_cast
+    omega
+  rw [← Finset.sum_subset hsub (fun k _ hk => by rw [hf n k (Or.inr hk), zero_mul]),
+    Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  rw [mem_box] at hk
+  have e : ex W (s + d) n k = ex W s n k + d * (1 + W) := by
+    unfold ex
+    have e1 : (k.1 + ((s + d : ℕ) : ℤ)).toNat = (k.1 + s).toNat + d := by push_cast; omega
+    have e2 : (k.2 + ((s + d : ℕ) : ℤ)).toNat = (k.2 + s).toNat + d := by push_cast; omega
+    rw [e1, e2]; ring
+  rw [e, pow_add]; ring
 
 end PVNP.Eval
