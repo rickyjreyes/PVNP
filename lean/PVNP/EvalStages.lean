@@ -197,4 +197,98 @@ theorem st2_vals (D : RDev) (σ : Fin KK → ℤ) (Wb Wq a : ℕ) (hO : σ O1 = 
   repeat' constructor
   all_goals first | rfl | (push_cast; ring_nf)
 
+/-! ### The counted loops of the setup -/
+
+/-- Horner accumulation `E ↦ E X + h`. -/
+def hornE (X h E : ℤ) : ℕ → ℤ
+  | 0 => E
+  | i + 1 => hornE X h E i * X + h
+
+theorem hornE_zero_eq (X h : ℤ) : ∀ i, hornE X h 0 i = ∑ p ∈ Finset.range i, h * X ^ p
+  | 0 => by simp [hornE]
+  | i + 1 => by
+    rw [hornE, hornE_zero_eq X h i, Finset.sum_range_succ', Finset.sum_mul]
+    simp only [pow_zero, mul_one, pow_succ]
+    congr 1
+    exact Finset.sum_congr rfl fun p _ => by ring
+
+theorem hornE_excess (Wb i : ℕ) :
+    hornE ((2 ^ Wb : ℕ) : ℤ) ((2 ^ Wb / 2 : ℕ) : ℤ) 0 i = (excess (2 ^ Wb) i : ℤ) := by
+  rw [hornE_zero_eq, excess]
+  push_cast
+  rfl
+
+theorem iter_ex (t : Fin KK) (htC : t ≠ CTR) (htX : t ≠ XX) (htH : t ≠ HLF) (htO : t ≠ O1)
+    (σ : Fin KK → ℤ) (hO : σ O1 = 1) : ∀ i,
+    (repG CTR [SInstr.mul t t XX, SInstr.add t t HLF])^[i] σ t = hornE (σ XX) (σ HLF) (σ t) i ∧
+    (repG CTR [SInstr.mul t t XX, SInstr.add t t HLF])^[i] σ CTR = σ CTR - i ∧
+    ∀ m, m ≠ t → m ≠ CTR → (repG CTR [SInstr.mul t t XX, SInstr.add t t HLF])^[i] σ m = σ m
+  | 0 => by simp [hornE]
+  | i + 1 => by
+    obtain ⟨h1, h2, h3⟩ := iter_ex t htC htX htH htO σ hO i
+    rw [Function.iterate_succ_apply']
+    set τ := (repG CTR [SInstr.mul t t XX, SInstr.add t t HLF])^[i] σ
+    have hX := h3 XX (Ne.symm htX) (by decide)
+    have hH := h3 HLF (Ne.symm htH) (by decide)
+    have hO' := h3 O1 (Ne.symm htO) (by decide)
+    refine ⟨?_, ?_, fun m hm1 hm2 => ?_⟩
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fAdd, fSub,
+        Function.update_apply, if_neg htC, if_true, if_neg (Ne.symm htH)]
+      rw [h1, hX, hH, hornE]
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fAdd, fSub,
+        Function.update_apply, if_true, if_neg (Ne.symm htC),
+        if_neg (Ne.symm htO)]
+      rw [h2, hO', hO]; push_cast; ring
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fAdd, fSub,
+        Function.update_apply, if_neg hm1, if_neg hm2]
+      exact h3 m hm1 hm2
+
+theorem iter_pow (t b : Fin KK) (htC : t ≠ CTR) (htb : t ≠ b) (hbC : b ≠ CTR) (htO : t ≠ O1)
+    (σ : Fin KK → ℤ) (hO : σ O1 = 1) : ∀ i,
+    (repG CTR [SInstr.mul t t b])^[i] σ t = σ t * σ b ^ i ∧
+    (repG CTR [SInstr.mul t t b])^[i] σ CTR = σ CTR - i ∧
+    ∀ m, m ≠ t → m ≠ CTR → (repG CTR [SInstr.mul t t b])^[i] σ m = σ m
+  | 0 => by simp
+  | i + 1 => by
+    obtain ⟨h1, h2, h3⟩ := iter_pow t b htC htb hbC htO σ hO i
+    rw [Function.iterate_succ_apply']
+    set τ := (repG CTR [SInstr.mul t t b])^[i] σ
+    have hb := h3 b (Ne.symm htb) hbC
+    have hO' := h3 O1 (Ne.symm htO) (by decide)
+    refine ⟨?_, ?_, fun m hm1 hm2 => ?_⟩
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fSub,
+        Function.update_apply, if_neg htC, if_true]
+      rw [h1, hb]; ring
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fSub,
+        Function.update_apply, if_true, if_neg (Ne.symm htC),
+        if_neg (Ne.symm htO)]
+      rw [h2, hO', hO]; push_cast; ring
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fSub,
+        Function.update_apply, if_neg hm1, if_neg hm2]
+      exact h3 m hm1 hm2
+
+theorem iter_fact (σ : Fin KK → ℤ) (hO : σ O1 = 1) (c : ℕ) (hc : σ CTR = c) : ∀ i, i ≤ c →
+    (repG CTR [SInstr.mul QF QF CTR])^[i] σ QF = σ QF * (c.descFactorial i : ℤ) ∧
+    (repG CTR [SInstr.mul QF QF CTR])^[i] σ CTR = c - i ∧
+    ∀ m, m ≠ QF → m ≠ CTR → (repG CTR [SInstr.mul QF QF CTR])^[i] σ m = σ m
+  | 0, _ => by simp [hc]
+  | i + 1, hi => by
+    obtain ⟨h1, h2, h3⟩ := iter_fact σ hO c hc i (by omega)
+    rw [Function.iterate_succ_apply']
+    set τ := (repG CTR [SInstr.mul QF QF CTR])^[i] σ
+    have hO' := h3 O1 (by decide) (by decide)
+    refine ⟨?_, ?_, fun m hm1 hm2 => ?_⟩
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fSub,
+        Function.update_apply, if_neg (show QF ≠ CTR by decide), if_true]
+      rw [h1, h2, Nat.descFactorial_succ]
+      push_cast [Nat.cast_sub (by omega : i ≤ c)]
+      ring
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fSub,
+        Function.update_apply, if_true, if_neg (show CTR ≠ QF by decide),
+        if_neg (show O1 ≠ QF by decide)]
+      rw [h2, hO', hO]; push_cast; ring
+    · simp only [repG, List.cons_append, List.nil_append, SL.eff, SInstr.eff, fMul, fSub,
+        Function.update_apply, if_neg hm1, if_neg hm2]
+      exact h3 m hm1 hm2
+
 end PVNP.Discrete.SweepReg.Ev
