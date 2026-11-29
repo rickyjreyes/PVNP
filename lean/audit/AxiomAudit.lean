@@ -2039,19 +2039,14 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Eval.supp_cprod
 #print axioms PVNP.Eval.boxSupp_cprod
 #print axioms PVNP.Eval.co_Aop
-#print axioms PVNP.Eval.co_add'
 #print axioms PVNP.Eval.co_cauchyH
 #print axioms PVNP.Eval.co_coeff_succ
 #print axioms PVNP.Eval.co_coeff_supp
 #print axioms PVNP.Eval.co_csmul
 #print axioms PVNP.Eval.co_rsmul
-#print axioms PVNP.Eval.co_sum'
-#print axioms PVNP.Eval.co_trunc'
 #print axioms PVNP.Eval.coeff_supported
 #print axioms PVNP.Eval.cprod_congr
-#print axioms PVNP.Eval.cprod_congr'
 #print axioms PVNP.Eval.cprod_scale
-#print axioms PVNP.Eval.cprod_scale'
 #print axioms PVNP.Eval.cprod_smul_left
 #print axioms PVNP.Eval.cprod_smul_right
 #print axioms PVNP.Eval.cub_congr
@@ -2101,14 +2096,11 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Eval.kv_im
 #print axioms PVNP.Eval.kv_re
 #print axioms PVNP.Eval.kv_succ
-#print axioms PVNP.Eval.kv_trunc'
 #print axioms PVNP.Eval.modeOf.eq_1
 #print axioms PVNP.Eval.modeOf_mem
 #print axioms PVNP.Eval.reHom.eq_1
 #print axioms PVNP.Eval.re_mul_int
 #print axioms PVNP.Eval.sum_box_eq
-#print axioms PVNP.Eval.supp_trunc'
-#print axioms PVNP.Eval.trunc'.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.lprod_cost
 #print axioms PVNP.Discrete.SweepReg.Ev.run_lprod
 #print axioms PVNP.Discrete.SweepReg.gim_mul
@@ -2135,10 +2127,8 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.aspec_shl_l
 #print axioms PVNP.Discrete.SweepReg.aspec_sub
 #print axioms PVNP.Discrete.SweepReg.sum_digits
-#print axioms PVNP.Discrete.SweepReg.tc_one'
 #print axioms PVNP.Discrete.SweepReg.tc_toNat
 #print axioms PVNP.Discrete.SweepReg.tc_upd
-#print axioms PVNP.Discrete.SweepReg.tc_zero'
 #print axioms PVNP.Discrete.SweepReg.Ev.FMB.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.aNI.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.aNR.eq_1
@@ -2198,7 +2188,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Eval.gco_boxSupp
 #print axioms PVNP.Eval.gco_zero
 #print axioms PVNP.Eval.grev_boxSupp
-#print axioms PVNP.Eval.kv_congr'
 #print axioms PVNP.Eval.kv_cub
 #print axioms PVNP.Eval.kv_level_products
 #print axioms PVNP.Eval.kv_quin
@@ -2237,7 +2226,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.FRB.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.HBc.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.RBc.eq_1
-#print axioms PVNP.Discrete.SweepReg.Ev.W_bound2'
 #print axioms PVNP.Discrete.SweepReg.Ev.hacc.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.hacc.eq_2
 #print axioms PVNP.Discrete.SweepReg.Ev.hblk.eq_1
@@ -2357,7 +2345,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.GalerkinTaylor.taylorStep.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.gC.eq_1
 #print axioms PVNP.Eval.BR_mono
-#print axioms PVNP.Eval.BR_nonneg'
 #print axioms PVNP.Eval.Budget.c1
 #print axioms PVNP.Eval.Budget.c2
 #print axioms PVNP.Eval.Budget.c3
@@ -2476,12 +2463,9 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Eval.RDev.pbr_fq
 #print axioms PVNP.Eval.RDev.pbr_mex
 #print axioms PVNP.Eval.RDev.pbr_mono
-#print axioms PVNP.Eval.RDev.qf_le'
 #print axioms PVNP.Eval.RDev.sbar_ge
 #print axioms PVNP.Eval.RDev.sum_wt_le
-#print axioms PVNP.Eval.energyBudget_nonneg'
 #print axioms PVNP.Eval.exp_half_le_two_pow
-#print axioms PVNP.Eval.le_exp_self'
 #print axioms PVNP.Eval.nu_pow_mono
 #print axioms PVNP.Eval.one_le_nu
 #print axioms PVNP.Eval.pbr_BR
@@ -2665,7 +2649,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.idx_modeOf
 #print axioms PVNP.Discrete.SweepReg.Ev.ldBody.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.ldBody_frame
-#print axioms PVNP.Discrete.SweepReg.Ev.ldBody_frame'
 #print axioms PVNP.Discrete.SweepReg.Ev.ldIter
 #print axioms PVNP.Discrete.SweepReg.Ev.ldPass
 #print axioms PVNP.Discrete.SweepReg.Ev.ldPass_pre
@@ -2690,7 +2673,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.EvC.Wb.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.EvC.a.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.EvC.q.eq_1
-#print axioms PVNP.Discrete.SweepReg.Ev.SL.eff_frame'
 #print axioms PVNP.Discrete.SweepReg.Ev.SL.tgt_append
 #print axioms PVNP.Discrete.SweepReg.Ev.T_st1.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.T_st2.eq_1
@@ -2806,7 +2788,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.fr7
 #print axioms PVNP.Discrete.SweepReg.Ev.fr8
 #print axioms PVNP.Discrete.SweepReg.Ev.fr9
-#print axioms PVNP.Discrete.SweepReg.Ev.ne_of_mem'
 #print axioms PVNP.Discrete.SweepReg.Ev.nm_of_sub
 #print axioms PVNP.Discrete.SweepReg.Ev.repG_frame
 #print axioms PVNP.Discrete.SweepReg.Ev.s1.eq_1
@@ -2867,7 +2848,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.ok_stE
 #print axioms PVNP.Discrete.SweepReg.Ev.pre_stA
 #print axioms PVNP.Discrete.SweepReg.Ev.run_SL
-#print axioms PVNP.Discrete.SweepReg.Ev.run_rep'
 #print axioms PVNP.Discrete.SweepReg.Ev.run_setup
 #print axioms PVNP.Discrete.SweepReg.Ev.Asc.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.Asc_pos
@@ -2937,7 +2917,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.NPB.const
 #print axioms PVNP.Discrete.SweepReg.Ev.NPB.id
 #print axioms PVNP.Discrete.SweepReg.Ev.NPB.le
-#print axioms PVNP.Discrete.SweepReg.Ev.NPB.mono'
 #print axioms PVNP.Discrete.SweepReg.Ev.NPB.mul
 #print axioms PVNP.Discrete.SweepReg.Ev.NPB.pow
 #print axioms PVNP.Discrete.SweepReg.Ev.REB.add
@@ -2952,7 +2931,6 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.one_le_nu_pow
 #print axioms PVNP.Discrete.SweepReg.Ev.Etot_cW
 #print axioms PVNP.Discrete.SweepReg.Ev.Mcv_nonneg
-#print axioms PVNP.Discrete.SweepReg.Ev.NPB.comp'
 #print axioms PVNP.Discrete.SweepReg.Ev.Ptot.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.Xtot.eq_1
 #print axioms PVNP.Discrete.SweepReg.Ev.card_eq
