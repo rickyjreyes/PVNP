@@ -6,7 +6,7 @@ window.PVNP_DATA = {
  "inventory": {
   "path": "pvnp/proofs/manuscript-lean-inventory.md",
   "date": "2026-11-14",
-  "blob": "007e3547e386d76b195ac13a3f518ae6b503adaa",
+  "blob": "f29ed16a001fea785a508a2fd54a2a4ff0876b97",
   "url": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md",
   "table": {
    "parts": {
@@ -100,7 +100,7 @@ window.PVNP_DATA = {
   }
  },
  "lean": {
-  "tree": "uncommitted changes",
+  "tree": "f2737e4abd6d0f7742054bf93e28b7676955933b",
   "matches_verified": false,
   "links_ref": "main"
  },

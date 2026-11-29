@@ -111,11 +111,24 @@ not reach. Issue #103 stays open. The ledger is unchanged: I-11 stays Restricted
 
 ## Verification
 
-Local, on branch `research/c8-gauge-obstruction-20261129` on top of `main` at `5ea6466`:
-- `lake build PVNP.EvalGauge PVNP` passed (7,480 jobs).
-- `#print axioms` reports `[propext, Classical.choice, Quot.sound]` for each new theorem and for
-  `restricted_evaluator` and `restricted_subset_P_TM`: 17 declarations, all registered in
-  `lean/audit/AxiomAudit.lean`.
+Local, commit `7d03a58` (Lean tree `f2737e4`), on top of `main` at `5ea6466`:
+- `lake build` passed (7,480 jobs).
+- The transitive axiom audit (`lake env lean audit/AxiomAudit.lean`, then `audit/check_axioms.py`)
+  covers 2,789 declarations. They use only `propext`, `Classical.choice` and `Quot.sound`, and there
+  is no `sorryAx`.
+- Direct `#print axioms` reports `[propext, Classical.choice, Quot.sound]` for:
+  `not_P_TM_subset_restricted`, `restricted_ssubset_P_TM`, `restricted_class_nonempty`,
+  `not_decides_firstBit`, `firstBit_mem_P_TM`, `decides_gauge`, `u0_gy`, `restricted_subset_P_TM`
+  and `restricted_evaluator`.
+- Statement checks against the merged definitions:
+  - `∀ D : RDev, ¬ D.Decides firstBit`;
+  - for every device, `D.u0 (gy D.w) = I • D.u0 (gx D.w)`, the two inputs have equal length, and
+    `firstBit` separates them;
+  - `restricted_ssubset_P_TM` is `⊆` together with `¬ ⊇`.
+- `EvalBudget.lean`, `EvalDevice.lean`, the torus modules, `SweepReg.lean` and `EvalChoose.lean`
+  are unchanged against `main`.
 - `EvalGauge.lean` contains no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or
   `extern`.
-- `progress.py --check` passes.
+- The dashboard checks (`build.js --check`, `check.js`), `progress.py --check` and the Python suite
+  (99 tests) pass.
+- Hosted checks are recorded on the pull request.
