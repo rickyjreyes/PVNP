@@ -382,6 +382,36 @@ structure VS (D : RDev) (P : EvC) (n v : ℕ) (σ : Fin KK → ℤ) : Prop where
   DI : σ DI = kv (2 ^ P.Wb n) (P.W n) (P.R n) 0 (fun i k => (grev (ord0 (Cz D P n v)) i k).im)
   hz : ∀ m ∈ zRegs, σ m = 0
 
+
+/-! ### Frames of the setup blocks -/
+
+section Frames
+
+variable (D : RDev) (P : EvC) (x : List Bool)
+
+theorem fr11 : ∀ m ∉ [PP, OFS, NP1], sS D P x m = s10 D P x m := fun m hm =>
+  SL.eff_frame' _ [PP, OFS, NP1] (by simp +decide) hm _
+theorem fr10 : ∀ m ∉ ldRegs, s10 D P x m = s9 D P x m := fun m hm =>
+  repG_frame _ _ (fun h => hm (tgt_ld D.w 0 m h)) (fun h => hm (h ▸ by decide)) _ _
+theorem fr9 : ∀ m ∉ T_stE, s9 D P x m = s8 D P x m := fun _ hm =>
+  SL.eff_frame' _ _ (tgt_stE D) hm _
+theorem fr8 : ∀ m, m ≠ HDQ → m ≠ CTR → s8 D P x m = s7 D P x m := fun m h1 h2 =>
+  repG_frame _ _ (by simp [bL4, SL.tgt, SInstr.tgt, h1]) h2 _ _
+theorem fr7 : ∀ m ∉ [TB, TA, BMU, BNU, BXI, HD, HDQ, CTR], s7 D P x m = s6 D P x m :=
+  fun _ hm => SL.eff_frame' _ _ (tgt_st4 D) hm _
+theorem fr6 : ∀ m, m ≠ QF → m ≠ CTR → s6 D P x m = s5 D P x m := fun m h1 h2 =>
+  repG_frame _ _ (by simp [bL3, SL.tgt, SInstr.tgt, h1]) h2 _ _
+theorem fr5 : ∀ m ∉ [CBK, TA, CTR, QF], s5 D P x m = s4 D P x m := fun m hm =>
+  SL.eff_frame' _ _ (by simp +decide) hm _
+theorem fr4 : ∀ m, m ≠ TA → m ≠ CTR → s4 D P x m = s3 D P x m := fun m h1 h2 =>
+  repG_frame _ _ (by simp [bL2, SL.tgt, SInstr.tgt, h1]) h2 _ _
+theorem fr3 : ∀ m ∉ [TA, CTR], s3 D P x m = s2 D P x m := fun m hm =>
+  SL.eff_frame' _ _ (by simp +decide) hm _
+theorem fr2 : ∀ m, m ≠ EX → m ≠ CTR → s2 D P x m = s1 D P x m := fun m h1 h2 =>
+  repG_frame _ _ (by simp [bL1, SL.tgt, SInstr.tgt, h1]) h2 _ _
+
+end Frames
+
 set_option maxHeartbeats 16000000 in
 theorem sS_vals (D : RDev) (P : EvC) (x : List Bool) (hwa : D.w ≤ P.a x.length)
     (hWb : 1 ≤ P.Wb x.length) (hR0 : D.R0 x.length ≤ P.R x.length) :
@@ -389,26 +419,16 @@ theorem sS_vals (D : RDev) (P : EvC) (x : List Bool) (hwa : D.w ≤ P.a x.length
   set n := x.length with hn
   have V := s1_vals D P x hwa hWb hR0
   -- the frames of the later blocks
-  have F11 : ∀ m ∉ [PP, OFS, NP1], sS D P x m = s10 D P x m := fun m hm =>
-    SL.eff_frame' _ [PP, OFS, NP1] (by simp +decide) hm _
-  have F10 : ∀ m ∉ ldRegs, s10 D P x m = s9 D P x m := fun m hm =>
-    repG_frame _ _ (fun h => hm (tgt_ld D.w 0 m h)) (fun h => hm (h ▸ by decide)) _ _
-  have F9 : ∀ m ∉ T_stE, s9 D P x m = s8 D P x m := fun m hm =>
-    SL.eff_frame' _ _ (tgt_stE D) hm _
-  have F8 : ∀ m, m ≠ HDQ → m ≠ CTR → s8 D P x m = s7 D P x m := fun m h1 h2 =>
-    repG_frame _ _ (by simp [bL4, SL.tgt, SInstr.tgt, h1]) h2 _ _
-  have F7 : ∀ m ∉ [TB, TA, BMU, BNU, BXI, HD, HDQ, CTR], s7 D P x m = s6 D P x m := fun m hm =>
-    SL.eff_frame' _ _ (tgt_st4 D) hm _
-  have F6 : ∀ m, m ≠ QF → m ≠ CTR → s6 D P x m = s5 D P x m := fun m h1 h2 =>
-    repG_frame _ _ (by simp [bL3, SL.tgt, SInstr.tgt, h1]) h2 _ _
-  have F5 : ∀ m ∉ [CBK, TA, CTR, QF], s5 D P x m = s4 D P x m := fun m hm =>
-    SL.eff_frame' _ _ (by simp +decide) hm _
-  have F4 : ∀ m, m ≠ TA → m ≠ CTR → s4 D P x m = s3 D P x m := fun m h1 h2 =>
-    repG_frame _ _ (by simp [bL2, SL.tgt, SInstr.tgt, h1]) h2 _ _
-  have F3 : ∀ m ∉ [TA, CTR], s3 D P x m = s2 D P x m := fun m hm =>
-    SL.eff_frame' _ _ (by simp +decide) hm _
-  have F2 : ∀ m, m ≠ EX → m ≠ CTR → s2 D P x m = s1 D P x m := fun m h1 h2 =>
-    repG_frame _ _ (by simp [bL1, SL.tgt, SInstr.tgt, h1]) h2 _ _
+  have F11 := fr11 D P x
+  have F10 := fr10 D P x
+  have F9 := fr9 D P x
+  have F8 := fr8 D P x
+  have F7 := fr7 D P x
+  have F6 := fr6 D P x
+  have F5 := fr5 D P x
+  have F4 := fr4 D P x
+  have F3 := fr3 D P x
+  have F2 := fr2 D P x
   -- the registers that the later blocks leave unchanged
   have M3 : ∀ m ∉ [EX, CTR, TA], s3 D P x m = s1 D P x m := fun m hm => by
     rw [F3 m (nm_of_sub (by decide) hm), F2 m (ne_of_mem' (by decide) hm) (ne_of_mem' (by decide) hm)]
