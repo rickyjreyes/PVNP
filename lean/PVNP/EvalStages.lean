@@ -513,4 +513,63 @@ theorem st2_pre (D : RDev) (N Wb Wq a : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 =
       haw (by omega)
   · simp [SL.pre, SInstr.pre, pT]
 
+theorem st5_pre (N : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1) (hS1 : σ S1 = 0) (hS2 : σ S2 = 0)
+    (hS3 : σ S3 = 0) (hS4 : σ S4 = 0) (h2N : 2 ≤ N) (hH0 : 0 ≤ σ HDQ)
+    (hH2 : 2 * σ HDQ < 2 ^ N) : SL.pre st5 N σ := by
+  have h4 : (2 : ℤ) < 2 ^ N := by
+    calc (2 : ℤ) = 2 ^ 1 := by norm_num
+      _ < 2 ^ N := pow_lt_pow_right₀ (by norm_num) (by omega)
+  simp +decide only [st5, SL.pre, SInstr.pre, SInstr.eff, pMul, pCdiv, pT, fMul,
+    Function.update_apply, if_true, if_false, hO, hS1, hS2, hS3, hS4, mul_one, true_and, and_true]
+  exact ⟨by omega, by omega, hH0, hH2⟩
+
+set_option maxHeartbeats 4000000 in
+theorem detBlk_pre (D : RDev) (m Wb W N : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1) (hS1 : σ S1 = 0)
+    (hS2 : σ S2 = 0) (hS3 : σ S3 = 0) (hWB : σ WB = Wb) (hWBW : σ WBW = Wb * W)
+    (h1N : 1 ≤ N) (hp : dpos D Wb W m ≤ N) : SL.pre (detBlk D m) N σ := by
+  unfold detBlk dpos at *
+  generalize D.H (modeOf D.Rh m) = z
+  generalize m % (2 * D.Rh + 1) = i1 at hp
+  generalize m / (2 * D.Rh + 1) = i2 at hp
+  simp only [SL.pre_append, SL.eff_append]
+  have hp' : ((i1 : ℤ) * Wb + (i2 : ℤ) * (Wb * W)) ≤ N := by
+    have : ((i1 : ℤ) * Wb + (i2 : ℤ) * (Wb * W)) = ((Wb * (i1 + W * i2) : ℕ) : ℤ) := by
+      push_cast; ring
+    rw [this]; exact_mod_cast hp
+  have hp0 : 0 ≤ ((i1 : ℤ) * Wb + (i2 : ℤ) * (Wb * W)) := by positivity
+  refine ⟨⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩, ?_⟩
+  · simp +decide only [SL.pre, SInstr.pre, SInstr.eff, pShl, pMul, pT, fMul, fAdd,
+      Function.update_apply, if_true, if_false, hO, hS1, hS2, hS3, hWB, hWBW, mul_one, true_and,
+      and_true]
+    exact ⟨h1N, hp0, hp'⟩
+  · unfold addSgn; split_ifs <;> simp [SL.pre, SInstr.pre, pT]
+  · rw [addSgn_eff]
+    simp +decide only [SL.pre, SL.eff, SInstr.pre, SInstr.eff, pShl, pT, fMul, fAdd,
+      fShl, Function.update_apply, if_true, if_false, hO, hS1, hWB, hWBW, mul_one,
+      true_and, and_true]
+    exact ⟨h1N, hp0, hp'⟩
+  · unfold addSgn; split_ifs <;> simp [SL.pre, SInstr.pre, pT]
+  · simp [SL.pre, SInstr.pre, pT]
+
+theorem detL_pre (D : RDev) (Wb W N : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1) (hS1 : σ S1 = 0)
+    (hS2 : σ S2 = 0) (hS3 : σ S3 = 0) (hWB : σ WB = Wb) (hWBW : σ WBW = Wb * W)
+    (hTA : σ TA = 0) (hTB : σ TB = 0) (hTC : σ TC3 = 0) (h1N : 1 ≤ N)
+    (hp : ∀ m < (2 * D.Rh + 1) * (2 * D.Rh + 1), dpos D Wb W m ≤ N) :
+    SL.pre (detL D) N σ := by
+  have aux : ∀ k, k ≤ (2 * D.Rh + 1) * (2 * D.Rh + 1) →
+      SL.pre ((List.range k).flatMap (detBlk D)) N σ := by
+    intro k
+    induction k with
+    | zero => intro _; simp [SL.pre, pT]
+    | succ k ih =>
+      intro hk
+      rw [List.range_succ, List.flatMap_append, SL.pre_append]
+      refine ⟨ih (by omega), ?_⟩
+      simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil]
+      rw [detL_eff_aux D Wb W σ hO hWB hWBW hTA hTB hTC k]
+      exact detBlk_pre D k Wb W N _ (by simp +decide [hO]) (by simp +decide [hS1])
+        (by simp +decide [hS2]) (by simp +decide [hS3]) (by simp +decide [hWB])
+        (by simp +decide [hWBW]) h1N (hp k (by omega))
+  exact aux _ le_rfl
+
 end PVNP.Discrete.SweepReg.Ev
