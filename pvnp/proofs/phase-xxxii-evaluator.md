@@ -170,5 +170,21 @@ C12  Classical P versus NP                                                      
 
 ## 7. Verification
 
-- Local build: `lake build` passed (7,479 jobs).
-- Transitive axiom audit: see the receipt below.
+Local receipt for commit `c86e3a5` (Lean tree `4a5dee73dedd01826716d68adb5970e9ca0ab632`):
+- `lake build` passed (7,479 jobs).
+- Transitive axiom audit: `lake env lean audit/AxiomAudit.lean` with `audit/check_axioms.py` reports
+  2,774 declarations, using only `propext`, `Classical.choice` and `Quot.sound`, and no `sorryAx`.
+  The 22 auxiliary lemmas whose names end in a prime are not listed: the checker cannot parse such
+  names. The principal theorems' audits cover them transitively.
+- Statement integrity:
+  - the elaborated statements of `restricted_subset_P_TM`, `restricted_evaluator` and
+    `rdev_SAT_collapse` were printed and checked;
+  - so were the definitions `RDev.Decides`, `RDev.u0`, `RDev.dat` and `P_TM`;
+  - `RDev.eval_correct` applies the device hypothesis to the genuine solution given by
+    `global_wellposed`, so `Decides` is not vacuous;
+  - no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by`, `unsafe` or `opaque` occurs in
+    the new modules.
+- Executable checks:
+  - `python3 -m unittest discover -s pvnp/tests` ran 99 tests, OK;
+  - `node pvnp/dashboard/build.js --check` and `node pvnp/dashboard/check.js` pass;
+  - `python3 pvnp/phase_xxxi/progress.py --check` passes.
