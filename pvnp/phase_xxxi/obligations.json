@@ -485,6 +485,16 @@
           "status": "open",
           "statement": "Embedding of standard TM computation in the evolution with full resource accounting (M1-b)",
           "lean": []
+        },
+        {
+          "id": "C8.5",
+          "status": "refuted",
+          "statement": "Hypothesis: P_TM is contained in the restricted data-input device class {Lang | exists D : RDev, D.Decides Lang} (exact merged encoder, frozen equation and detector). Refuted by the U(1) phase symmetry: the inputs 1 0^w and 0^w 1 have data a and I a, so no device decides first-bit extraction; the class is a nonempty strict subclass of P_TM",
+          "lean": [
+            "PVNP.Discrete.SweepReg.Ev.not_P_TM_subset_restricted",
+            "PVNP.Discrete.SweepReg.Ev.restricted_ssubset_P_TM",
+            "PVNP.Discrete.SweepReg.Ev.restricted_class_nonempty"
+          ]
         }
       ]
     },
