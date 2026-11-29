@@ -25,7 +25,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-This technical volume binds the three Wave-Constrained Computation (WCC) manuscripts and an independent fixed-mass nodal-coercivity supplement into one navigable PDF. The earlier revised documents are reproduced in full as source-preserving parts. This introduction distinguishes exact uniform discrete WCC results, charged physical wave realizations, restricted lower bounds, and unresolved universal separation claims. Neither classical P versus NP nor physical WCC separation is proved by this collection.
+This technical volume binds the three Wave-Constrained Computation (WCC) manuscripts and an independent fixed-mass nodal-coercivity supplement into one navigable PDF. The earlier revised documents are reproduced in full as source-preserving parts. This introduction distinguishes exact uniform discrete WCC results, charged physical wave realizations, restricted lower bounds, and unresolved universal separation claims. Phase XXXII adds a polynomial-time evaluator for the restricted continuum device class and a reported gauge-symmetry obstruction to its reverse inclusion. Neither classical P versus NP nor general physical WCC separation is proved by this collection.
 \end{abstract}
 \clearpage
 \tableofcontents
@@ -128,7 +128,7 @@ of a future proof.
 Claim & Status & Missing requirement\\\midrule
 I-2 & Open & A proof of $P_{\mathrm{TM}}\neq NP_{\mathrm{TM}}$: every non-vacuous reading is exactly that separation.\\
 I-3 & Restricted & Non-monotone dynamics from formula-dependent polynomial-time preparations; energy descent from formula-independent preparations is refuted.\\
-I-11 & Restricted & A certified polynomial-time approximation of the nonlinear evolution; robust readout is proved.\\
+I-11 & Restricted & Polynomial simulation is proved for the restricted data-input class; the broader charged physical model remains open.\\
 I-16 & Open & An unrestricted superpolynomial SAT time lower bound against every correct decider.\\
 I-32 & Open & An encoding-independent exponential interface lower bound for every decider.\\
 I-37 & Restricted & Identify the revised constant reference component with the original, independently specified $\psi$--electron structure.\\
@@ -195,9 +195,30 @@ The previous I-37 promotion is superseded at original scope: its reference
 component is a constant spatial field, with no independent electron
 identification. The revised theorem remains valid. The current inventory is
 79 Exact, 3 Restricted, 5 Refuted, 3 Open and 1 Interpretive.
-New supporting results quantify forced escape energy for I-3 and finite
+At that historical checkpoint, supporting results quantified forced escape energy for I-3 and finite
 Fourier consistency for I-11; no polynomial simulation or SAT lower bound
-is claimed. See the Phase XXIII proof note for exact statements and checks.
+was claimed. The later restricted simulation is described below. See the Phase XXIII proof note for exact statements and checks.
+
+\section{Phase XXXII: restricted continuum computation}
+The restricted data-input device class $\mathcal R=\{L:\exists D:\mathrm{RDev},\,D.\mathrm{Decides}(L)\}$ is distinct from the broader charged physical model. The frozen torus equation is
+\[
+ i\partial_t u=(\Delta+k_\star^2)^2u-\beta|u|^2u+\gamma|u|^4u.
+\]
+Under the device's uniform analytic, resource and detector-margin hypotheses, the compiled evaluator combines a finite Fourier cutoff, certified Taylor integration, finite-bit arithmetic, input loading, workspace initialization and detector comparison. Spatial, temporal and rounding errors are budgeted against the decision margin. The polynomial runtime accounts for preparation and readout as well as evolution. The declarations \nolinkurl{restricted_evaluator} and \nolinkurl{restricted_subset_P_TM} establish decision preservation and $\mathcal R\subseteq\mathbf P_{\mathrm{TM}}$ (PR 128).
+
+\subsection{Gauge obstruction to the reverse inclusion}
+PR 129 reports the following kernel-checked obstruction in \nolinkurl{lean/PVNP/EvalGauge.lean}. For a unit complex scalar $c$, gauge covariance preserves solutions under $u\mapsto cu$ (\nolinkurl{isSolution_unit}). The detector $J(u)=\int\operatorname{Re}(\chi)|u|^2$ is invariant under this transformation (\nolinkurl{Jdet_unit}). Consequently, equal-length inputs with gauge-equivalent initial data must receive identical decisions (\nolinkurl{decides_gauge}).
+
+For each admissible device of word width $w$, the raw real/imaginary word packing maps $x=10^w$ and $y=0^w1$ to initial fields satisfying $u_0(y)=i u_0(x)$ (\nolinkurl{u0_gy}). The first-bit language distinguishes these inputs and is in $\mathbf P_{\mathrm{TM}}$, with a verified decider of cost $2n+2$ (\nolinkurl{firstBit_mem_P_TM}). No admissible restricted device decides it (\nolinkurl{not_decides_firstBit}). Thus the reported theorem is
+\[
+ \mathcal R\subsetneq\mathbf P_{\mathrm{TM}}.
+\]
+The declarations \nolinkurl{not_P_TM_subset_restricted}, \nolinkurl{restricted_ssubset_P_TM} and \nolinkurl{restricted_class_nonempty} record the refutation and non-vacuity. A constant accepting device establishes nonemptiness, not the existence of a nonconstant decidable language.
+
+The obstruction requires the frozen gauge-covariant equation, phase-blind detector and prescribed real/imaginary input packing together. It does not cover arbitrary controlled evolutions or alternative encodings. C8.5 is refuted in the reported proof; C8.3, C8.4 and the broader I-11 obligation remain unresolved. A lower bound for $\mathcal R$ cannot by itself imply a lower bound for all polynomial-time Turing machines. Classical P versus NP remains open.
+
+\paragraph{Verification provenance.}
+PR 129 reports a full 7,480-job Lean build and a 2,789-declaration transitive audit at \texttt{7d03a58}, using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorryAx}. Its receipt commit is \texttt{70f5fd1}. Hosted acceptance and merge are separate from these reported local checks. See \href{https://github.com/rickyjreyes/PVNP/pull/129}{PR 129} for the exact proof and verification record.
 
 \section{Reproduction and source maintenance}
 The authoritative historical LaTeX sources remain under the four original manuscript directories in the repository. The single-release build first compiles them into temporary PDFs, binds them behind this overview, and installs only one primary consolidated PDF. Run \texttt{bash scripts/build\_pdfs.sh} to regenerate it. For the Lean formalization, use the pinned toolchain and run \texttt{lake build PVNP} followed by the standard axiom audit from within the \texttt{lean} directory.
