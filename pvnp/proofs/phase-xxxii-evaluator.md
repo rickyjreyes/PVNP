@@ -36,7 +36,9 @@ The source revision of the frozen claims is unchanged; the previous merge on `ma
   `propext`, `Classical.choice` and `Quot.sound`.
 - **Not proved: the reverse inclusion.** `P_TM ⊆ {Lang | ∃ D : RDev, D.Decides Lang}` would need a
   fixed device to compute every polynomial-time language from the raw input bits. That is
-  registry C8 (#103) and stays open. The charged zero-mode class of `zeroDev_languages_eq_P_TM`
+  registry C8 (#103). It was open when this note was written; it is now refuted for `RDev` by the
+  phase symmetry of the equation and the detector (`not_P_TM_subset_restricted`, registry C8.5, see
+  `phase-xxxii-c8-gauge.md`). The charged zero-mode class of `zeroDev_languages_eq_P_TM`
   reaches `P_TM` only through a polynomial-time encoder that prepares the answer, so it is not
   used here and does not count.
 - **I-11 stays Restricted.** The manuscript's physical class (rails, charged encoders, arbitrary
@@ -153,14 +155,15 @@ C12  Classical P versus NP                                                      
   polynomial. A device in this class that decides SAT would therefore give `SAT ∈ P_TM`, hence
   `P = NP` (with `CookLevin`).
 - The manuscript's transfer needs the other direction: hardness of SAT for devices implies
-  hardness for Turing machines. That needs `P_TM ⊆ P_phys` without hidden computation (C8, #103),
-  which is open.
+  hardness for Turing machines. That needs `P_TM ⊆ P_phys` without hidden computation (C8, #103).
+  It is false for `RDev` (C8.5, `phase-xxxii-c8-gauge.md`) and open for broader classes.
 - **Kernel-checked consequences** (`EvalSeparation`):
   - `rdev_SAT_collapse`: a restricted device deciding `SAT_dense` gives `P_TM = NP_TM`;
   - `no_rdev_SAT_of_P_ne_NP`, `no_rdev_SAT_of_SATLowerBound`: under `P_TM ≠ NP_TM`, or under
     `CrossingSAT.SATLowerBound`, no restricted device decides `SAT_dense`;
-  - `rdev_SAT_iff`: given the reverse inclusion for the single language `SAT_dense` (the open C8
-    direction, as a hypothesis), a restricted SAT device exists if and only if `P_TM = NP_TM`.
+  - `rdev_SAT_iff`: given the reverse inclusion for the single language `SAT_dense` (the C8
+    direction for that one language, as a hypothesis; C8.5 refutes the full inclusion, not this
+    instance), a restricted SAT device exists if and only if `P_TM = NP_TM`.
 
   These are implications between open statements. They settle neither side, and they do not
   count toward C9 or C12.
