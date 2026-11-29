@@ -86,4 +86,81 @@ theorem ldPass (w M R0 R W Wb j v : ℕ) (sc : ℤ) (τ : Fin KK → ℤ) (hw : 
   refine ⟨by unfold wd; ring, by unfold wd; ring, by unfold wd; ring, by unfold wd; ring, ?_⟩
   repeat' constructor
 
+/-- The registers the loader writes. -/
+def ldRegs : List (Fin KK) := [CR, DR, CI, DI, PP, CNT, I1, I2, P0, BV, E1, WCR, WCI, XT, YT, YT2]
+
+theorem ldBody_frame (w M : ℕ) (τ : Fin KK → ℤ) {m : Fin KK} (hm : m ∉ ldRegs) :
+    SL.eff (ldBody w M) τ m = τ m := by
+  refine SL.eff_frame _ ?_ τ
+  simp only [ldRegs, List.mem_cons, List.not_mem_nil, or_false, not_or] at hm
+  simp only [ldBody, SL.tgt, SInstr.tgt, List.cons_append, List.nil_append, List.mem_cons,
+    List.not_mem_nil, or_false, not_or]
+  tauto
+
+theorem ldBody_frame' (w M : ℕ) (τ : Fin KK → ℤ) : SL.eff (ldBody w M) τ CNT = τ CNT :=
+  SL.eff_frame _ (by simp +decide [ldBody, SL.tgt, SInstr.tgt]) τ
+
+set_option maxHeartbeats 8000000 in
+/-- **The loader loop after `i` passes.** -/
+theorem ldIter (w M R0 R W Wb v : ℕ) (sc : ℤ) (σ : Fin KK → ℤ) (hw : 1 ≤ w) (hRR : R0 ≤ R)
+    (hO : σ O1 = 1) (hZR : σ ZR = 0) (hPP : σ PP = 0) (hR02 : σ R02 = 2 * R0 + 1)
+    (hW1 : σ W1 = W) (hWB : σ WB = Wb) (hOF : σ OF0 = Wb * ((R - R0) * (1 + W) : ℕ))
+    (hD2B : σ D2B = ((Wb * (2 * R * (1 + W)) : ℕ) : ℤ)) (hWD2 : σ WD2 = 2 * w)
+    (hWD1 : σ WD1 = w) (hHW : σ HW = 2 ^ (w - 1)) (hSC : σ SCL = sc) (hIN : σ INP = v)
+    (h0 : ∀ m ∈ [I1, I2, P0, BV, E1, WCR, WCI, XT, YT, YT2], σ m = 0) :
+    ∀ i, i ≤ (2 * R0 + 1) * (2 * R0 + 1) →
+      let τ := (repG CNT (ldBody w M))^[i] σ
+      τ CR = σ CR + ∑ j ∈ Finset.range i, sc * wd v w (2 * j) * 2 ^ (Wb * ex W R 0 (modeOf R0 j)) ∧
+      τ DR = σ DR + ∑ j ∈ Finset.range i,
+        sc * wd v w (2 * j) * 2 ^ (Wb * ex W R 0 (-modeOf R0 j)) ∧
+      τ CI = σ CI + ∑ j ∈ Finset.range i,
+        sc * wd v w (2 * j + 1) * 2 ^ (Wb * ex W R 0 (modeOf R0 j)) ∧
+      τ DI = σ DI + ∑ j ∈ Finset.range i,
+        -(sc * wd v w (2 * j + 1)) * 2 ^ (Wb * ex W R 0 (-modeOf R0 j)) ∧
+      τ PP = i ∧ τ CNT = σ CNT - i ∧
+      (∀ m ∈ [I1, I2, P0, BV, E1, WCR, WCI, XT, YT, YT2], τ m = 0) ∧
+      (∀ m, m ∉ ldRegs → τ m = σ m)
+  | 0, _ => by
+    refine ⟨by simp, by simp, by simp, by simp, by simp [hPP], by simp, ?_, fun _ _ => rfl⟩
+    simpa using h0
+  | i + 1, hi => by
+    obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩ :=
+      ldIter w M R0 R W Wb v sc σ hw hRR hO hZR hPP hR02 hW1 hWB hOF hD2B hWD2 hWD1 hHW hSC hIN h0
+        i (by omega)
+    simp only [Function.iterate_succ_apply']
+    set τ := (repG CNT (ldBody w M))^[i] σ with hτ
+    have f : ∀ m, m ∉ ldRegs → τ m = σ m := a8
+    have p := ldPass w M R0 R W Wb i v sc τ hw hRR (by omega)
+      (by rw [f O1 (by decide)]; exact hO) (by rw [f ZR (by decide)]; exact hZR) a5
+      (by rw [f R02 (by decide)]; exact hR02) (by rw [f W1 (by decide)]; exact hW1)
+      (by rw [f WB (by decide)]; exact hWB) (by rw [f OF0 (by decide)]; exact hOF)
+      (by rw [f D2B (by decide)]; exact hD2B) (by rw [f WD2 (by decide)]; exact hWD2)
+      (by rw [f WD1 (by decide)]; exact hWD1) (by rw [f HW (by decide)]; exact hHW)
+      (by rw [f SCL (by decide)]; exact hSC) (by rw [f INP (by decide)]; exact hIN) a7
+    obtain ⟨p1, p2, p3, p4, p5, p6⟩ := p
+    have hO' : SL.eff (ldBody w M) τ O1 = 1 := by
+      rw [ldBody_frame w M τ (by decide), f O1 (by decide), hO]
+    have hC : SL.eff (ldBody w M) τ CNT = τ CNT := ldBody_frame' w M τ
+    have G : ∀ m, m ≠ CNT → repG CNT (ldBody w M) τ m = SL.eff (ldBody w M) τ m := by
+      intro m hm
+      simp only [repG, SL.eff_append, SL.eff, SInstr.eff, fSub, Function.update_apply, if_neg hm]
+    have GC : repG CNT (ldBody w M) τ CNT = τ CNT - 1 := by
+      simp only [repG, SL.eff_append, SL.eff, SInstr.eff, fSub, Function.update_apply, if_true]
+      rw [hC, hO']
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, fun m hm => ?_⟩
+    · rw [G CR (by decide), p1, a1, Finset.sum_range_succ]; ring
+    · rw [G DR (by decide), p2, a2, Finset.sum_range_succ]; ring
+    · rw [G CI (by decide), p3, a3, Finset.sum_range_succ]; ring
+    · rw [G DI (by decide), p4, a4, Finset.sum_range_succ]; ring
+    · rw [G PP (by decide), p5]; push_cast; ring
+    · rw [GC, a6]; push_cast; ring
+    · intro m hm
+      have hmC : m ≠ CNT := by
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
+        rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+      rw [G m hmC]; exact p6 m hm
+    · have hmC : m ≠ CNT := by
+        intro h; apply hm; rw [h]; simp [ldRegs]
+      rw [G m hmC, ldBody_frame w M τ hm, f m hm]
+
 end PVNP.Discrete.SweepReg.Ev
