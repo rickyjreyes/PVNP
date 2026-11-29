@@ -371,3 +371,19 @@ import PVNP.EvalStep
 import PVNP.EvalInteg
 -- Phase XXXII: the detector readout on the TM (two Kronecker products, centre word, comparison).
 import PVNP.EvalReadout
+-- Phase XXXII: the restricted device class, the analytic error budget, the setup, the loader,
+-- the end-to-end evaluator and `P_phys,restricted ⊆ P_TM`.
+import PVNP.EvalDevice
+import PVNP.EvalBudget
+import PVNP.EvalBounds
+import PVNP.EvalParams
+import PVNP.EvalSetup
+import PVNP.EvalStages
+import PVNP.EvalLoad
+import PVNP.EvalBoot
+import PVNP.EvalProg
+import PVNP.EvalRun
+import PVNP.EvalLink
+import PVNP.EvalMain
+import PVNP.EvalSize
+import PVNP.EvalChoose
