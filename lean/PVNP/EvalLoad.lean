@@ -163,4 +163,70 @@ theorem ldIter (w M R0 R W Wb v : ℕ) (sc : ℤ) (σ : Fin KK → ℤ) (hw : 1 
         intro h; apply hm; rw [h]; simp [ldRegs]
       rw [G m hmC, ldBody_frame w M τ hm, f m hm]
 
+/-- The integer initial data written by the loader. -/
+def Cini (w R0 v : ℕ) (sc : ℤ) : Z2 → GaussianInt := fun k =>
+  if k ∈ box R0 then ⟨sc * wd v w (2 * RDev.idx R0 k), sc * wd v w (2 * RDev.idx R0 k + 1)⟩ else 0
+
+theorem idx_modeOf (R0 j : ℕ) (_hj : j < (2 * R0 + 1) * (2 * R0 + 1)) :
+    RDev.idx R0 (modeOf R0 j) = j := by
+  simp only [RDev.idx, modeOf]
+  have h1 : j % (2 * R0 + 1) < 2 * R0 + 1 := Nat.mod_lt _ (by omega)
+  have e1 : (((j % (2 * R0 + 1) : ℕ) : ℤ) - R0 + R0).toNat = j % (2 * R0 + 1) := by
+    rw [sub_add_cancel, Int.toNat_natCast]
+  have e2 : (((j / (2 * R0 + 1) : ℕ) : ℤ) - R0 + R0).toNat = j / (2 * R0 + 1) := by
+    rw [sub_add_cancel, Int.toNat_natCast]
+  rw [e1, e2]
+  exact Nat.mod_add_div j (2 * R0 + 1)
+
+/-- **The loaded registers are the packed initial data and their reflection.** -/
+theorem ld_kv (w R0 R W Wb v : ℕ) (sc : ℤ) (hRR : R0 ≤ R) :
+    (∑ j ∈ Finset.range ((2 * R0 + 1) * (2 * R0 + 1)),
+        sc * wd v w (2 * j) * 2 ^ (Wb * ex W R 0 (modeOf R0 j)) =
+      kv (2 ^ Wb) W R 0 (fun i k => (ord0 (Cini w R0 v sc) i k).re)) ∧
+    (∑ j ∈ Finset.range ((2 * R0 + 1) * (2 * R0 + 1)),
+        sc * wd v w (2 * j + 1) * 2 ^ (Wb * ex W R 0 (modeOf R0 j)) =
+      kv (2 ^ Wb) W R 0 (fun i k => (ord0 (Cini w R0 v sc) i k).im)) ∧
+    (∑ j ∈ Finset.range ((2 * R0 + 1) * (2 * R0 + 1)),
+        sc * wd v w (2 * j) * 2 ^ (Wb * ex W R 0 (-modeOf R0 j)) =
+      kv (2 ^ Wb) W R 0 (fun i k => (grev (ord0 (Cini w R0 v sc)) i k).re)) ∧
+    (∑ j ∈ Finset.range ((2 * R0 + 1) * (2 * R0 + 1)),
+        -(sc * wd v w (2 * j + 1)) * 2 ^ (Wb * ex W R 0 (-modeOf R0 j)) =
+      kv (2 ^ Wb) W R 0 (fun i k => (grev (ord0 (Cini w R0 v sc)) i k).im)) := by
+  have hsub : box R0 ⊆ box R := box_mono hRR
+  -- reindex the loader's sums over `box R₀`, then extend to `box R`
+  have key : ∀ (F : Z2 → ℤ), (∀ k ∉ box R0, F k = 0) →
+      ∑ j ∈ Finset.range ((2 * R0 + 1) * (2 * R0 + 1)), F (modeOf R0 j) = ∑ k ∈ box R, F k := by
+    intro F hF
+    rw [← sum_box_eq R0 F]
+    exact Finset.sum_subset hsub fun k _ hk => hF k hk
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [kv_zero_eq, ← key (fun k => (ord0 (Cini w R0 v sc) 0 k).re * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 k)
+      (fun k hk => by simp [ord0, Cini, hk])]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hj' := Finset.mem_range.1 hj
+    simp only [ord0, Cini, if_true, if_pos (modeOf_mem R0 j hj'), idx_modeOf R0 j hj', pow_ex]
+  · rw [kv_zero_eq, ← key (fun k => (ord0 (Cini w R0 v sc) 0 k).im * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 k)
+      (fun k hk => by simp [ord0, Cini, hk])]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hj' := Finset.mem_range.1 hj
+    simp only [ord0, Cini, if_true, if_pos (modeOf_mem R0 j hj'), idx_modeOf R0 j hj', pow_ex]
+  · have e : ∑ k ∈ box R, (grev (ord0 (Cini w R0 v sc)) 0 k).re * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 k =
+        ∑ k ∈ box R, (Cini w R0 v sc k).re * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 (-k) := by
+      rw [← Ev.sum_box_neg R]
+      exact Finset.sum_congr rfl fun k _ => by simp [grev, ord0]
+    rw [kv_zero_eq, e, ← key (fun k => (Cini w R0 v sc k).re * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 (-k))
+      (fun k hk => by simp [Cini, hk])]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hj' := Finset.mem_range.1 hj
+    simp only [Cini, if_pos (modeOf_mem R0 j hj'), idx_modeOf R0 j hj', pow_ex]
+  · have e : ∑ k ∈ box R, (grev (ord0 (Cini w R0 v sc)) 0 k).im * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 k =
+        ∑ k ∈ box R, -(Cini w R0 v sc k).im * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 (-k) := by
+      rw [← Ev.sum_box_neg R]
+      exact Finset.sum_congr rfl fun k _ => by simp [grev, ord0]
+    rw [kv_zero_eq, e, ← key (fun k => -(Cini w R0 v sc k).im * ((2 ^ Wb : ℕ) : ℤ) ^ ex W R 0 (-k))
+      (fun k hk => by simp [Cini, hk])]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have hj' := Finset.mem_range.1 hj
+    simp only [Cini, if_pos (modeOf_mem R0 j hj'), idx_modeOf R0 j hj', pow_ex]
+
 end PVNP.Discrete.SweepReg.Ev

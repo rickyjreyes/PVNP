@@ -266,6 +266,7 @@ structure RDev where
   hmd : 0 < md
   htn : 0 < tn
   htd : 0 < td
+  hw : 0 < w
   hH : ∀ k ∉ box Rh, H k = 0
   hHerm : ∀ k, H (-k) = star (H k)
 
