@@ -229,4 +229,51 @@ theorem ld_kv (w R0 R W Wb v : ℕ) (sc : ℤ) (hRR : R0 ≤ R) :
     have hj' := Finset.mem_range.1 hj
     simp only [Cini, if_pos (modeOf_mem R0 j hj'), idx_modeOf R0 j hj', pow_ex]
 
+set_option maxHeartbeats 8000000 in
+/-- **The preconditions of one loader pass.** -/
+theorem ldPass_pre (w M R0 R W Wb j v N : ℕ) (τ : Fin KK → ℤ) (hw : 1 ≤ w) (hRR : R0 ≤ R)
+    (hj : j < (2 * R0 + 1) * (2 * R0 + 1))
+    (hO : τ O1 = 1) (hZR : τ ZR = 0) (hPP : τ PP = j) (hR02 : τ R02 = 2 * R0 + 1)
+    (hW1 : τ W1 = W) (hWB : τ WB = Wb) (hOF : τ OF0 = Wb * ((R - R0) * (1 + W) : ℕ))
+    (hD2B : τ D2B = ((Wb * (2 * R * (1 + W)) : ℕ) : ℤ)) (hWD2 : τ WD2 = 2 * w)
+    (hWD1 : τ WD1 = w) (hHW : τ HW = 2 ^ (w - 1)) (hMW : τ MW = 2 ^ w - 1) (hIN : τ INP = v)
+    (hS1 : τ S1 = 0) (hS2 : τ S2 = 0) (hS3 : τ S3 = 0) (hS4 : τ S4 = 0)
+    (h0 : ∀ m ∈ [I1, I2, P0, BV, E1, WCR, WCI, XT, YT, YT2], τ m = 0)
+    (h1N : 1 ≤ N) (hR0N : 2 * R0 + 1 < 2 ^ N) (hjN : 2 * j < 2 ^ N) (hwN : w ≤ N)
+    (hMN : (2 ^ w) ^ M ≤ 2 ^ N) (hvM : v < (2 ^ w) ^ M) (hjM : 2 * j + 1 < M)
+    (hp1 : Wb * ex W R 0 (modeOf R0 j) ≤ N) (hp2 : Wb * ex W R 0 (-modeOf R0 j) ≤ N) :
+    SL.pre (ldBody w M) N τ := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at h0
+  obtain ⟨z1, z2, z3, z4, z5, z6, z7, z8, z9, z10⟩ := h0
+  have hk : modeOf R0 j ∈ box R := box_mono hRR (modeOf_mem R0 j hj)
+  have hex := ex_add_neg (W := W) hk
+  have g4 : (((2 ^ w / 2 : ℕ)) : ℤ) = 2 ^ (w - 1) := by
+    obtain ⟨u, rfl⟩ : ∃ u, w = u + 1 := ⟨w - 1, by omega⟩
+    rw [pow_succ, Nat.mul_div_cancel _ (by norm_num), Nat.add_sub_cancel]; push_cast; rfl
+  have g7 : (((2 ^ w - 1 : ℕ)) : ℤ) = 2 ^ w - 1 := by
+    rw [Nat.cast_sub (Nat.one_le_two_pow)]; push_cast; rfl
+  have g5 : ((Wb : ℤ) * ((W : ℤ) * ((j : ℤ) / (2 * (R0 : ℤ) + 1)) + (j : ℤ) % (2 * (R0 : ℤ) + 1)) +
+      (Wb : ℤ) * (((R - R0) * (1 + W) : ℕ) : ℤ)) = ((Wb * ex W R 0 (modeOf R0 j) : ℕ) : ℤ) := by
+    rw [ex_modeOf W R R0 0 j hRR]
+    push_cast [Nat.cast_sub hRR]
+    ring
+  have g6 : (((Wb * (2 * R * (1 + W)) : ℕ) : ℤ) - ((Wb : ℤ) * ((W : ℤ) * ((j : ℤ) /
+      (2 * (R0 : ℤ) + 1)) + (j : ℤ) % (2 * (R0 : ℤ) + 1)) + (Wb : ℤ) * (((R - R0) * (1 + W) : ℕ) :
+      ℤ))) = ((Wb * ex W R 0 (-modeOf R0 j) : ℕ) : ℤ) := by
+    rw [g5, ← hex]; push_cast; ring
+  have hv0 : ((v : ℤ) + 0) = ((v : ℕ) : ℤ) := by ring
+  simp +decide only [ldBody, SL.pre, SInstr.pre, SInstr.eff, pCdiv, pCrd, pCwr, pMul, pT, fCdiv,
+    fMul, fAdd, fSub, fCrd, fCwr, Function.update_apply, if_true, if_false, hO, hZR, hPP,
+    hR02, hW1, hWB, hOF, hD2B, hWD2, hWD1, hHW, hMW, hIN, hS1, hS2, hS3, hS4, z1, z2, z3, z4, z5,
+    z6, z7, z8, z9, true_and, and_true]
+  rw [g6, g5]
+  have hv' : (v : ℤ) + 0 < (2 ^ w) ^ M := by rw [add_zero]; exact_mod_cast hvM
+  exact ⟨⟨h1N, by omega, by exact_mod_cast hR0N, by positivity, by exact_mod_cast hjN⟩,
+    ⟨hwN, hMN, h1N, by positivity, by positivity, hv', ⟨2 * j, by omega, by push_cast; ring⟩,
+      g7.symm, g4.symm⟩,
+    ⟨h1N, by positivity, by exact_mod_cast hp1⟩, ⟨h1N, by positivity, by exact_mod_cast hp2⟩,
+    ⟨hwN, hMN, h1N, by positivity, by positivity, hv', ⟨2 * j + 1, hjM, by push_cast; ring⟩,
+      g7.symm, g4.symm⟩,
+    ⟨h1N, by positivity, by exact_mod_cast hp1⟩, h1N, by positivity, by exact_mod_cast hp2⟩
+
 end PVNP.Discrete.SweepReg.Ev
