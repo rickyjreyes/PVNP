@@ -291,4 +291,153 @@ theorem iter_fact (σ : Fin KK → ℤ) (hO : σ O1 = 1) (c : ℕ) (hc : σ CTR 
         Function.update_apply, if_neg hm1, if_neg hm2]
       exact h3 m hm1 hm2
 
+/-! ### The stages between the loops -/
+
+/-- The dispersion denominator `d_ω = (kd ln²)²`. -/
+def dwN (D : RDev) : ℕ := (D.kd * D.ln ^ 2) ^ 2
+
+def st3a : List SInstr := [SInstr.clr EX, SInstr.mov CTR MM]
+def st3b : List SInstr := [SInstr.clr TA, SInstr.mov CTR W2]
+def st3c : List SInstr := [SInstr.sub CBK HLB TA, SInstr.clr TA, SInstr.mov CTR QQ, SInstr.cst QF 1]
+
+/-- **Stage 4**: the scalars of the recurrence and the Horner base. -/
+def st4 (D : RDev) : List SInstr :=
+  [SInstr.cst TB (D.bd * D.gd), SInstr.mul TA QF TB, SInstr.mul BMU TA A4, SInstr.clr TA,
+   SInstr.clr TB, SInstr.cst TB (dwN D * D.gd * D.bn.natAbs), SInstr.mul TA QF TB,
+   SInstr.mul BNU TA A2, SInstr.clr TA, SInstr.clr TB, SInstr.cst TB (dwN D * D.bd * D.gn),
+   SInstr.mul BXI QF TB, SInstr.clr TB, SInstr.cst TB (dwN D * D.td), SInstr.mul TA BMU TB,
+   SInstr.mul HD TA NPR, SInstr.clr TA, SInstr.clr TB, SInstr.cst HDQ 1, SInstr.mov CTR QQ]
+
+/-- **Stage 5**: the rounding offset `OFF = ZQ · D + ⌊D/2⌋`. -/
+def st5 : List SInstr :=
+  [SInstr.mul TA ZQ HDQ, SInstr.cst TB 2, SInstr.div TC3 REM HDQ TB, SInstr.clr REM,
+   SInstr.add OFF TA TC3, SInstr.clr TA, SInstr.clr TB, SInstr.clr TC3]
+
+theorem st3a_vals (σ : Fin KK → ℤ) :
+    SL.eff st3a σ EX = 0 ∧ SL.eff st3a σ CTR = σ MM := by
+  simp +decide only [st3a, SL.eff, SInstr.eff, fClr, fMov, Function.update_apply, if_true,
+    if_false]
+
+theorem st3b_vals (σ : Fin KK → ℤ) :
+    SL.eff st3b σ TA = 0 ∧ SL.eff st3b σ CTR = σ W2 := by
+  simp +decide only [st3b, SL.eff, SInstr.eff, fClr, fMov, Function.update_apply, if_true,
+    if_false]
+
+theorem st3c_vals (σ : Fin KK → ℤ) (hO : σ O1 = 1) :
+    SL.eff st3c σ CBK = σ HLB - σ TA ∧ SL.eff st3c σ TA = 0 ∧ SL.eff st3c σ CTR = σ QQ ∧
+      SL.eff st3c σ QF = 1 := by
+  simp +decide only [st3c, SL.eff, SInstr.eff, fClr, fMov, fSub, Function.update_apply, if_true,
+    if_false, hO]
+
+theorem st4_vals (D : RDev) (σ : Fin KK → ℤ) (hO : σ O1 = 1) :
+    let τ := SL.eff (st4 D) σ
+    τ BMU = σ QF * (D.bd * D.gd) * σ A4 ∧ τ BNU = σ QF * (dwN D * D.gd * D.bn.natAbs) * σ A2 ∧
+    τ BXI = σ QF * (dwN D * D.bd * D.gn) ∧
+    τ HD = σ QF * (D.bd * D.gd) * σ A4 * (dwN D * D.td) * σ NPR ∧ τ HDQ = 1 ∧ τ CTR = σ QQ ∧
+    τ TA = 0 ∧ τ TB = 0 := by
+  intro τ
+  simp +decide only [τ, st4, SL.eff, SInstr.eff, fClr, fMov, fMul, Function.update_apply,
+    if_true, if_false, hO, mul_one]
+  repeat' constructor
+
+theorem st5_vals (σ : Fin KK → ℤ) (hO : σ O1 = 1) :
+    let τ := SL.eff st5 σ
+    τ OFF = σ ZQ * σ HDQ + σ HDQ / 2 ∧ τ REM = 0 ∧ τ TA = 0 ∧ τ TB = 0 ∧ τ TC3 = 0 := by
+  intro τ
+  simp +decide only [τ, st5, SL.eff, SInstr.eff, fClr, fAdd, fMul, fCdiv, Function.update_apply,
+    if_true, if_false, hO, mul_one]
+  repeat' constructor
+
+/-! ### The detector packing -/
+
+/-- The packing of one detector mode `m` of `box Rh`. -/
+def detBlk (D : RDev) (m : ℕ) : List SInstr :=
+  [SInstr.cst TA (m % (2 * D.Rh + 1)), SInstr.mul TA TA WB, SInstr.cst TB (m / (2 * D.Rh + 1)),
+   SInstr.mul TB TB WBW, SInstr.add TA TA TB, SInstr.cst TC3 (D.H (modeOf D.Rh m)).re.natAbs,
+   SInstr.shl TC3 TA] ++ addSgn CHR CHR TC3 (D.H (modeOf D.Rh m)).re ++
+  [SInstr.cst TC3 (D.H (modeOf D.Rh m)).im.natAbs, SInstr.shl TC3 TA] ++
+  addSgn CHI CHI TC3 (D.H (modeOf D.Rh m)).im ++ [SInstr.clr TA, SInstr.clr TB, SInstr.clr TC3]
+
+/-- **The detector packing**, all modes of `box Rh`. -/
+def detL (D : RDev) : List SInstr :=
+  (List.range ((2 * D.Rh + 1) * (2 * D.Rh + 1))).flatMap (detBlk D)
+
+/-- The bit position of detector mode `m`. -/
+def dpos (D : RDev) (Wb W m : ℕ) : ℕ := Wb * (m % (2 * D.Rh + 1) + W * (m / (2 * D.Rh + 1)))
+
+theorem signed_abs (z X : ℤ) :
+    (if 0 ≤ z then (z.natAbs : ℤ) * X else -((z.natAbs : ℤ) * X)) = z * X := by
+  split_ifs with h
+  · rw [Int.natCast_natAbs, abs_of_nonneg h]
+  · rw [Int.natCast_natAbs, abs_of_neg (not_le.1 h)]; ring
+
+set_option maxHeartbeats 4000000 in
+theorem detBlk_eff (D : RDev) (m Wb W : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1)
+    (hWB : σ WB = Wb) (hWBW : σ WBW = Wb * W) (hTA : σ TA = 0) (hTB : σ TB = 0)
+    (hTC : σ TC3 = 0) :
+    SL.eff (detBlk D m) σ = Function.update (Function.update σ CHR
+      (σ CHR + (D.H (modeOf D.Rh m)).re * 2 ^ dpos D Wb W m)) CHI
+      (σ CHI + (D.H (modeOf D.Rh m)).im * 2 ^ dpos D Wb W m) := by
+  unfold detBlk dpos
+  generalize D.H (modeOf D.Rh m) = z
+  generalize m % (2 * D.Rh + 1) = i1
+  generalize m / (2 * D.Rh + 1) = i2
+  have hp : ((i1 : ℤ) * Wb + (i2 : ℤ) * (Wb * W)).toNat = Wb * (i1 + W * i2) := by
+    rw [show ((i1 : ℤ) * Wb + (i2 : ℤ) * (Wb * W)) = ((Wb * (i1 + W * i2) : ℕ) : ℤ) by
+      push_cast; ring]
+    exact Int.toNat_natCast _
+  rw [SL.eff_append, SL.eff_append, SL.eff_append, SL.eff_append, addSgn_eff, addSgn_eff]
+  funext r
+  simp +decide only [SL.eff, SInstr.eff, fMul, fAdd, fShl, fClr, Function.update_apply, if_true,
+    if_false, hO, hWB, hWBW, hTA, hTB, hTC, mul_one, hp]
+  simp only [signed_abs]
+  split_ifs <;> first | rfl | (subst_vars; simp_all +decide)
+
+theorem detL_eff_aux (D : RDev) (Wb W : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1)
+    (hWB : σ WB = Wb) (hWBW : σ WBW = Wb * W) (hTA : σ TA = 0) (hTB : σ TB = 0)
+    (hTC : σ TC3 = 0) : ∀ k,
+    SL.eff ((List.range k).flatMap (detBlk D)) σ = Function.update (Function.update σ CHR
+      (σ CHR + ∑ m ∈ Finset.range k, (D.H (modeOf D.Rh m)).re * 2 ^ dpos D Wb W m)) CHI
+      (σ CHI + ∑ m ∈ Finset.range k, (D.H (modeOf D.Rh m)).im * 2 ^ dpos D Wb W m)
+  | 0 => by
+    funext r; simp only [List.range_zero, List.flatMap_nil, SL.eff, Finset.range_zero,
+      Finset.sum_empty, add_zero, Function.update_apply]
+    split_ifs <;> subst_vars <;> rfl
+  | k + 1 => by
+    rw [List.range_succ, List.flatMap_append, SL.eff_append, detL_eff_aux D Wb W σ hO hWB hWBW
+      hTA hTB hTC k]
+    simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil]
+    rw [detBlk_eff D k Wb W _ (by simp +decide [hO]) (by simp +decide [hWB])
+      (by simp +decide [hWBW]) (by simp +decide [hTA]) (by simp +decide [hTB])
+      (by simp +decide [hTC])]
+    funext r
+    simp +decide only [Function.update_apply, if_true, if_false, Finset.sum_range_succ]
+    split_ifs <;> first | rfl | ring
+
+theorem dpos_eq (D : RDev) (Wb W m : ℕ) : dpos D Wb W m = Wb * ex W D.Rh 0 (modeOf D.Rh m) := by
+  rw [ex_modeOf W D.Rh D.Rh 0 m le_rfl, dpos]
+  simp
+
+/-- **The detector packing writes the packed detector.** -/
+theorem detL_kv (D : RDev) (Wb W : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1)
+    (hWB : σ WB = Wb) (hWBW : σ WBW = Wb * W) (hTA : σ TA = 0) (hTB : σ TB = 0)
+    (hTC : σ TC3 = 0) (hCR : σ CHR = 0) (hCI : σ CHI = 0) :
+    SL.eff (detL D) σ = Function.update (Function.update σ CHR
+      (kv (2 ^ Wb) W D.Rh 0 (fun i k => (ord0 D.H i k).re))) CHI
+      (kv (2 ^ Wb) W D.Rh 0 (fun i k => (ord0 D.H i k).im)) := by
+  have e1 : ∑ m ∈ Finset.range ((2 * D.Rh + 1) * (2 * D.Rh + 1)),
+      (D.H (modeOf D.Rh m)).re * 2 ^ dpos D Wb W m =
+      ∑ p ∈ Finset.range ((2 * D.Rh + 1) * (2 * D.Rh + 1)),
+        (ord0 D.H 0 (modeOf D.Rh p)).re * ((2 ^ Wb : ℕ) : ℤ) ^ ex W D.Rh 0 (modeOf D.Rh p) :=
+    Finset.sum_congr rfl fun m _ => by
+      simp only [ord0, if_true, dpos_eq]; rw [pow_ex]
+  have e2 : ∑ m ∈ Finset.range ((2 * D.Rh + 1) * (2 * D.Rh + 1)),
+      (D.H (modeOf D.Rh m)).im * 2 ^ dpos D Wb W m =
+      ∑ p ∈ Finset.range ((2 * D.Rh + 1) * (2 * D.Rh + 1)),
+        (ord0 D.H 0 (modeOf D.Rh p)).im * ((2 ^ Wb : ℕ) : ℤ) ^ ex W D.Rh 0 (modeOf D.Rh p) :=
+    Finset.sum_congr rfl fun m _ => by
+      simp only [ord0, if_true, dpos_eq]; rw [pow_ex]
+  rw [detL, detL_eff_aux D Wb W σ hO hWB hWBW hTA hTB hTC, hCR, hCI, zero_add, zero_add,
+    kv_zero_eq, kv_zero_eq, sum_box_eq, sum_box_eq, e1, e2]
+
 end PVNP.Discrete.SweepReg.Ev
