@@ -440,4 +440,77 @@ theorem detL_kv (D : RDev) (Wb W : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1)
   rw [detL, detL_eff_aux D Wb W σ hO hWB hWBW hTA hTB hTC, hCR, hCI, zero_add, zero_add,
     kv_zero_eq, kv_zero_eq, sum_box_eq, sum_box_eq, e1, e2]
 
+/-! ### Preconditions -/
+
+/-- Arithmetic-only instructions: their preconditions only ask for zero scratch registers. -/
+def SInstr.easy : SInstr → Prop
+  | .shl _ _ => False
+  | .div _ _ _ _ => False
+  | .crd _ _ _ _ _ _ _ _ => False
+  | .cwr _ _ _ => False
+  | _ => True
+
+theorem SInstr.ok_tgt (i : SInstr) (h : i.ok) : ∀ t ∈ i.tgt, t ∉ SInstr.rsv := by
+  cases i <;> simp only [SInstr.ok, SInstr.tgt] at h ⊢ <;>
+    first | exact h | (intro t ht; simp at ht; subst ht; exact h.1) |
+      (intro t ht; simp at ht; rcases ht with rfl | rfl; exacts [h.1, h.2.1])
+
+theorem SL.pre_easy : ∀ (l : List SInstr), (∀ i ∈ l, i.ok ∧ i.easy) → ∀ (N : ℕ) (σ : Fin KK → ℤ),
+    σ S1 = 0 → σ S2 = 0 → σ S3 = 0 → SL.pre l N σ
+  | [], _, _, _, _, _, _ => trivial
+  | i :: l, h, N, σ, h1, h2, h3 => by
+    obtain ⟨hok, he⟩ := h i (List.mem_cons_self ..)
+    have ht := SInstr.ok_tgt i hok
+    have fr : ∀ m ∈ SInstr.rsv, i.eff σ m = σ m := fun m hm =>
+      SInstr.eff_frame i (fun hmt => ht m hmt hm) σ
+    refine ⟨?_, SL.pre_easy l (fun j hj => h j (List.mem_cons_of_mem _ hj)) N _
+      (by rw [fr S1 (by simp [SInstr.rsv]), h1]) (by rw [fr S2 (by simp [SInstr.rsv]), h2])
+      (by rw [fr S3 (by simp [SInstr.rsv]), h3])⟩
+    cases i <;> simp only [SInstr.easy] at he <;> trivial
+
+theorem setInt_pre (t : Fin KK) (z : ℤ) (N : ℕ) (σ : Fin KK → ℤ) : SL.pre (setInt t z) N σ := by
+  unfold setInt
+  split_ifs <;> simp [SL.pre, SInstr.pre, pT]
+
+set_option maxHeartbeats 8000000 in
+theorem st2a_pre (D : RDev) (N Wb Wq a : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1) (hS1 : σ S1 = 0)
+    (hS2 : σ S2 = 0) (hS3 : σ S3 = 0) (hWB : σ WB = Wb) (hWBB : σ WBB = Wq) (hAEX : σ AEX = a)
+    (h1N : 1 ≤ N) (hWb : 1 ≤ Wb) (hWbN : Wb ≤ N) (hWq : 1 ≤ Wq) (hWqN : Wq ≤ N)
+    (ha2 : 2 * a ≤ N) : SL.pre (st2a D) N σ := by
+  simp +decide only [st2a, SL.pre, SInstr.pre, SInstr.eff, pShl, pMul, pT, fAdd, fSub,
+    fMul, fClr, fShl, Function.update_apply, if_true, if_false, hO, hS1, hS2, hS3, hWB, hWBB, hAEX,
+    mul_one, true_and, and_true]
+  omega
+
+set_option maxHeartbeats 8000000 in
+theorem st2b_pre (D : RDev) (N a : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1) (hS1 : σ S1 = 0)
+    (hS2 : σ S2 = 0) (hS3 : σ S3 = 0) (hAEX : σ AEX = a) (h1N : 1 ≤ N) (hw : 1 ≤ D.w)
+    (hwN : D.w ≤ N) (haw : D.w ≤ a) (haN : a ≤ N) : SL.pre (st2b D) N σ := by
+  simp +decide only [st2b, SL.pre, SInstr.pre, SInstr.eff, pShl, pMul, pT, fAdd, fSub,
+    fMul, fClr, fMov, fShl, Function.update_apply, if_true, if_false, hO, hS1, hS2, hS3, hAEX,
+    mul_one, true_and, and_true]
+  omega
+
+theorem st2_pre (D : RDev) (N Wb Wq a : ℕ) (σ : Fin KK → ℤ) (hO : σ O1 = 1) (hS1 : σ S1 = 0)
+    (hS2 : σ S2 = 0) (hS3 : σ S3 = 0) (hZR : σ ZR = 0) (hWB : σ WB = Wb) (hWBB : σ WBB = Wq)
+    (hAEX : σ AEX = a) (h1N : 1 ≤ N) (hWb : 1 ≤ Wb) (hWbN : Wb ≤ N) (hWq : 1 ≤ Wq)
+    (hWqN : Wq ≤ N) (ha2 : 2 * a ≤ N) (hw : 1 ≤ D.w) (hwN : D.w ≤ N) (haw : D.w ≤ a) :
+    SL.pre (st2 D) N σ := by
+  have fr1 : ∀ m ∈ [O1, S1, S2, S3, ZR, AEX], SL.eff (st2a D) σ m = σ m := by
+    intro m hm
+    refine SL.eff_frame _ ?_ σ
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
+    rcases hm with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp +decide [st2a, SL.tgt, SInstr.tgt]
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at fr1
+  obtain ⟨f1, f2, f3, f4, f5, f6⟩ := fr1
+  simp only [st2, SL.pre_append, SL.eff_append]
+  refine ⟨⟨⟨⟨⟨st2a_pre D N Wb Wq a σ hO hS1 hS2 hS3 hWB hWBB hAEX h1N hWb hWbN hWq hWqN ha2,
+    setInt_pre _ _ _ _⟩, ?_⟩, setInt_pre _ _ _ _⟩, setInt_pre _ _ _ _⟩, ?_⟩
+  · rw [setInt_eff TC3 _ (by decide) (by decide) _ (by rw [f1, hO]) (by rw [f5, hZR])]
+    exact st2b_pre D N a _ (by simp +decide [f1, hO]) (by simp +decide [f2, hS1])
+      (by simp +decide [f3, hS2]) (by simp +decide [f4, hS3]) (by simp +decide [f6, hAEX]) h1N hw hwN
+      haw (by omega)
+  · simp [SL.pre, SInstr.pre, pT]
+
 end PVNP.Discrete.SweepReg.Ev
