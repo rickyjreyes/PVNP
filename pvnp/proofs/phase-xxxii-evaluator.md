@@ -1,6 +1,6 @@
 # Phase XXXII: the restricted continuum evaluator and `P_phys,restricted ⊆ P_TM` (29 November 2026)
 
-New Lean modules (27, with 1,134 registered theorems), all on the branch
+New Lean modules (28, with 1,138 registered theorems), all on the branch
 `research/phase-xxxii-evaluator-20261128`:
 
 | Layer | Modules |
@@ -12,6 +12,7 @@ New Lean modules (27, with 1,134 registered theorems), all on the branch
 | Setup, loader and bootstrap programs | `EvalSetup`, `EvalStages`, `EvalLoad`, `EvalBoot` |
 | The program, its run, the loop invariant | `EvalProg`, `EvalRun`, `EvalLink` |
 | The end-to-end theorem, size bounds, the constants | `EvalMain`, `EvalSize`, `EvalChoose` |
+| Consequences for the separation conjectures | `EvalSeparation` |
 
 The source revision of the frozen claims is unchanged; the previous merge on `main` is `2b57dc0`.
 
@@ -154,11 +155,20 @@ C12  Classical P versus NP                                                      
 - The manuscript's transfer needs the other direction: hardness of SAT for devices implies
   hardness for Turing machines. That needs `P_TM ⊆ P_phys` without hidden computation (C8, #103),
   which is open.
+- **Kernel-checked consequences** (`EvalSeparation`):
+  - `rdev_SAT_collapse`: a restricted device deciding `SAT_dense` gives `P_TM = NP_TM`;
+  - `no_rdev_SAT_of_P_ne_NP`, `no_rdev_SAT_of_SATLowerBound`: under `P_TM ≠ NP_TM`, or under
+    `CrossingSAT.SATLowerBound`, no restricted device decides `SAT_dense`;
+  - `rdev_SAT_iff`: given the reverse inclusion for the single language `SAT_dense` (the open C8
+    direction, as a hypothesis), a restricted SAT device exists if and only if `P_TM = NP_TM`.
+
+  These are implications between open statements. They settle neither side, and they do not
+  count toward C9 or C12.
 - **No new separation mechanism.** `CrossingSAT.SATLowerBound` is neither proved nor refuted, no
   verified polynomial-time SAT algorithm is given, and C9 stays at 0/3.
 - **Classical P versus NP remains unresolved.**
 
 ## 7. Verification
 
-- Local build: `lake build` passed (7,478 jobs).
+- Local build: `lake build` passed (7,479 jobs).
 - Transitive axiom audit: see the receipt below.

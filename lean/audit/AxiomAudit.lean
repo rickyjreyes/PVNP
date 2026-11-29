@@ -2968,3 +2968,7 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Discrete.SweepReg.Ev.reb_Mcv
 #print axioms PVNP.Discrete.SweepReg.Ev.restricted_evaluator
 #print axioms PVNP.Discrete.SweepReg.Ev.restricted_subset_P_TM
+#print axioms PVNP.Discrete.SweepReg.Ev.rdev_SAT_collapse
+#print axioms PVNP.Discrete.SweepReg.Ev.no_rdev_SAT_of_P_ne_NP
+#print axioms PVNP.Discrete.SweepReg.Ev.no_rdev_SAT_of_SATLowerBound
+#print axioms PVNP.Discrete.SweepReg.Ev.rdev_SAT_iff
