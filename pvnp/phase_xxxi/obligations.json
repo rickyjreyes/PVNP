@@ -279,7 +279,7 @@
     {
       "id": "C6",
       "title": "Constants and series on the TM",
-      "subjective_percent": 45,
+      "subjective_percent": 60,
       "obligations": [
         {
           "id": "C6.1",
@@ -328,16 +328,19 @@
         },
         {
           "id": "C6.6",
-          "status": "open",
+          "status": "proved",
           "statement": "Taylor coefficient recurrence on the TM",
-          "lean": []
+          "lean": [
+            "PVNP.Discrete.SweepReg.Ev.run_levels",
+            "PVNP.Eval.gco_eq_le"
+          ]
         }
       ]
     },
     {
       "id": "C7",
       "title": "End-to-end continuum evaluator, P_phys in P_TM (#99, I-11)",
-      "subjective_percent": 70,
+      "subjective_percent": 95,
       "obligations": [
         {
           "id": "C7.1",
@@ -376,21 +379,38 @@
         },
         {
           "id": "C7.5",
-          "status": "open",
+          "status": "proved",
           "statement": "Arithmetic library sufficient for the evaluator (C5, C6)",
-          "lean": []
+          "lean": [
+            "PVNP.Discrete.SweepReg.Ev.SInstr.spec",
+            "PVNP.Discrete.SweepReg.Ev.SL.spec",
+            "PVNP.Discrete.SweepReg.Ev.run_rep",
+            "PVNP.Discrete.SweepReg.Ev.run_steps",
+            "PVNP.Discrete.SweepReg.Ev.run_det"
+          ]
         },
         {
           "id": "C7.6",
-          "status": "open",
+          "status": "proved",
           "statement": "Explicit uniform TM evaluator with correctness, termination and coefficient access",
-          "lean": []
+          "lean": [
+            "PVNP.Discrete.SweepReg.Ev.run_boot",
+            "PVNP.Discrete.SweepReg.Ev.run_setup",
+            "PVNP.Discrete.SweepReg.Ev.eval_run",
+            "PVNP.Discrete.SweepReg.Ev.restricted_evaluator",
+            "PVNP.Eval.RDev.eval_correct"
+          ]
         },
         {
           "id": "C7.7",
-          "status": "open",
+          "status": "proved",
           "statement": "Polynomial runtime under admissibility over polynomial horizons",
-          "lean": []
+          "lean": [
+            "PVNP.Discrete.SweepReg.Ev.exists_params",
+            "PVNP.Discrete.SweepReg.Ev.npb_cost",
+            "PVNP.Discrete.SweepReg.Ev.restricted_subset_P_TM",
+            "PVNP.Discrete.SweepReg.mem_P_TM_of_run"
+          ]
         },
         {
           "id": "C7.8",

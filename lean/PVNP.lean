@@ -345,3 +345,46 @@ import PVNP.SweepPoly
 import PVNP.SweepConv
 -- Phase XXXII: certified pi on the TM (Euler's arctangent formula, two loops of verified programs).
 import PVNP.SweepPi
+-- Phase XXXII: a register machine on tracks, compiled to single-tape TMs with exact costs.
+import PVNP.SweepReg
+-- Phase XXXII: register programs with verified values and costs (shifts, multiplication, division).
+import PVNP.SweepRegLib
+-- Phase XXXII: Kronecker packing of Taylor series of Fourier arrays (one multiplication per Cauchy product).
+import PVNP.EvalKron
+-- Phase XXXII: the Galerkin Taylor coefficients as an exact Gaussian-integer recurrence.
+import PVNP.EvalTaylor
+-- Phase XXXII: word-level register programs (read/write packed words, clean arithmetic).
+import PVNP.EvalWords
+-- Phase XXXII: bookkeeping for one order of the integer Taylor recurrence.
+import PVNP.EvalLevel
+-- Phase XXXII: the products of one order of the integer Taylor recurrence as a register program.
+import PVNP.EvalRec
+-- Phase XXXII: register programs on integer files (composable specifications, counted loops).
+import PVNP.EvalSpec
+-- Phase XXXII: the mode loop of one order of the integer Taylor recurrence, with exact values.
+import PVNP.EvalMode
+-- Phase XXXII: the integer Taylor recurrence over all orders as a register program (level loop).
+import PVNP.EvalOrder
+-- Phase XXXII: one integration step on the TM (packed Horner sum over orders, rounding loop).
+import PVNP.EvalStep
+-- Phase XXXII: the integration loop on the TM (rounded Taylor steps, exact values and costs).
+import PVNP.EvalInteg
+-- Phase XXXII: the detector readout on the TM (two Kronecker products, centre word, comparison).
+import PVNP.EvalReadout
+-- Phase XXXII: the restricted device class, the analytic error budget, the setup, the loader,
+-- the end-to-end evaluator and `P_phys,restricted ⊆ P_TM`.
+import PVNP.EvalDevice
+import PVNP.EvalBudget
+import PVNP.EvalBounds
+import PVNP.EvalParams
+import PVNP.EvalSetup
+import PVNP.EvalStages
+import PVNP.EvalLoad
+import PVNP.EvalBoot
+import PVNP.EvalProg
+import PVNP.EvalRun
+import PVNP.EvalLink
+import PVNP.EvalMain
+import PVNP.EvalSize
+import PVNP.EvalChoose
+import PVNP.EvalSeparation
