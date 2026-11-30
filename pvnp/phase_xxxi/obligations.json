@@ -482,9 +482,15 @@
         },
         {
           "id": "C8.4",
-          "status": "open",
+          "status": "proved",
           "statement": "Embedding of standard TM computation in the evolution with full resource accounting (M1-b)",
-          "lean": []
+          "lean": [
+            "PVNP.PhysicalTMEmbedding.ctrl_run",
+            "PVNP.PhysicalTMEmbedding.round_isSolution",
+            "PVNP.PhysicalTMEmbedding.ctrl_run_noisy",
+            "PVNP.PhysicalTMEmbedding.P_ctrl_eq_P_TM",
+            "PVNP.PhysicalTMEmbedding.resources"
+          ]
         },
         {
           "id": "C8.5",
