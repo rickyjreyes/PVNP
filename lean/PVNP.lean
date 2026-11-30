@@ -390,3 +390,4 @@ import PVNP.EvalChoose
 import PVNP.EvalSeparation
 import PVNP.EvalGauge
 import PVNP.PhysicalTMEmbedding
+import PVNP.ControlledSATRealization
