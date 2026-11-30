@@ -3080,3 +3080,12 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.InterfaceComplexity.choose_half_ge
 #print axioms PVNP.InterfaceComplexity.interface_activity
 #print axioms PVNP.InterfaceComplexity.interface_activity_bits
+#print axioms PVNP.ActivityTradeoff.activity_time_tradeoff
+#print axioms PVNP.ActivityTradeoff.bounded_activity_exponential
+#print axioms PVNP.ActivityTradeoff.nchg_pair_le
+#print axioms PVNP.ActivityTradeoff.nchg_wtrace_le
+#print axioms PVNP.ActivityTradeoff.interface_le_cells
+#print axioms PVNP.ActivityTradeoff.lvar_map_ge
+#print axioms PVNP.ActivityTradeoff.mass_ctrl
+#print axioms PVNP.ActivityTradeoff.massTrace_eq
+#print axioms PVNP.ActivityTradeoff.ctrl_mass_exchange
