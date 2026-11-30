@@ -476,9 +476,15 @@
         },
         {
           "id": "C8.3",
-          "status": "open",
+          "status": "proved",
           "statement": "Charged controlled evolution with SAT and UNSAT readout correctness and no precomputed answer",
-          "lean": []
+          "lean": [
+            "PVNP.ControlledSAT.satDev_decides",
+            "PVNP.ControlledSAT.satDev_formula",
+            "PVNP.ControlledSAT.satDev_resources",
+            "PVNP.ControlledSAT.satTM_decides",
+            "PVNP.ControlledSAT.run_sat"
+          ]
         },
         {
           "id": "C8.4",

@@ -366,6 +366,44 @@ theorem roundW_ctrl (E : Levels A) (x : List Bool) (k : ℕ) :
     push_cast
     omega
 
+/-- **Resources within a time bound.** Let the standard array run for `T` rounds.
+* The windowed controller produces the run, with at most `T (n + 2T + 3)` table lookups in all.
+* At every round `k ≤ T`, the total mass is at most `(n + 2T + 1) K²`, and the total absolute
+  energy is at most `(n + 2T + 1) Emax`.
+* Every free flow has curvature budget `0`.
+* The readout precision is `δ/2 = 1/2`, independent of `n`. -/
+theorem resources_time (hL : 0 < L) (A : WCC) (T : ℕ) (x : List Bool) :
+    (∀ k, roundW L κ β γ τ (stdLevels A) x.length k (ctrl L κ β γ τ (stdLevels A) x k) =
+        ctrl L κ β γ τ (stdLevels A) x (k + 1)) ∧
+      (∑ k ∈ Finset.range T, (window x.length k).card) ≤ T * (x.length + 2 * T + 3) ∧
+      (∀ k ≤ T, ∑ i ∈ Finset.Icc (-(k : ℤ)) ((x.length : ℤ) + k),
+        mass L (mode L 0 (ctrl L κ β γ τ (stdLevels A) x k i)) ≤
+          ((x.length : ℝ) + 2 * (T : ℕ) + 1) * Kmax A ^ 2) ∧
+      (∀ k ≤ T, ∀ t, ∑ i ∈ Finset.Icc (-(k : ℤ)) ((x.length : ℤ) + k),
+        |ham L κ β γ (zeroMode L κ β γ (ctrl L κ β γ τ (stdLevels A) x k i) t)| ≤
+          ((x.length : ℝ) + 2 * (T : ℕ) + 1) * Emax L κ β γ A) ∧
+      (∀ k i, (∫ t in (0 : ℝ)..τ,
+        ‖Dc L (zeroMode L κ β γ (ctrl L κ β γ τ (stdLevels A) x k i) t)‖ ^ 2) = 0) ∧
+      (stdLevels A).δ / 2 = 1 / 2 := by
+  refine ⟨fun k => roundW_ctrl L κ β γ τ _ x k, ?_, fun k hk => ?_, fun k hk t => ?_,
+    fun k i => budget_zeroMode L κ β γ _ τ, by simp [stdLevels]⟩
+  · calc ∑ k ∈ Finset.range T, (window x.length k).card
+        ≤ ∑ _k ∈ Finset.range T, (x.length + 2 * T + 3) :=
+          Finset.sum_le_sum fun k hk => by
+            rw [card_window, ctrlCost]
+            have := Finset.mem_range.mp hk
+            omega
+      _ = T * (x.length + 2 * T + 3) := by
+          rw [Finset.sum_const, Finset.card_range, smul_eq_mul]
+  · refine (mass_window_le L κ β γ τ A x k).trans ?_
+    have hk' : (k : ℝ) ≤ (T : ℕ) := by exact_mod_cast hk
+    have hK : 0 ≤ Kmax A ^ 2 := sq_nonneg _
+    nlinarith
+  · refine (energy_window_le L κ β γ τ hL A x k t).trans ?_
+    have hk' : (k : ℝ) ≤ (T : ℕ) := by exact_mod_cast hk
+    have hE : 0 ≤ Emax L κ β γ A := Finset.sum_nonneg fun s _ => abs_nonneg _
+    nlinarith
+
 /-- **Polynomial resources.** If `A` decides `Lang` in time `p`, then the standard array decides
 `Lang` within `p(n)` rounds and physical time `p(n) τ`. The windowed controller produces the run and
 makes at most `p(n) (n + 2p(n) + 3)` table lookups in all. At every round the total mass is at most
@@ -384,24 +422,7 @@ theorem resources (hL : 0 < L) (A : WCC) (p : Polynomial ℕ) (x : List Bool) :
           ((x.length : ℝ) + 2 * (p.eval x.length : ℕ) + 1) * Emax L κ β γ A) ∧
       (∀ k i, (∫ t in (0 : ℝ)..τ,
         ‖Dc L (zeroMode L κ β γ (ctrl L κ β γ τ (stdLevels A) x k i) t)‖ ^ 2) = 0) ∧
-      (stdLevels A).δ / 2 = 1 / 2 := by
-  refine ⟨fun k => roundW_ctrl L κ β γ τ _ x k, ?_, fun k hk => ?_, fun k hk t => ?_,
-    fun k i => budget_zeroMode L κ β γ _ τ, by simp [stdLevels]⟩
-  · calc ∑ k ∈ Finset.range (p.eval x.length), (window x.length k).card
-        ≤ ∑ _k ∈ Finset.range (p.eval x.length), (x.length + 2 * p.eval x.length + 3) :=
-          Finset.sum_le_sum fun k hk => by
-            rw [card_window, ctrlCost]
-            have := Finset.mem_range.mp hk
-            omega
-      _ = p.eval x.length * (x.length + 2 * p.eval x.length + 3) := by
-          rw [Finset.sum_const, Finset.card_range, smul_eq_mul]
-  · refine (mass_window_le L κ β γ τ A x k).trans ?_
-    have hk' : (k : ℝ) ≤ (p.eval x.length : ℕ) := by exact_mod_cast hk
-    have hK : 0 ≤ Kmax A ^ 2 := sq_nonneg _
-    nlinarith
-  · refine (energy_window_le L κ β γ τ hL A x k t).trans ?_
-    have hk' : (k : ℝ) ≤ (p.eval x.length : ℕ) := by exact_mod_cast hk
-    have hE : 0 ≤ Emax L κ β γ A := Finset.sum_nonneg fun s _ => abs_nonneg _
-    nlinarith
+      (stdLevels A).δ / 2 = 1 / 2 :=
+  resources_time L κ β γ τ hL A (p.eval x.length) x
 
 end PVNP.PhysicalTMEmbedding
