@@ -389,3 +389,6 @@ import PVNP.EvalSize
 import PVNP.EvalChoose
 import PVNP.EvalSeparation
 import PVNP.EvalGauge
+import PVNP.PublishedCurvatureClasses
+import PVNP.PublishedPartIII
+import PVNP.PublishedPsiSat
