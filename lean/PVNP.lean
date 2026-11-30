@@ -393,3 +393,5 @@ import PVNP.PhysicalTMEmbedding
 import PVNP.ControlledSATRealization
 import PVNP.WCCDepthLowerBound
 import PVNP.InterfaceComplexity
+import PVNP.ActivityTradeoff
+import PVNP.DegreeFrontier
