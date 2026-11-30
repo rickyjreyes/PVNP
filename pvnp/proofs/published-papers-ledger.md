@@ -229,12 +229,12 @@ remains unresolved.**
 New modules: `PublishedCurvatureClasses.lean`, `PublishedPartIII.lean` and `PublishedPsiSat.lean`.
 They are wired into `PVNP.lean`, the Lean workflow and the axiom audit.
 
-Verification receipt (local, commit `19a3454`, Lean tree `182469e`):
+Verification receipt (local, commit `c47e8de`, Lean tree `86ad22a`):
 - `lake build` passed (7,483 jobs).
 - The transitive axiom audit (`lake env lean audit/AxiomAudit.lean` with `audit/check_axioms.py`)
-  covers 2,811 declarations. They use only `propext`, `Classical.choice` and `Quot.sound`, or a subset,
+  covers 2,818 declarations. They use only `propext`, `Classical.choice` and `Quot.sound`, or a subset,
   and there is no `sorryAx`.
-- Each new declaration reports `[propext, Classical.choice, Quot.sound]`, except
-  `PsiSat.Funsat_not_sat`, which reports `[propext]`.
+- Each new declaration reports `[propext, Classical.choice, Quot.sound]`, except `PsiSat.Funsat_not_sat`
+  and `PsiSat.F8_not_sat`, which report `[propext]`.
 - The new modules contain no `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by` or `extern`.
 - The dashboard checks, `progress.py --check` and the Python suite (99 tests) pass.
