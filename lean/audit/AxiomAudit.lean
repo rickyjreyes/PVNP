@@ -3089,3 +3089,5 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.ActivityTradeoff.mass_ctrl
 #print axioms PVNP.ActivityTradeoff.massTrace_eq
 #print axioms PVNP.ActivityTradeoff.ctrl_mass_exchange
+#print axioms PVNP.DegreeFrontier.sat_no_bound_below_two
+#print axioms PVNP.DegreeFrontier.information_route_frontier
