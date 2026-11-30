@@ -43,6 +43,7 @@ The source revision of the frozen claims is unchanged; the previous merge on `ma
   used here and does not count.
 - **I-11 stays Restricted.** The manuscript's physical class (rails, charged encoders, arbitrary
   devices) is broader than `RDev`, and the reverse direction is open.
+- **Scope.** `RDev` was introduced during formalization; it is not the WCC class of the published papers (`published-papers-ledger.md`, §1).
 - **Classical P versus NP remains unresolved.**
 
 ## 1. The device class

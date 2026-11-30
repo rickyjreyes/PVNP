@@ -6,6 +6,8 @@ substantive claim is listed with its source, the Lean declaration that matches i
 its status. Pure definitions, purely empirical sections and research-direction remarks without
 mathematical content are not counted.
 
+**Scope of this register (30 November 2026).** This register audits the revised sources in `pvnp/papers/*/main.tex`, not the papers as published on Zenodo (17743607, 17732642, 17783074). Several published theorems were replaced in those sources by corrected or conditional statements. Examples: Part I Thm. 5.3 (ψ-SAT completeness) has a corrected encoding; Part I Thm. 5.6 and Part III Thm. 5.3 (`P_WCC ≠ NP_WCC`) became conditional; Part III Lemma 2.2, Prop. 2.3 and Thm. 5.2 were replaced by counterexamples. The Exact counts below therefore describe the revisions. For the status of every result as published, see [`published-papers-ledger.md`](published-papers-ledger.md).
+
 **Status vocabulary**
 
 | Status | Meaning |

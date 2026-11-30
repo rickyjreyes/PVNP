@@ -63,6 +63,7 @@ Witness languages:
 
 ## Scope and limits
 
+- `RDev` is a model introduced during formalization. Its frozen equation, phase-blind detector and real/imaginary packing do not come from Parts I–III, so this result says nothing about the published claims (`published-papers-ledger.md`, §1).
 - The obstruction comes from three features together: the gauge-invariant equation, the phase-blind
   detector, and an encoder that writes consecutive words into the real and imaginary parts of one
   mode. A device class that breaks any of them lies outside `RDev` and is not excluded here. The
