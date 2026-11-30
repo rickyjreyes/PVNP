@@ -80,4 +80,29 @@ theorem published_thm53_false :
     ∃ F : CNF3, ¬ Sat F ∧ ∃ θ : ℕ → ℝ, ∀ w : Clause3 → Fin 3 → ℝ, ElogicPub w θ F = 0 :=
   ⟨Funsat, Funsat_not_sat, fun _ => 0, fun w => ElogicPub_zero w Funsat⟩
 
+/-- The clause `(ℓ₀ ∨ ℓ₁ ∨ ℓ₂)` on the three distinct variables `x₀, x₁, x₂` with signs `s₀, s₁, s₂`. -/
+def cl (s₀ s₁ s₂ : Bool) : Clause3 := ![⟨0, s₀⟩, ⟨1, s₁⟩, ⟨2, s₂⟩]
+
+/-- All eight sign patterns on `x₀, x₁, x₂`. Every clause has three distinct variables, and the
+formula is unsatisfiable: an assignment falsifies the clause whose signs are its negation. -/
+def F8 : CNF3 :=
+  [cl true true true, cl true true false, cl true false true, cl true false false,
+    cl false true true, cl false true false, cl false false true, cl false false false]
+
+theorem F8_not_sat : ¬ Sat F8 := by
+  rintro ⟨a, ha⟩
+  have hc : ∀ s₀ s₁ s₂ : Bool, clauseVal a (cl s₀ s₁ s₂) = true := by
+    intro s₀ s₁ s₂
+    apply ha
+    cases s₀ <;> cases s₁ <;> cases s₂ <;> simp [F8]
+  have h := hc (!a 0) (!a 1) (!a 2)
+  cases h0 : a 0 <;> cases h1 : a 1 <;> cases h2 : a 2 <;>
+    simp [clauseVal, litVal, cl, h0, h1, h2] at h
+
+/-- **Published Theorem 5.3 fails on a standard 3-CNF formula**, whose eight clauses each have three
+distinct variables: it is unsatisfiable, yet `ψ ≡ 1` gives published `E_logic = 0` for all weights. -/
+theorem published_thm53_false_distinct :
+    ¬ Sat F8 ∧ ∀ w : Clause3 → Fin 3 → ℝ, ElogicPub w (fun _ => 0) F8 = 0 :=
+  ⟨F8_not_sat, fun w => ElogicPub_zero w F8⟩
+
 end PVNP.Published.PsiSat

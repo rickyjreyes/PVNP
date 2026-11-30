@@ -3009,3 +3009,10 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Published.PsiSat.ElogicPub_zero
 #print axioms PVNP.Published.PsiSat.Funsat_not_sat
 #print axioms PVNP.Published.PsiSat.published_thm53_false
+#print axioms PVNP.Published.PsiSat.F8_not_sat
+#print axioms PVNP.Published.PsiSat.published_thm53_false_distinct
+#print axioms PVNP.Published.PartIII.published_lemma22_hyp
+#print axioms PVNP.Published.PartIII.sumEnc_injective
+#print axioms PVNP.Published.PartIII.costSum_sumEnc
+#print axioms PVNP.Published.PartIII.published_prop23_false_sum
+#print axioms PVNP.Published.PartIII.published_thm52_false_sum

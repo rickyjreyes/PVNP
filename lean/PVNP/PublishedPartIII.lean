@@ -93,4 +93,60 @@ theorem published_thm52_false [Nonempty E] (μ : Measure E) (ε : ℝ) {c γ : �
     from rfl, costIII_const]
   exact ENNReal.ofReal_pos.mpr (mul_pos hc (Real.rpow_pos_of_pos (by norm_num) _))
 
+/-! ### The hypotheses as printed: distinguishability and the direct-sum encoding -/
+
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
+/-- **Distinguishability (§2.1).** `ψ₀ ≡ 0` and `ψ₁ ≡ 1` have squared `L²` distance `μ(Ω) > 0` on a
+domain of positive measure. Their gradients vanish, so this is also their squared `H¹` distance,
+and the hypothesis `‖ψ₀ − ψ₁‖_{H¹(Ω)} > 0` of Lemma 2.2 holds. -/
+theorem published_lemma22_hyp (μ : Measure E) (hμ : μ Set.univ ≠ 0) :
+    ∫⁻ x, ENNReal.ofReal (‖(fun _ : E => (1 : ℂ)) x - (fun _ : E => (0 : ℂ)) x‖ ^ 2) ∂μ ≠ 0 := by
+  simpa using hμ
+
+/-- The published encoding of §2.2, `ψ_w = ψ_{b₁} ⊕ ⋯ ⊕ ψ_{bₙ}`: bit `i` is the field `ψ_{bᵢ}` on its
+own region (the `i`-th copy of the domain), with `ψ₀ ≡ 0` and `ψ₁ ≡ 1` as in Lemma 2.2. -/
+def sumEnc (n : ℕ) (w : Fin n → Bool) : Fin n → E → ℂ := fun i _ => if w i then 1 else 0
+
+/-- The published cost of a configuration on spatially separated regions. `C_Θ` integrates a local
+density, so on a disjoint union of regions it is the sum of the regions' costs. -/
+noncomputable def costSum (μ : Measure E) (ε : ℝ) {n : ℕ} (ψ : Fin n → E → ℂ) : ENNReal :=
+  ∑ i, costIII μ ε (ψ i)
+
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] in
+theorem sumEnc_injective [Nonempty E] (n : ℕ) : Function.Injective (sumEnc (E := E) n) := by
+  intro w w' h
+  obtain ⟨x⟩ := ‹Nonempty E›
+  funext i
+  have hx := congrFun (congrFun h i) x
+  simp only [sumEnc] at hx
+  cases hw : w i <;> cases hw' : w' i <;> simp_all
+
+theorem costSum_sumEnc (μ : Measure E) (ε : ℝ) (n : ℕ) (w : Fin n → Bool) :
+    costSum μ ε (sumEnc n w) = 0 := by
+  unfold costSum
+  refine Finset.sum_eq_zero fun i _ => ?_
+  rw [show sumEnc (E := E) n w i = fun _ : E => (if w i then 1 else 0 : ℂ) from rfl, costIII_const]
+
+/-- **Published Proposition 2.3 is false for the published encoding.** For every `c₀ > 0` and
+`n ≥ 1`, the direct-sum encoding of `n`-bit strings on separated regions is injective and costs
+`0 < c₀ n`. -/
+theorem published_prop23_false_sum [Nonempty E] (μ : Measure E) (ε : ℝ) {c₀ : ℝ} (hc₀ : 0 < c₀)
+    {n : ℕ} (hn : 1 ≤ n) :
+    Function.Injective (sumEnc (E := E) n) ∧
+      ∀ w, costSum μ ε (sumEnc n w) < ENNReal.ofReal (c₀ * n) := by
+  refine ⟨sumEnc_injective n, fun w => ?_⟩
+  rw [costSum_sumEnc]
+  exact ENNReal.ofReal_pos.mpr (mul_pos hc₀ (by exact_mod_cast hn))
+
+/-- **Published Theorem 5.2 is false for the published encoding.** Every assignment, in particular
+every satisfying assignment of every Locked Expander instance, is represented on separated regions
+at cost `0 < c 2^{γn}`, for every `c, γ > 0`. -/
+theorem published_thm52_false_sum [Nonempty E] (μ : Measure E) (ε : ℝ) {c γ : ℝ} (hc : 0 < c)
+    (n : ℕ) :
+    Function.Injective (sumEnc (E := E) n) ∧
+      ∀ w, costSum μ ε (sumEnc n w) < ENNReal.ofReal (c * Real.rpow 2 (γ * n)) := by
+  refine ⟨sumEnc_injective n, fun w => ?_⟩
+  rw [costSum_sumEnc]
+  exact ENNReal.ofReal_pos.mpr (mul_pos hc (Real.rpow_pos_of_pos (by norm_num) _))
+
 end PVNP.Published.PartIII
