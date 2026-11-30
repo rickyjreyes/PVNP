@@ -391,3 +391,5 @@ import PVNP.EvalSeparation
 import PVNP.EvalGauge
 import PVNP.PhysicalTMEmbedding
 import PVNP.ControlledSATRealization
+import PVNP.WCCDepthLowerBound
+import PVNP.InterfaceComplexity
