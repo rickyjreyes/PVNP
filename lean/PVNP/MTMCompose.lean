@@ -447,5 +447,253 @@ theorem init_segment (x : List Bool) :
   rw [hh] at h2
   exact Segment.append (Segment.one h1 h0) h2
 
+theorem seekIn (c : M.Cfg) (s : Bool) (B : ℕ) (hh : M.Halting c.q)
+    (hside : SideOK c.head s) (hb : |c.head| ≤ (B : ℤ)) :
+    ∃ k ≤ B, Segment (machine M N) (firstCfg M N c s)
+      (cfg M N (dualTape M N c.tape (fun _ => N.blank)) 0 .copyIn) (k + 2) := by
+  have hH : c.q = M.qacc ∨ c.q = M.qrej := hh
+  refine seekOrigin M N (dualTape M N c.tape (fun _ => N.blank)) c.head B
+    (.first c.q s) .seekInL .seekInR .enterCopyIn .copyIn hb ?_ ?_ ?_ ?_ ?_ ?_
+      (by simp) (by simp) (by simp) (by simp)
+  · by_cases h0 : c.head = 0
+    · simp [delta, hH, h0]
+    · by_cases hn : c.head < 0 <;> simp [delta, hH, h0, hn, hside h0]
+  · simp [delta]
+  · simp [delta]
+  · intro i hi
+    simp [delta, show i ≠ 0 by omega]
+  · intro i hi
+    simp [delta, show i ≠ 0 by omega]
+  · rfl
+
+theorem seekOut (T : ℤ → M.Γ) (c : N.Cfg) (s : Bool) (B : ℕ)
+    (hh : N.Halting c.q) (hside : SideOK c.head s) (hb : |c.head| ≤ (B : ℤ)) :
+    ∃ k ≤ B, Segment (machine M N) (secondCfg M N T c s)
+      (cfg M N (dualTape M N T c.tape) 0 .copyOut) (k + 2) := by
+  have hH : c.q = N.qacc ∨ c.q = N.qrej := hh
+  refine seekOrigin M N (dualTape M N T c.tape) c.head B
+    (.second c.q s) .seekOutL .seekOutR .enterCopyOut .copyOut hb ?_ ?_ ?_ ?_ ?_ ?_
+      (by simp) (by simp) (by simp) (by simp)
+  · by_cases h0 : c.head = 0
+    · simp [delta, hH, h0]
+    · by_cases hn : c.head < 0 <;> simp [delta, hH, h0, hn, hside h0]
+  · simp [delta]
+  · simp [delta]
+  · intro i hi
+    simp [delta, show i ≠ 0 by omega]
+  · intro i hi
+    simp [delta, show i ≠ 0 by omega]
+  · rfl
+
+theorem loaded_zero (c : M.Cfg) (y : List Bool) :
+    loaded M N c y 0 = dualTape M N c.tape (fun _ => N.blank) := by
+  funext i
+  have hn : ¬ (0 ≤ i ∧ i < (0 : ℤ)) := by omega
+  simp [loaded, hn]
+
+theorem loaded_full (c : M.Cfg) (y : List Bool) :
+    loaded M N c y y.length = dualTape M N c.tape (N.inputTape y) := rfl
+
+/-- Rewind after the delimiter. Both the empty and nonempty words are charged. -/
+theorem copyIn_rewind (c : M.Cfg) (y : List Bool) (h : M.Shows c y) :
+    Segment (machine M N)
+      (cfg M N (loaded M N c y y.length) y.length .copyIn)
+      (cfg M N (loaded M N c y y.length) 0 (.second N.q0 false)) (y.length + 2) := by
+  let T := loaded M N c y y.length
+  have hm (i : ℤ) : (T i).2.2 = decide (i = 0) := rfl
+  have hb : (T (y.length : ℤ)).1 = M.blank := h.2
+  have h0 : delta M N .rewindIn (T 0) = (.enterSecond, T 0, .R) := by
+    simp [delta, hm]
+  have hpos (i : ℤ) (hi : 0 < i) :
+      delta M N .rewindIn (T i) = (.rewindIn, T i, .L) := by
+    simp [delta, hm, show i ≠ 0 by omega]
+  have he : delta M N .enterSecond (T 1) = (.second N.q0 false, T 1, .L) := rfl
+  by_cases hz : y.length = 0
+  · have hb0 : (T 0).1 = M.blank := by simpa [hz] using hb
+    have hd : delta M N .copyIn (T 0) = (.enterSecond, T 0, .R) := by
+      simp [delta, copyInδ, hb0, hm]
+    have hs := bounce M N T .copyIn .enterSecond (.second N.q0 false) hd he (by simp) (by simp)
+    simpa only [hz, Nat.cast_zero, Nat.zero_add] using hs
+  · have hn : (y.length : ℤ) ≠ 0 := by omega
+    have hd : delta M N .copyIn (T (y.length : ℤ)) = (.rewindIn, T y.length, .L) := by
+      simp [delta, copyInδ, hb, hm, hn]
+    have hs := keep_segment M N T y.length .copyIn .rewindIn .L hd (by simp)
+    have hp : (y.length : ℤ) + Mv.L.shift = ((y.length - 1 : ℕ) : ℤ) := by
+      simp only [Mv.shift]
+      omega
+    rw [hp] at hs
+    have hr := walkLeft M N T .rewindIn .enterSecond (.second N.q0 false)
+      h0 hpos he (by simp) (by simp) (y.length - 1)
+    have ht := Segment.append hs hr
+    rwa [show 1 + (y.length - 1 + 2) = y.length + 2 by omega] at ht
+
+/-- Entire transfer including delimiter detection and initialization. The endpoint
+is the second machine's full standalone input tape, on all of ℤ. -/
+theorem transfer_segment (c : M.Cfg) (y : List Bool) (h : M.Shows c y) :
+    Segment (machine M N)
+      (cfg M N (dualTape M N c.tape (fun _ => N.blank)) 0 .copyIn)
+      (secondCfg M N c.tape (N.init y) false) (y.length + (y.length + 2)) := by
+  have hs : Segment (machine M N) (cfg M N (loaded M N c y 0) 0 .copyIn)
+      (cfg M N (loaded M N c y y.length) y.length .copyIn) y.length := by
+    refine ⟨copyIn_run M N c y h y.length le_rfl, ?_⟩
+    intro j hj
+    change ¬ (machine M N).Halting
+      ((machine M N).run ⟨loaded M N c y 0, 0, .copyIn⟩ j).q
+    rw [copyIn_run M N c y h j (by omega)]
+    simp [halting_iff]
+  have ht := Segment.append hs (copyIn_rewind M N c y h)
+  rw [loaded_zero, loaded_full] at ht
+  exact ht
+
+/-- Output normalization: overwrite the public track only at visited prefix
+cells, not by replacing an entire tape in a transition. -/
+def normalized (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) (k : ℕ) (i : ℤ) : Sym M N :=
+  if 0 ≤ i ∧ i < (k : ℤ) then (M.inp (z.getD i.toNat false), N.blank, false)
+  else dualTape M N T c.tape i
+
+theorem normalized_zero (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) :
+    normalized M N T c z 0 = dualTape M N T c.tape := by
+  funext i
+  have hn : ¬ (0 ≤ i ∧ i < (0 : ℤ)) := by omega
+  simp [normalized, hn]
+
+theorem normalized_succ (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) (k : ℕ) :
+    Function.update (normalized M N T c z k) (k : ℤ)
+      (M.inp (z.getD k false), N.blank, false) = normalized M N T c z (k+1) := by
+  funext i
+  by_cases hi : i = (k : ℤ)
+  · subst i
+    simp [normalized]
+  · have he : (0 ≤ i ∧ i < ((k+1 : ℕ) : ℤ)) ↔ (0 ≤ i ∧ i < (k : ℤ)) := by
+      push_cast
+      omega
+    simp only [Function.update_of_ne hi, normalized, he]
+
+theorem copyOut_step (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) (h : N.Shows c z)
+    (k : ℕ) (hk : k < z.length) :
+    (machine M N).step (cfg M N (normalized M N T c z k) k .copyOut) =
+      cfg M N (normalized M N T c z (k+1)) (k+1 : ℕ) .copyOut := by
+  rw [machine_step]
+  have hr : normalized M N T c z k (k : ℤ) = dualTape M N T c.tape k := by
+    simp [normalized]
+  simp only [cfg, hr, dualTape_at, delta, copyOutδ]
+  have hb : c.tape (k : ℤ) ≠ N.blank :=
+    fun he => N.inp_ne_blank _ ((h.1 k hk).symm.trans he)
+  rw [if_neg hb]
+  have hbit : bit N (c.tape (k : ℤ)) = z.getD k false := by
+    rw [h.1 k hk, bit_inp]
+  simp only [hbit, Mv.shift]
+  rw [normalized_succ]
+  push_cast <;> rfl
+
+theorem copyOut_segment (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) (h : N.Shows c z) :
+    ∀ k ≤ z.length, Segment (machine M N)
+      (cfg M N (normalized M N T c z 0) 0 .copyOut)
+      (cfg M N (normalized M N T c z k) k .copyOut) k
+  | 0, _ => Segment.zero _ _
+  | k+1, hk => by
+    have hs := copyOut_segment T c z h k (by omega)
+    have ht := Segment.one (copyOut_step M N T c z h k (by omega)) (by
+      simp [cfg, halting_iff])
+    exact Segment.append hs ht
+
+def finalTape (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) : ℤ → Sym M N :=
+  Function.update (normalized M N T c z z.length) (z.length : ℤ) (M.blank, N.blank, false)
+
+theorem final_shows (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) :
+    (machine M N).Shows (cfg M N (finalTape M N T c z) (z.length+1 : ℕ) .done) z := by
+  constructor
+  · intro i hi
+    have hne : (i : ℤ) ≠ (z.length : ℤ) := by omega
+    have hi' : 0 ≤ (i : ℤ) ∧ (i : ℤ) < (z.length : ℤ) := by omega
+    change finalTape M N T c z i = (M.inp (z.getD i false), N.blank, false)
+    simp [finalTape, Function.update_of_ne hne, normalized, hi']
+  · change finalTape M N T c z z.length = (M.blank, N.blank, false)
+    simp [finalTape]
+
+theorem finish_segment (T : ℤ → M.Γ) (c : N.Cfg) (z : List Bool) (h : N.Shows c z) :
+    ∃ e, Segment (machine M N) (cfg M N (dualTape M N T c.tape) 0 .copyOut) e
+      (z.length+1) ∧ (machine M N).Shows e z ∧ (machine M N).Halting e.q := by
+  let e := cfg M N (finalTape M N T c z) (z.length+1 : ℕ) .done
+  have hs := copyOut_segment M N T c z h z.length le_rfl
+  rw [normalized_zero] at hs
+  have hf : (machine M N).step
+      (cfg M N (normalized M N T c z z.length) z.length .copyOut) = e := by
+    rw [machine_step]
+    have hr : normalized M N T c z z.length (z.length : ℤ) =
+        dualTape M N T c.tape z.length := by simp [normalized]
+    simp only [cfg, hr, dualTape_at, delta, copyOutδ, h.2, if_pos rfl, Mv.shift, e, finalTape]
+    push_cast <;> rfl
+  have ht := Segment.one hf (by simp [cfg, halting_iff])
+  exact ⟨e, Segment.append hs ht, final_shows M N T c z, by simp [e, cfg, halting_iff]⟩
+
+/-- Native first-halt correctness, including both component simulations, both
+head returns, both tape scans and the output delimiter. -/
+theorem exact_outputs {x y z : List Bool} {t u : ℕ}
+    (h₁ : M.FirstHalt x t) (hy : M.Shows (M.run (M.init x) t) y)
+    (h₂ : N.FirstHalt y u) (hz : N.Shows (N.run (N.init y) u) z) :
+    (machine M N).Outputs x z (2*t + 2*u + 2*y.length + z.length + 9) := by
+  let c := M.run (M.init x) t
+  let d := N.run (N.init y) u
+  obtain ⟨s, hs, hside⟩ := first_segment M N x h₁ t le_rfl
+  obtain ⟨a, ha, hret⟩ := seekIn M N c s t h₁.1 hside (PVNP.PartIITwoPhase.head_bound M x t)
+  have hin := transfer_segment M N c y hy
+  obtain ⟨r, hr, hrside⟩ := second_segment M N c.tape y h₂ u le_rfl
+  obtain ⟨b, hb, hback⟩ := seekOut M N c.tape d r u h₂.1 hrside
+    (PVNP.PartIITwoPhase.head_bound N y u)
+  obtain ⟨e, he, hout, hhalt⟩ := finish_segment M N c.tape d z hz
+  have hpath := Segment.append
+    (Segment.append
+      (Segment.append
+        (Segment.append
+          (Segment.append
+            (Segment.append (init_segment M N x) hs) hret) hin) hr) hback) he
+  refine ⟨_, ?_, ⟨?_, hpath.2⟩, ?_⟩
+  · omega
+  · rw [hpath.1]
+    exact hhalt
+  · rw [hpath.1]
+    exact hout
+
+/-- A uniform bound in the original input length and the component budgets.
+No hypothesis constrains the size of the intermediate or final representation. -/
+theorem outputs_compose {x y z : List Bool} {B C : ℕ}
+    (h₁ : M.Outputs x y B) (h₂ : N.Outputs y z C) :
+    (machine M N).Outputs x z (3*x.length + 5*B + 3*C + 9) := by
+  obtain ⟨t, ht, hf, hy⟩ := h₁
+  obtain ⟨u, hu, hg, hz⟩ := h₂
+  have hm := compose_shows_length M hy
+  have hn := compose_shows_length N hz
+  obtain ⟨v, hv, hh, hw⟩ := exact_outputs M N hf hy hg hz
+  exact ⟨v, by omega, hh, hw⟩
+
+def compositionPoly (p q : Polynomial ℕ) : Polynomial ℕ :=
+  3 * Polynomial.X + 5 * p + 3 * q.comp (Polynomial.X + p) + 9
+
+theorem computes_compose {f g : List Bool → List Bool} {p q : Polynomial ℕ}
+    (hf : M.ComputesIn f p) (hg : N.ComputesIn g q) :
+    (machine M N).ComputesIn (g ∘ f) (compositionPoly p q) := by
+  intro x
+  have hlen := compose_outputs_length M (hf x)
+  have hq := PVNP.Discrete.eval_mono_nat q hlen
+  obtain ⟨t, ht, hh, hw⟩ := outputs_compose M N (hf x) (hg (f x))
+  refine ⟨t, ?_, hh, hw⟩
+  simp only [compositionPoly, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_ofNat,
+    Polynomial.eval_comp, Polynomial.eval_X]
+  omega
+
 end Composition
 end PVNP.PartIITuring.MTM
+
+namespace PVNP.PartIIUniform
+open PVNP.PartIITuring
+
+/-- Closure of the repository's existing FP definition, witnessed by the
+explicit native machine rather than an abstract function composition. -/
+theorem FP_compose {f g : List Bool → List Bool} (hf : FP f) (hg : FP g) : FP (g ∘ f) := by
+  obtain ⟨M, p, hM⟩ := hf
+  obtain ⟨N, q, hN⟩ := hg
+  exact ⟨MTM.Composition.machine M N, MTM.Composition.compositionPoly p q,
+    MTM.Composition.computes_compose M N hM hN⟩
+
+end PVNP.PartIIUniform
