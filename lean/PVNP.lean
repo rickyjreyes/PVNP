@@ -398,3 +398,6 @@ import PVNP.DegreeFrontier
 import PVNP.LandscapeAccess
 import PVNP.RecursiveElimination
 import PVNP.ConservationCompatibility
+
+-- Native MTM sequential composition controller and charged transfer.
+import PVNP.MTMCompose
