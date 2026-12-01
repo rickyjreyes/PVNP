@@ -3247,3 +3247,15 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.ConservationCompatibility.const_of_no_change
 #print axioms PVNP.ConservationCompatibility.init_const_of_big_move
 #print axioms PVNP.ConservationCompatibility.hanoi_lower
+
+-- Native MTM sequential composition: explicit resource and transfer lemmas.
+#print axioms PVNP.PartIITuring.MTM.compose_blank_right
+#print axioms PVNP.PartIITuring.MTM.compose_shows_length
+#print axioms PVNP.PartIITuring.MTM.compose_outputs_length
+#print axioms PVNP.PartIITuring.MTM.Composition.bit_inp
+#print axioms PVNP.PartIITuring.MTM.Composition.machine_step
+#print axioms PVNP.PartIITuring.MTM.Composition.loaded_succ
+#print axioms PVNP.PartIITuring.MTM.Composition.copyIn_step
+#print axioms PVNP.PartIITuring.MTM.Composition.copyIn_run
+#print axioms PVNP.PartIITuring.MTM.Composition.loaded_target
+#print axioms PVNP.PartIITuring.MTM.Composition.copyIn_target
