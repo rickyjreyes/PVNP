@@ -3298,3 +3298,5 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.PartIITuring.MTM.Composition.outputs_compose
 #print axioms PVNP.PartIITuring.MTM.Composition.computes_compose
 #print axioms PVNP.PartIIUniform.FP_compose
+
+#print axioms PVNP.PartISeparation.i2_symbolic_verifier_compose
