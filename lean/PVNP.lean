@@ -398,3 +398,8 @@ import PVNP.DegreeFrontier
 import PVNP.LandscapeAccess
 import PVNP.RecursiveElimination
 import PVNP.ConservationCompatibility
+import PVNP.RelativizationBarrier
+import PVNP.NaturalProofsBarrier
+import PVNP.AlgebrizationBarrier
+import PVNP.LowerBoundFramework
+import PVNP.InterfaceScope

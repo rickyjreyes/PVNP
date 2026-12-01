@@ -77,6 +77,7 @@ All Lean names are relative to `lean/PVNP/`. "Audit" means the name is listed in
 | Hyp. `hyp:dimensional-lock` | refuted variants: `DecisionVsEncoding.promoted_bound_false`, `PartIIIAnalytic.zero_cost_counterexample` | — | — | **OPEN** (as stated); **REFUTED** (packing form) | — |
 | Lemma `lem:local_growth` (amended) | `PartILocality.supp_step_subset`, `supp_iterate_subset`, `support_poly_bound`; counterexamples `linear_growth_false_d2`, `local_growth_needs_quiescence` | quiescent background and finite initial support | `ℤ^d`, any finite d and radius r | **PROVED** | support grows within the radius-rt cone; volume bound `|A|(2rt+1)^d`, not linear in t for d > 1 |
 | Lemma `lem:clause_flip` | — | — | — | **ANALYTIC** | — |
+| Hyp. `prop:locked-expander-full` (I-32) | `InterfaceScope.expanderGrowthT_iff`, `sat_decider_zero_separator`, `expanderGrowth_SAT_exhaustive_false`, `expanderGrowth_poly_iff`; `ExpanderInterface.expanderGrowth_SAT_iff`; necessary bound `InterfaceComplexity.interface_activity`, `ActivityTradeoff.bounded_activity_exponential` | charged constant devices with temporal charge `T`; exhaustive-search decider `ControlledSAT.satTM_decides` | frozen torus; separator measure of `∂{Re ψ > 0}` | **REFUTED** (time-unbounded scope); **OPEN** (polynomial scope, equivalent to `SATLowerBound`) | a `SAT_dense` decider with temporal charge `O(n³2ⁿ)` has separator measure `0`; the activity bound is polynomial |
 | Conj. `conj:wcc_depth` | `Discrete.lower_bound_transfer`, `SATV.SAT_dense_mem_NP_TM` | — | discrete | **OPEN** | the conjecture implies `P ≠ NP`; it is equivalent to `P ≠ NP` given Cook–Levin (CL-1) |
 | Prop. `prop:internal_sep_conditional` | `Discrete.p_vs_np_discrete_transfer` | conjecture `conj:wcc_depth` | discrete | **COND** | — |
 | Props. `thm:separator_curvature`, `thm:mass_complexity`, `thm:padding_stability` | `Discrete.conditional_interface_bound`, `telescoping_bound`, `conditional_additive_storage` | explicit premises | abstract | **COND** | — |
@@ -85,6 +86,16 @@ All Lean names are relative to `lean/PVNP/`. "Audit" means the name is listed in
 | Thms. `thm:P-equivalence`, `thm:NP-equivalence` | `Discrete.P_WCC_eq_P_TM`, `NP_WCC_eq_NP_TM`, radius-r versions | — | 1-D | **PROVED-R** | — |
 | Thm. `thm:supplied-assignment-in-P` | `Discrete.SATV.V_SAT_mem_P_TM` | dense encoding | discrete | **PROVED** | — |
 | Prop. `thm:curv-bdd-sep` | `PhysicalAudit.physical_SAT_lower_bound_is_classical` | — | — | **COND** | — |
+
+## Proof barriers (issue #100; not manuscript statements)
+
+| Barrier | Lean declaration | Lean assumptions | Model | Status | Notes |
+|---|---|---|---|---|---|
+| Relativization, separating oracle (Baker–Gill–Solovay) | `Relativization.bgs_separation`, `exists_separating_oracle` | polynomially bounded query algorithms | adaptive oracle queries | **PROVED** | covers every machine whose oracle access is counted per query |
+| Relativization, collapsing oracle | `Relativization.selfOracle_pad`, `collapse`, `relativization_barrier` | polynomially bounded nondeterministic query algorithms | adaptive oracle queries | **PROVED-R** | `NP^A ⊆ P^A` for oracle TMs also needs the padding map in `FP` (not formalized) |
+| Natural proofs (Razborov–Rudich) | `NaturalProofs.natural_proofs_barrier`, `no_natural_SAT_proof`; soundness `satLowerBound_of_natural` | `ExpSecure` keyed family with `n^e`-size circuits (explicit premise) | `Circuits` | **COND** | non-adaptive distinguishers |
+| Algebrization, query core (Aaronson–Wigderson) | `Algebrization.exists_vanishing_extension`, `algebraic_query_lower_bound`, `no_algebraic_OR`; contrast `midpoint_detects` | none | any field; multiquadratic extensions | **PROVED** | class-level statements cited |
+| Model invariance and transfers | `LowerBoundFramework.target_invariance`, `conservation_constrained_iff`, `transfer_circuit`, `transfer_natural`, `crossing_not_separating`, `barriers` | none | repository models | **PROVED** | matrix in `barrier-framework-20261201.md` |
 
 ## Not claimed anywhere
 
