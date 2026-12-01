@@ -397,3 +397,4 @@ import PVNP.ActivityTradeoff
 import PVNP.DegreeFrontier
 import PVNP.LandscapeAccess
 import PVNP.RecursiveElimination
+import PVNP.ConservationCompatibility
