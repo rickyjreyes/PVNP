@@ -216,7 +216,10 @@ def cfg (T : ℤ → Sym M N) (h : ℤ) (q : State M N) : (machine M N).Cfg :=
 theorem update_read (T : ℤ → Sym M N) (h : ℤ) :
     Function.update T h (T h) = T := by
   funext i
-  by_cases hi : i = h <;> simp [hi, Function.update_of_ne]
+  by_cases hi : i = h
+  · subst i
+    simp
+  · simp [hi, Function.update_of_ne]
 
 theorem keep_step (T : ℤ → Sym M N) (h : ℤ) (q q' : State M N) (d : Mv)
     (he : delta M N q (T h) = (q', T h, d)) :
@@ -337,13 +340,19 @@ theorem dual_write_first (T : ℤ → M.Γ) (U : ℤ → N.Γ) (h : ℤ) (a : M.
     Function.update (dualTape M N T U) h (a, U h, decide (h = 0)) =
       dualTape M N (Function.update T h a) U := by
   funext i
-  by_cases hi : i = h <;> simp [hi, Function.update_of_ne]
+  by_cases hi : i = h
+  · subst i
+    simp
+  · simp [hi, Function.update_of_ne]
 
 theorem dual_write_second (T : ℤ → M.Γ) (U : ℤ → N.Γ) (h : ℤ) (a : N.Γ) :
     Function.update (dualTape M N T U) h (T h, a, decide (h = 0)) =
       dualTape M N T (Function.update U h a) := by
   funext i
-  by_cases hi : i = h <;> simp [hi, Function.update_of_ne]
+  by_cases hi : i = h
+  · subst i
+    simp
+  · simp [hi, Function.update_of_ne]
 
 def firstCfg (c : M.Cfg) (s : Bool) : (machine M N).Cfg :=
   cfg M N (dualTape M N c.tape (fun _ => N.blank)) c.head (.first c.q s)
@@ -369,15 +378,15 @@ theorem first_step (c : M.Cfg) (s : Bool) (hn : ¬ M.Halting c.q) :
     (machine M N).step (firstCfg M N c s) =
       firstCfg M N (M.step c) (nextSide c.head (M.δ c.q (c.tape c.head)).2.2 s) := by
   have h : ¬ (c.q = M.qacc ∨ c.q = M.qrej) := hn
-  simp only [firstCfg, cfg, machine_step, dualTape_at, delta, if_neg h,
-    MTM.step, nextSide, dual_write_first]
+  rw [machine_step]
+  simp only [firstCfg, cfg, dualTape_at, delta, if_neg h, MTM.step, nextSide, dual_write_first]
 
 theorem second_step (T : ℤ → M.Γ) (c : N.Cfg) (s : Bool) (hn : ¬ N.Halting c.q) :
     (machine M N).step (secondCfg M N T c s) =
       secondCfg M N T (N.step c) (nextSide c.head (N.δ c.q (c.tape c.head)).2.2 s) := by
   have h : ¬ (c.q = N.qacc ∨ c.q = N.qrej) := hn
-  simp only [secondCfg, cfg, machine_step, dualTape_at, delta, if_neg h,
-    MTM.step, nextSide, dual_write_second]
+  rw [machine_step]
+  simp only [secondCfg, cfg, dualTape_at, delta, if_neg h, MTM.step, nextSide, dual_write_second]
 
 theorem first_segment (x : List Bool) {B : ℕ} (h : M.FirstHalt x B) :
     ∀ t ≤ B, ∃ s,
@@ -437,7 +446,10 @@ theorem init_segment (x : List Bool) :
     simp only [delta, Mv.shift, zero_add, cfg]
     congr 1
     funext i
-    by_cases hi : i = 0 <;> simp [hi, native_init, T, Function.update_of_ne]
+    by_cases hi : i = 0
+    · subst i
+      simp [T]
+    · simp [hi, native_init, T, Function.update_of_ne]
   have h2 := keep_segment M N T 1 .enterFirst (.first M.q0 false) .L rfl (by simp)
   have h0 : ¬ (machine M N).Halting ((machine M N).init x).q := by
     rw [halting_iff]
@@ -513,7 +525,7 @@ theorem copyIn_rewind (c : M.Cfg) (y : List Bool) (h : M.Shows c y) :
     have hd : delta M N .copyIn (T 0) = (.enterSecond, T 0, .R) := by
       simp [delta, copyInδ, hb0, hm]
     have hs := bounce M N T .copyIn .enterSecond (.second N.q0 false) hd he (by simp) (by simp)
-    simpa only [hz, Nat.cast_zero, Nat.zero_add] using hs
+    simpa only [T, hz, Nat.cast_zero, Nat.zero_add] using hs
   · have hn : (y.length : ℤ) ≠ 0 := by omega
     have hd : delta M N .copyIn (T (y.length : ℤ)) = (.rewindIn, T y.length, .L) := by
       simp [delta, copyInδ, hb, hm, hn]
@@ -667,7 +679,7 @@ theorem outputs_compose {x y z : List Bool} {B C : ℕ}
   obtain ⟨v, hv, hh, hw⟩ := exact_outputs M N hf hy hg hz
   exact ⟨v, by omega, hh, hw⟩
 
-def compositionPoly (p q : Polynomial ℕ) : Polynomial ℕ :=
+noncomputable def compositionPoly (p q : Polynomial ℕ) : Polynomial ℕ :=
   3 * Polynomial.X + 5 * p + 3 * q.comp (Polynomial.X + p) + 9
 
 theorem computes_compose {f g : List Bool → List Bool} {p q : Polynomial ℕ}
