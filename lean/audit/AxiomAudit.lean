@@ -3250,6 +3250,8 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 
 -- Native MTM sequential composition: explicit resource and transfer lemmas.
 #print axioms PVNP.PartIITuring.MTM.compose_blank_right
+#print axioms PVNP.PartIITuring.MTM.compose_blank_left
+#print axioms PVNP.PartIITuring.MTM.compose_memory_window
 #print axioms PVNP.PartIITuring.MTM.compose_shows_length
 #print axioms PVNP.PartIITuring.MTM.compose_outputs_length
 #print axioms PVNP.PartIITuring.MTM.Composition.bit_inp

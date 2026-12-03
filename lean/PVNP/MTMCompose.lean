@@ -23,6 +23,37 @@ theorem compose_blank_right (M : MTM) (x : List Bool) :
     simp only [MTM.step, Function.update_of_ne hne]
     exact compose_blank_right M x t i (by omega)
 
+/-- Cells strictly left of the head's possible visited window remain blank.
+Together with the right-side bound this accounts for native tape storage,
+including garbage rather than only the output prefix. -/
+theorem compose_blank_left (M : MTM) (x : List Bool) :
+    ∀ (t : ℕ) (i : ℤ), i < -(t : ℤ) →
+      (M.run (M.init x) t).tape i = M.blank
+  | 0, i, hi => by
+    exact M.inputTape_blank (Or.inl (by omega))
+  | t + 1, i, hi => by
+    have hh := PVNP.PartIITwoPhase.head_bound M x t
+    rw [abs_le] at hh
+    have hne : i ≠ (M.run (M.init x) t).head := by omega
+    rw [M.run_succ]
+    simp only [MTM.step, Function.update_of_ne hne]
+    exact compose_blank_left M x t i (by omega)
+
+/-- At every time up to B, all nonblank cells lie in the fixed window
+[-B, |x|+B), of width |x|+2B. The head itself is bounded by B by
+PartIITwoPhase.head_bound. Applies to the composed machine's finite
+product alphabet and to both component machines without assumptions on
+intermediate garbage. -/
+theorem compose_memory_window (M : MTM) (x : List Bool) (B t : ℕ)
+    (ht : t ≤ B) (i : ℤ)
+    (hi : (M.run (M.init x) t).tape i ≠ M.blank) :
+    -(B : ℤ) ≤ i ∧ i < (x.length : ℤ) + B := by
+  constructor
+  · by_contra h
+    exact hi (compose_blank_left M x t i (by omega))
+  · by_contra h
+    exact hi (compose_blank_right M x t i (by omega))
+
 /-- Native output size bound, with no assumption on the head position or garbage. -/
 theorem compose_shows_length (M : MTM) {x y : List Bool} {t : ℕ}
     (h : M.Shows (M.run (M.init x) t) y) : y.length ≤ x.length + t := by
