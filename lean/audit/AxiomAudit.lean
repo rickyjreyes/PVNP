@@ -3371,3 +3371,29 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.PartIIUniform.FP_compose
 
 #print axioms PVNP.PartISeparation.i2_symbolic_verifier_compose
+
+-- I-32 under the published admissibility conditions (Part I, Appendix L; #102).
+#print axioms PVNP.LockedExpanderScope.mem_V_SAT_pair
+#print axioms PVNP.LockedExpanderScope.mem_assignLang_iff
+#print axioms PVNP.LockedExpanderScope.assignProj_eval
+#print axioms PVNP.LockedExpanderScope.assignProj_length
+#print axioms PVNP.LockedExpanderScope.assignLang_mem_Ppoly
+#print axioms PVNP.LockedExpanderScope.nuConstDecides_mem_Ppoly
+#print axioms PVNP.LockedExpanderScope.indicator_nuConstDecides
+#print axioms PVNP.LockedExpanderScope.nuConstDecides_of_constDecides
+#print axioms PVNP.LockedExpanderScope.field_lipschitz_zero
+#print axioms PVNP.LockedExpanderScope.expanderGrowthNU_iff
+#print axioms PVNP.LockedExpanderScope.lockedExpander_literal_false
+#print axioms PVNP.LockedExpanderScope.lockedExpander_zero_separator
+#print axioms PVNP.LockedExpanderScope.expanderGrowthNU_SAT_iff
+#print axioms PVNP.LockedExpanderScope.expanderGrowthNU_SAT_P_ne_NP
+#print axioms PVNP.LockedExpanderScope.eval_le_mul_pow
+#print axioms PVNP.LockedExpanderScope.poly_lt_exp
+#print axioms PVNP.LockedExpanderScope.not_Ppoly_of_exp_lower_bound
+#print axioms PVNP.LockedExpanderScope.theoremL14_transfer
+#print axioms PVNP.LockedExpanderScope.lemmaL13_inconsistent_with_L9
+#print axioms PVNP.LockedExpanderScope.separator_curvature_deduction
+#print axioms PVNP.LockedExpanderScope.locked_walk
+#print axioms PVNP.LockedExpanderScope.locked_solutions_agree
+#print axioms PVNP.LockedExpanderScope.locked_solutions_card_le_two
+#print axioms PVNP.LockedExpanderScope.two_mul_card_edges_le

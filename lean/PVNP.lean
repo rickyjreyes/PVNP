@@ -406,3 +406,6 @@ import PVNP.InterfaceScope
 
 -- Native MTM sequential composition controller and charged transfer.
 import PVNP.MTMCompose
+
+-- I-32 under its published admissibility conditions (Part I, Appendix L).
+import PVNP.LockedExpanderScope
