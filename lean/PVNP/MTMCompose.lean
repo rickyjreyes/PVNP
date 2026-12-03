@@ -528,7 +528,10 @@ theorem copyIn_rewind (c : M.Cfg) (y : List Bool) (h : M.Shows c y) :
     simpa only [T, hz, Nat.cast_zero, Nat.zero_add] using hs
   · have hn : (y.length : ℤ) ≠ 0 := by omega
     have hd : delta M N .copyIn (T (y.length : ℤ)) = (.rewindIn, T y.length, .L) := by
-      simp [delta, copyInδ, hb, hm, hn]
+      have hnil : y ≠ [] := by
+        intro he
+        exact hz (by simp [he])
+      simp [delta, copyInδ, hb, hm, hn, hnil]
     have hs := keep_segment M N T y.length .copyIn .rewindIn .L hd (by simp)
     have hp : (y.length : ℤ) + Mv.L.shift = ((y.length - 1 : ℕ) : ℤ) := by
       simp only [Mv.shift]
