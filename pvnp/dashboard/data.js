@@ -6,7 +6,7 @@ window.PVNP_DATA = {
  "inventory": {
   "path": "pvnp/proofs/manuscript-lean-inventory.md",
   "date": "2026-11-14",
-  "blob": "24b0da58e0c2c6450cbd60746bd40442077a6ebc",
+  "blob": "7dda904bcbde3ea41eafe09820729e4563641027",
   "url": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md",
   "table": {
    "parts": {
@@ -100,7 +100,7 @@ window.PVNP_DATA = {
   }
  },
  "lean": {
-  "tree": "47a4eb5e6ced240b5c42f8535a8521b6bcedf953",
+  "tree": "ae5da86aef9257f68b81eec572ada79dacd2b317",
   "matches_verified": false,
   "links_ref": "main"
  },
@@ -1653,9 +1653,9 @@ window.PVNP_DATA = {
    "part": "I",
    "title": "Hyp. `prop:locked-expander-full`",
    "claim": "encoding-uniform interface growth 2^{γn}",
-   "lean": "`ExpanderInterface.expanderGrowth_SAT_iff`, `ExpanderInterface.expanderGrowth_implies_P_ne_NP`, `ExpanderInterface.expanderGrowth_const_iff`, `ExpanderInterface.sep_const` (Phase XVIII); `SeparatorPrice.binary_cut_price`, `CurvatureBarrier.graphStorageCost_le_n_mul_d_sq`, `WCTSATScaling.superpoly_SAT_implies_P_ne_NP` (Phase XX); `NonconstructibleFamily.npFamily_iff_expanderGrowth` (Phase XXII); `LockedExpanderScope.expanderGrowthNU_SAT_iff`, `lockedExpander_literal_false`, `theoremL14_transfer` (3 December 2026)",
+   "lean": "`ExpanderInterface.expanderGrowth_SAT_iff`, `ExpanderInterface.expanderGrowth_implies_P_ne_NP`, `ExpanderInterface.expanderGrowth_const_iff`, `ExpanderInterface.sep_const` (Phase XVIII); `SeparatorPrice.binary_cut_price`, `CurvatureBarrier.graphStorageCost_le_n_mul_d_sq`, `WCTSATScaling.superpoly_SAT_implies_P_ne_NP` (Phase XX); `NonconstructibleFamily.npFamily_iff_expanderGrowth` (Phase XXII); `LockedExpanderScope.expanderGrowthNU_SAT_iff`, `lockedExpander_literal_false`, `theoremL14_transfer`, `StationaryWitness.published_L3_refuted`, `published_L13_refuted`, `stationaryGrowth_iff`, `stationaryGrowth_SAT_P_ne_NP` (3 December 2026)",
    "status": "Open",
-   "details": "Open. The charged constant devices of the frozen model have no decision interface. Hence, for dense SAT in the class of charged constant devices, the hypothesis is equivalent to P_TM ≠ NP_TM, and in any device class containing them it implies P_TM ≠ NP_TM; for every language in P_TM it is false. Bounded-degree binary graph storage costs at most a constant times the cut size. Phase XX: any superpolynomial physical-resource lower bound for SAT over such a class implies P_TM ≠ NP_TM. Phase XXII: for dense SAT in the charged constant class it is equivalent to the NP-verified reading of I-2 and to I-16. The manuscript turns interface growth into an energy bound through `lem:separator-price` (I-31), which is refuted for the frozen class, so a proof of I-32 would not by itself give that bound. 3 December 2026: in the polynomial-description class of Definition L.2 the hypothesis for dense SAT is exactly `SAT_dense ∉ Ppoly`; the original published Props. L.3/L.6/L.11 decide the evaluation of a fixed formula and are refuted in that reading, and Lemma L.13 contradicts Lemma L.9.",
+   "details": "Open. The charged constant devices of the frozen model have no decision interface. Hence, for dense SAT in the class of charged constant devices, the hypothesis is equivalent to P_TM ≠ NP_TM, and in any device class containing them it implies P_TM ≠ NP_TM; for every language in P_TM it is false. Bounded-degree binary graph storage costs at most a constant times the cut size. Phase XX: any superpolynomial physical-resource lower bound for SAT over such a class implies P_TM ≠ NP_TM. Phase XXII: for dense SAT in the charged constant class it is equivalent to the NP-verified reading of I-2 and to I-16. The manuscript turns interface growth into an energy bound through `lem:separator-price` (I-31), which is refuted for the frozen class, so a proof of I-32 would not by itself give that bound. 3 December 2026: in the polynomial-description class of Definition L.2 the hypothesis for dense SAT is exactly `SAT_dense ∉ Ppoly`; the original published Props. L.3/L.6/L.11 decide the evaluation of a fixed formula and are refuted in that reading (frozen readout model and published stationary semantics), Lemma L.13 fails (`C_Θ(F_n) = 0`) and contradicts Lemma L.9, and Lemmas K.4/L.1/L.10 fail in `d = 1`; in the stationary semantics the dense-SAT hypothesis, restricted to the Definition L.2 constant devices, is exactly `SAT_dense ∉ Ppoly`.",
    "refs": {
     "ExpanderInterface.expanderGrowth_SAT_iff": [
      {
@@ -1716,21 +1716,49 @@ window.PVNP_DATA = {
     "LockedExpanderScope.expanderGrowthNU_SAT_iff": [
      {
       "name": "LockedExpanderScope.expanderGrowthNU_SAT_iff",
-      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/LockedExpanderScope.lean#L237",
+      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/LockedExpanderScope.lean#L239",
       "audited": true
      }
     ],
     "lockedExpander_literal_false": [
      {
       "name": "LockedExpanderScope.lockedExpander_literal_false",
-      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/LockedExpanderScope.lean#L221",
+      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/LockedExpanderScope.lean#L223",
       "audited": true
      }
     ],
     "theoremL14_transfer": [
      {
       "name": "LockedExpanderScope.theoremL14_transfer",
-      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/LockedExpanderScope.lean#L325",
+      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/LockedExpanderScope.lean#L327",
+      "audited": true
+     }
+    ],
+    "StationaryWitness.published_L3_refuted": [
+     {
+      "name": "StationaryWitness.published_L3_refuted",
+      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/StationaryWitness.lean#L400",
+      "audited": true
+     }
+    ],
+    "published_L13_refuted": [
+     {
+      "name": "StationaryWitness.published_L13_refuted",
+      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/StationaryWitness.lean#L435",
+      "audited": true
+     }
+    ],
+    "stationaryGrowth_iff": [
+     {
+      "name": "StationaryWitness.stationaryGrowth_iff",
+      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/StationaryWitness.lean#L484",
+      "audited": true
+     }
+    ],
+    "stationaryGrowth_SAT_P_ne_NP": [
+     {
+      "name": "StationaryWitness.stationaryGrowth_SAT_P_ne_NP",
+      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/StationaryWitness.lean#L458",
       "audited": true
      }
     ]
