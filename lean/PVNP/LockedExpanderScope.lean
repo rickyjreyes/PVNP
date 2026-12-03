@@ -39,10 +39,12 @@ running time.
   (`CircuitCookLevin.Ppoly_of_projection`).
 * `expanderGrowthNU_iff`: in this class the interface hypothesis for a language holds exactly when
   the language is not in `Ppoly`.
-* `lockedExpander_literal_false`: **the literal Propositions L.3, L.6 and L.11 are refuted,
-  unconditionally**, for every formula family with polynomially many clauses. For the
-  evaluation problem the manuscript quantifies over, one admissible encoding has separator
-  measure `0` at every input and time.
+* `lockedExpander_literal_false`: **the literal Propositions L.3, L.6 and L.11 are refuted in
+  the frozen readout model**, unconditionally, for every formula family with polynomially many
+  clauses. For the evaluation problem the manuscript quantifies over, one admissible encoding has
+  separator measure `0` at every input and time. The same refutation in the published
+  stationary-witness semantics (the functional `E₀`, the operator `Θ`, weak stationary points
+  under Dirichlet pin data) is `StationaryWitness.published_L3_refuted`.
 * `lemmaL13_inconsistent_with_L9`: any cost measure that obeys the circuit upper bound of
   Lemma L.9 (= the curvature budget of Lemma K.3: polynomial cost for languages with
   polynomial-size circuits) violates the exponential lower bound of Lemma L.13 for every such
