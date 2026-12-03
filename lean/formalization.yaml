@@ -61,6 +61,11 @@ current_status:
     - "curvature is a representation-invariant cost (Discrete.curvature_not_representation_invariant)"
     - "every correct SAT decider incurs resolution-type / constraint-expansion cost (TseitinSAT.tseitin_mem_SAT_dense_iff_comp: Tseitin instances of SAT_dense are decided by component parity; 2026-11-06)"
     - "crossing information ('many distinguishable states') forces superpolynomial time (VerifierCrossing.crossingInfo_not_superpolynomial: V_SAT in P_TM carries quadratic crossing information; 2026-11-06)"
+    - "published Part I Props. L.3, L.6, L.11 (Zenodo 17743607, Appendix L; inputs are the assignments of one fixed formula, proof of L.3 Step 2) for the admissible class of Definition L.2: the evaluation problem has polynomial-size circuits for every formula family with polynomially many clauses, and an admissible constant device has separator measure 0 (LockedExpanderScope.assignLang_mem_Ppoly, lockedExpander_literal_false; 2026-12-03)"
+    - "published Part I Lemma L.13 together with Lemma L.9 of the same appendix (LockedExpanderScope.lemmaL13_inconsistent_with_L9; 2026-12-03)"
+    - "published Part I Props. L.3/L.6/L.11 and Lemmas K.5/L.13 in the published stationary semantics (E0 of eq. (9), Theta of eq. (8), weak stationary points under Dirichlet pin data, any dimension): every input of an admissible constant device has a stationary witness with Theta = 0 and no interface, so C_Theta(F_n) = 0 (StationaryWitness.published_L3_refuted, published_L3_literal_false, published_L13_refuted; 2026-12-03)"
+    - "published Part I Lemmas K.4/L.1/L.10, separator-curvature inequality, in d = 1: the affine pin profile on (0, 1) is a weak stationary witness with Theta = 0 and one interface point (StationaryWitness.lemmaL1_refuted, lemmaL10_refuted; 2026-12-03)"
+    - "a lock on every edge of a connected graph yields exponentially many solution basins (LockedExpanderScope.locked_solutions_card_le_two: at most two solutions; 2026-12-03)"
   conditional_premises_explicit:
     - "TransportCalculus.transport_tradeoff: assumes the instantaneous flux inequality |J'(t)| <= Gamma sqrt(D(t)) for the CONTINUUM PDE (derived analytically in pvnp/proofs/wct-pde-transport-bound.md; derived in Lean for the lattice system (WCTLattice.lattice_flux_inequality) and, under separately specified detector hypotheses, for the torus PDE (PVNP.Torus.flux_inequality))"
     - "PartIIIAnalytic.capacity_law: assumes a uniform second-derivative bound"
@@ -72,6 +77,7 @@ current_status:
     - "Detector-general or model-general continuum flux cost remains OPEN; F-1 is PROVED for the specific torus PDE and real L1q detector by PVNP.Torus.flux_inequality and curvature_time_bound."
     - "Cook-Levin NP-completeness of SAT_dense (not needed by any current claim; see pvnp/proofs/remaining-obstructions.md CL-1)"
     - "CrossingSAT.SATLowerBound (SAT_dense not in P_TM), equivalently SATTarget.SATSuperpolynomial / SATSuperpolynomialReal / PartISeparation.WCCDepth SAT_dense (all proved equivalent 2026-11-06); not proved"
+    - "amended I-32 (prop:locked-expander-full) for dense SAT: exactly SAT_dense not in Ppoly for the Definition L.2 class (LockedExpanderScope.expanderGrowthNU_SAT_iff) and exactly P_TM != NP_TM for polynomial-time encoders (ExpanderInterface.expanderGrowth_SAT_iff); in the published stationary semantics it is exactly SAT_dense not in Ppoly for the same constant devices (StationaryWitness.stationaryGrowth_iff, stationaryGrowth_SAT_P_ne_NP); Theorem L.14 with Lemma L.9 implies P_TM != NP_TM (LockedExpanderScope.theoremL14_transfer); not proved (2026-12-03)"
     - "physical class separation (O8); classical P != NP"
   forbidden_claims:
     - "classical P != NP"
