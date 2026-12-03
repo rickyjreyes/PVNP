@@ -2,6 +2,7 @@ import PVNP.PhysicalModelAudit
 import PVNP.ComplexityEquivalence
 import PVNP.WCCDSweepMain
 import PVNP.PSubsetNP
+import PVNP.MTMCompose
 
 /-!
 # Part I: the separation argument, claim by claim
@@ -149,6 +150,40 @@ theorem conditional_symbolic_separation (M : ConstructionModel) (ψ : M.State)
     ψ ∈ M.NPst \ M.Pst ∧ M.Pst ≠ M.NPst := by
   have hP : ψ ∉ M.Pst := fun ⟨m, hm, hprod⟩ => h2 m hm hprod
   exact ⟨⟨h1, hP⟩, fun he => hP (he ▸ h1)⟩
+
+/-! ### Charged symbolic verification pipeline (original Part I, Conjecture 4.1)
+
+The published conjecture uses a verifier A(q) = 1 on the symbolic
+encoding of a candidate wavefield. This lemma compiles the encoding and
+Boolean verifier into a single native transducer; it is not a physical
+realizability or nonconstructibility claim.
+-/
+
+/-- Original I-2 symbolic verifier: charge both the encoding and the
+verification, preserve the exact Boolean answer, and exclude false acceptance
+at any other first halt. The physical encoding and verifier correctness must
+be supplied separately. -/
+theorem i2_symbolic_verifier_compose
+    (enc : List Bool → List Bool) (A : List Bool → Bool)
+    (henc : PVNP.PartIIUniform.FP enc)
+    (hA : PVNP.PartIIUniform.FP (fun q => [A q])) :
+    ∃ (M : PVNP.PartIITuring.MTM) (p : Polynomial ℕ),
+      ∀ x : List Bool,
+        M.Outputs x [A (enc x)] (p.eval x.length) ∧
+        (M.Outputs x [true] (p.eval x.length) ↔ A (enc x) = true) := by
+  obtain ⟨M, p, hM⟩ := PVNP.PartIIUniform.FP_compose henc hA
+  refine ⟨M, p, fun x => ⟨hM x, ?_⟩⟩
+  constructor
+  · intro ha
+    obtain ⟨t, _, ht, hs⟩ := hM x
+    obtain ⟨u, _, hu, htrue⟩ := ha
+    have he := M.firstHalt_unique ht hu
+    subst u
+    have h₁ := hs.1 0 (by simp)
+    have h₂ := htrue.1 0 (by simp)
+    exact M.inp_inj (by simpa using h₁.symm.trans h₂)
+  · intro ha
+    simpa only [Function.comp_apply, ha] using hM x
 
 /-! ### Language-level conditional separations -/
 

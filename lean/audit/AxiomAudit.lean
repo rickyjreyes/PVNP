@@ -3316,3 +3316,58 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.InterfaceScope.sat_decider_zero_separator
 #print axioms PVNP.InterfaceScope.expanderGrowth_SAT_exhaustive_false
 #print axioms PVNP.InterfaceScope.expanderGrowth_poly_iff
+
+-- Native MTM sequential composition: explicit resource and transfer lemmas.
+#print axioms PVNP.PartIITuring.MTM.compose_blank_right
+#print axioms PVNP.PartIITuring.MTM.compose_blank_left
+#print axioms PVNP.PartIITuring.MTM.compose_memory_window
+#print axioms PVNP.PartIITuring.MTM.compose_shows_length
+#print axioms PVNP.PartIITuring.MTM.compose_outputs_length
+#print axioms PVNP.PartIITuring.MTM.Composition.bit_inp
+#print axioms PVNP.PartIITuring.MTM.Composition.machine_step
+#print axioms PVNP.PartIITuring.MTM.Composition.loaded_succ
+#print axioms PVNP.PartIITuring.MTM.Composition.copyIn_step
+#print axioms PVNP.PartIITuring.MTM.Composition.copyIn_run
+#print axioms PVNP.PartIITuring.MTM.Composition.loaded_target
+#print axioms PVNP.PartIITuring.MTM.Composition.copyIn_target
+
+-- Native MTM: all phase proofs, end-to-end first halt and FP closure.
+#print axioms PVNP.PartIITuring.MTM.Composition.Segment.zero
+#print axioms PVNP.PartIITuring.MTM.Composition.Segment.one
+#print axioms PVNP.PartIITuring.MTM.Composition.Segment.append
+#print axioms PVNP.PartIITuring.MTM.Composition.halting_iff
+#print axioms PVNP.PartIITuring.MTM.Composition.update_read
+#print axioms PVNP.PartIITuring.MTM.Composition.keep_step
+#print axioms PVNP.PartIITuring.MTM.Composition.keep_segment
+#print axioms PVNP.PartIITuring.MTM.Composition.bounce
+#print axioms PVNP.PartIITuring.MTM.Composition.walkLeft
+#print axioms PVNP.PartIITuring.MTM.Composition.walkRight
+#print axioms PVNP.PartIITuring.MTM.Composition.seekOrigin
+#print axioms PVNP.PartIITuring.MTM.Composition.dualTape_at
+#print axioms PVNP.PartIITuring.MTM.Composition.dual_write_first
+#print axioms PVNP.PartIITuring.MTM.Composition.dual_write_second
+#print axioms PVNP.PartIITuring.MTM.Composition.nextSide_ok
+#print axioms PVNP.PartIITuring.MTM.Composition.first_step
+#print axioms PVNP.PartIITuring.MTM.Composition.second_step
+#print axioms PVNP.PartIITuring.MTM.Composition.first_segment
+#print axioms PVNP.PartIITuring.MTM.Composition.second_segment
+#print axioms PVNP.PartIITuring.MTM.Composition.native_init
+#print axioms PVNP.PartIITuring.MTM.Composition.init_segment
+#print axioms PVNP.PartIITuring.MTM.Composition.seekIn
+#print axioms PVNP.PartIITuring.MTM.Composition.seekOut
+#print axioms PVNP.PartIITuring.MTM.Composition.loaded_zero
+#print axioms PVNP.PartIITuring.MTM.Composition.loaded_full
+#print axioms PVNP.PartIITuring.MTM.Composition.copyIn_rewind
+#print axioms PVNP.PartIITuring.MTM.Composition.transfer_segment
+#print axioms PVNP.PartIITuring.MTM.Composition.normalized_zero
+#print axioms PVNP.PartIITuring.MTM.Composition.normalized_succ
+#print axioms PVNP.PartIITuring.MTM.Composition.copyOut_step
+#print axioms PVNP.PartIITuring.MTM.Composition.copyOut_segment
+#print axioms PVNP.PartIITuring.MTM.Composition.final_shows
+#print axioms PVNP.PartIITuring.MTM.Composition.finish_segment
+#print axioms PVNP.PartIITuring.MTM.Composition.exact_outputs
+#print axioms PVNP.PartIITuring.MTM.Composition.outputs_compose
+#print axioms PVNP.PartIITuring.MTM.Composition.computes_compose
+#print axioms PVNP.PartIIUniform.FP_compose
+
+#print axioms PVNP.PartISeparation.i2_symbolic_verifier_compose
