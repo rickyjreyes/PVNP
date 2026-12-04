@@ -418,3 +418,5 @@ import PVNP.MTMSubroutine
 import PVNP.SATSelfReduction
 -- Native search-to-decision for dense CNF-SAT on `MTM` (#102).
 import PVNP.SATSearchNative
+-- I-16 as published: Conjecture 9.3 of Part I (Zenodo 17743607, p. 28).
+import PVNP.PublishedWCCDepth

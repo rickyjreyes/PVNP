@@ -47,6 +47,8 @@ alphabet, reading the answer and cleaning up are all charged.
   than the input.
 * `SAT_search_native`: `SAT_dense ∈ P_TM → ∃ f ∈ FP, ∀ x, x ∈ SAT_dense ↔ (|f x| ≤ |x| ∧
   chkFrom (f x) x 0 false true = true)`.
+* `SAT_search_of_P_eq_NP`, `P_ne_NP_of_no_SAT_search`: the search reading of I-2.  If no `FP`
+  function constructs satisfying assignments, then `P_TM ≠ NP_TM`.
 -/
 
 namespace PVNP.SATSearchNative
@@ -1490,6 +1492,24 @@ theorem SAT_search_native (hP : SAT_dense ∈ P_TM) :
   · obtain ⟨y, hy, hlen, hchk⟩ := searchMTM_correct D (fun Q => hacc Q) _ x (hD x) hx hne
     rw [outputs_unique (hf x) hy]
     exact ⟨hlen, hchk⟩
+
+/-- **The search reading of I-2.**  If `P_TM = NP_TM`, a native polynomial-time machine
+constructs a satisfying assignment, no longer than the input, of every satisfiable dense CNF code.
+-/
+theorem SAT_search_of_P_eq_NP (h : P_TM = NP_TM) :
+    ∃ f : List Bool → List Bool, PartIIUniform.FP f ∧
+      ∀ x ∈ SAT_dense, (f x).length ≤ x.length ∧ chkFrom (f x) x 0 false true = true := by
+  have hP : SAT_dense ∈ P_TM := by rw [h]; exact SAT_dense_mem_NP_TM
+  obtain ⟨f, hf, hiff⟩ := SAT_search_native hP
+  exact ⟨f, hf, fun x hx => (hiff x).1 hx⟩
+
+/-- **Non-constructibility of SAT witnesses implies `P_TM ≠ NP_TM`.**  If no function in
+`PartIIUniform.FP` constructs satisfying assignments of all satisfiable dense CNF codes, then
+`P_TM ≠ NP_TM`. -/
+theorem P_ne_NP_of_no_SAT_search
+    (h : ¬ ∃ f : List Bool → List Bool, PartIIUniform.FP f ∧
+      ∀ x ∈ SAT_dense, (f x).length ≤ x.length ∧ chkFrom (f x) x 0 false true = true) :
+    P_TM ≠ NP_TM := fun hPNP => h (SAT_search_of_P_eq_NP hPNP)
 
 end Terminal
 
