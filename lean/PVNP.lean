@@ -423,3 +423,6 @@ import PVNP.PublishedWCCDepth
 -- Native decision from search for dense CNF-SAT on `MTM`: the search reading of I-2 is exactly
 -- `P_TM ≠ NP_TM` (#102).
 import PVNP.SATDecideNative
+-- Machines with finitely many tapes on the manuscript machine `MTM`: single-tape/multitape
+-- correspondence for `P` and `FP` (Part I, verifier lemma: "standard multitape implementation").
+import PVNP.MultiTape
