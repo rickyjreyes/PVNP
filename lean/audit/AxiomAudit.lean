@@ -3480,3 +3480,23 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.SATSearchNative.searchMTM_correct
 #print axioms PVNP.SATSearchNative.searchMTM_outputs
 #print axioms PVNP.SATSearchNative.SAT_search_native
+#print axioms PVNP.SATSearchNative.SAT_search_of_P_eq_NP
+#print axioms PVNP.SATSearchNative.P_ne_NP_of_no_SAT_search
+
+-- I-16 as published: Conjecture 9.3 of Part I (#102).
+#print axioms PVNP.PublishedWCCDepth.toTM_answer_exact
+#print axioms PVNP.PublishedWCCDepth.decider_answer_exact
+#print axioms PVNP.PublishedWCCDepth.val_inj
+#print axioms PVNP.PublishedWCCDepth.tape_eq_of_rv
+#print axioms PVNP.PublishedWCCDepth.run_countdown
+#print axioms PVNP.PublishedWCCDepth.two_pow_le_delayCost
+#print axioms PVNP.PublishedWCCDepth.run_delay
+#print axioms PVNP.PublishedWCCDepth.W_SAT_answer
+#print axioms PVNP.PublishedWCCDepth.W_SAT_decides
+#print axioms PVNP.PublishedWCCDepth.W_SAT_accepting_long
+#print axioms PVNP.PublishedWCCDepth.W_SAT_accepts_iff
+#print axioms PVNP.PublishedWCCDepth.mem_SAT_dense_at_length
+#print axioms PVNP.PublishedWCCDepth.published_conj93
+#print axioms PVNP.PublishedWCCDepth.published_conj93_witnessed
+#print axioms PVNP.PublishedWCCDepth.published_conj93_equivalence_iff
+#print axioms PVNP.PublishedWCCDepth.published_conj93_second_iff
