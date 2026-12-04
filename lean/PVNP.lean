@@ -420,3 +420,6 @@ import PVNP.SATSelfReduction
 import PVNP.SATSearchNative
 -- I-16 as published: Conjecture 9.3 of Part I (Zenodo 17743607, p. 28).
 import PVNP.PublishedWCCDepth
+-- Native decision from search for dense CNF-SAT on `MTM`: the search reading of I-2 is exactly
+-- `P_TM ≠ NP_TM` (#102).
+import PVNP.SATDecideNative

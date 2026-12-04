@@ -3500,3 +3500,36 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.PublishedWCCDepth.published_conj93_witnessed
 #print axioms PVNP.PublishedWCCDepth.published_conj93_equivalence_iff
 #print axioms PVNP.PublishedWCCDepth.published_conj93_second_iff
+
+-- Native decision from search for dense CNF-SAT on `MTM` (#102).
+#print axioms PVNP.SATDecideNative.sim_step
+#print axioms PVNP.SATDecideNative.sim_segment
+#print axioms PVNP.SATDecideNative.init_segment
+#print axioms PVNP.SATDecideNative.seek_segment
+#print axioms PVNP.SATDecideNative.reach_atNext
+#print axioms PVNP.SATDecideNative.reject_cursor
+#print axioms PVNP.SATDecideNative.after_false
+#print axioms PVNP.SATDecideNative.after_true
+#print axioms PVNP.SATDecideNative.reject_true
+#print axioms PVNP.SATDecideNative.adv_end
+#print axioms PVNP.SATDecideNative.adv_short
+#print axioms PVNP.SATDecideNative.adv_next
+#print axioms PVNP.SATDecideNative.v_nil
+#print axioms PVNP.SATDecideNative.v_short
+#print axioms PVNP.SATDecideNative.v_start
+#print axioms PVNP.SATDecideNative.ck_drop3
+#print axioms PVNP.SATDecideNative.ck_false
+#print axioms PVNP.SATDecideNative.ck_true
+#print axioms PVNP.SATDecideNative.ck_len
+#print axioms PVNP.SATDecideNative.tail
+#print axioms PVNP.SATDecideNative.loop
+#print axioms PVNP.SATDecideNative.check_run
+#print axioms PVNP.SATDecideNative.decide_run
+#print axioms PVNP.SATDecideNative.decides
+#print axioms PVNP.SATDecideNative.SAT_dense_mem_P_TM_of_search
+#print axioms PVNP.SATDecideNative.P_eq_NP_of_SAT_search
+#print axioms PVNP.SATDecideNative.P_eq_NP_iff_SAT_search
+#print axioms PVNP.SATDecideNative.P_ne_NP_iff_no_SAT_search
+#print axioms PVNP.SATDecideNative.UniqueSAT.mem
+#print axioms PVNP.SATDecideNative.unique_search_of_P_eq_NP
+#print axioms PVNP.SATDecideNative.P_ne_NP_of_no_unique_search
