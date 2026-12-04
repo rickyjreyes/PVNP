@@ -485,6 +485,433 @@ theorem iteration (rs : List Rec) (hN : 1 ≤ rs.length) (hf : ∀ r ∈ rs, r.f
   refine ⟨b, _, hb, ?_, Segment.append (Segment.append (Segment.append h1 h2) h3) h4⟩
   omega
 
+/-! ## The loop on an arbitrary input -/
+
+theorem qStep_opn (s : QS) (r : Rec) : (qStep s r).1.opn = (s.opn || r.ans.isNone) := by
+  unfold qStep; split <;> (try split) <;> rfl
+
+theorem uStep_recd (b : Bool) (s : US) (r : Rec) :
+    (uStep b s r).1.recd = (s.recd || r.ans.isNone) := by
+  unfold uStep; split <;> (try split) <;> rfl
+
+theorem uStep_ans (b : Bool) (s : US) (r : Rec) :
+    (uStep b s r).2.ans = if r.ans.isNone && !s.recd then some b else r.ans := by
+  unfold uStep; split <;> (try split) <;> rfl
+
+/-- **Invariant at the start of a query pass**, for an arbitrary input `x`: the input bits, the
+origin mark, and answer records on exactly the cells `0, …, K-1`. -/
+structure GInv (x : List Bool) (rs : List Rec) (K : ℕ) : Prop where
+  len : rs.length = x.length
+  f : ∀ i (hi : i < rs.length), rs[i].f = some (x.getD i false)
+  org : ∀ i (hi : i < rs.length), rs[i].org = decide (i = 0)
+  le : K ≤ rs.length
+  ans : ∀ i (hi : i < rs.length), rs[i].ans = none ↔ K ≤ i
+
+theorem GInv.isSome {x : List Bool} {rs : List Rec} {K : ℕ} (h : GInv x rs K) :
+    ∀ r ∈ rs, r.f.isSome := by
+  intro r hr
+  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hr
+  rw [h.f i hi]
+  rfl
+
+/-- The free answer cells seen by a pass: exactly those before the head, from cell `K` on. -/
+theorem free_step {rs : List Rec} {K i : ℕ} (hi : i < rs.length)
+    (h : rs[i].ans = none ↔ K ≤ i) (o : Bool) (ho : o = decide (K < i)) :
+    (o || rs[i].ans.isNone) = decide (K < i + 1) := by
+  subst ho
+  by_cases hK : K ≤ i
+  · have he : rs[i].ans = none := h.2 hK
+    simp only [he, Option.isNone_none, Bool.or_true]
+    exact (decide_eq_true (by omega)).symm
+  · have he : rs[i].ans.isNone = false := by
+      cases e : rs[i].ans with
+      | none => exact absurd (h.1 e) hK
+      | some _ => rfl
+    simp only [he, Bool.or_false]
+    apply Bool.eq_iff_iff.2
+    simp only [decide_eq_true_eq]
+    omega
+
+theorem qRun_opn {x : List Bool} {rs : List Rec} {K : ℕ} (h : GInv x rs K) :
+    (qRun rs).1.opn = decide (K < rs.length) :=
+  (mealy_spec qStep rs (fun i s => s.opn = decide (K < i)) (fun _ _ _ => True) QS.init
+    (by simp [QS.init])
+    (fun i hi s hs => ⟨by dsimp only at hs ⊢; rw [qStep_opn]; exact free_step hi (h.ans i hi) _ hs,
+      trivial⟩)).1
+
+/-- A continuing loop has a free answer cell. -/
+theorem GInv.lt_of_cont {x : List Bool} {rs : List Rec} {K : ℕ} (h : GInv x rs K)
+    (hc : cont rs = true) : K < rs.length := by
+  unfold cont at hc
+  rw [qRun_opn h, Bool.and_eq_true, decide_eq_true_eq] at hc
+  exact hc.2
+
+/-- The update pass records the answer on cell `K` and keeps the input and the origin. -/
+theorem GInv.upd {x : List Bool} {rs : List Rec} {K : ℕ} (h : GInv x rs K) (b : Bool) :
+    GInv x (uRun b rs) (K + 1) ∨ rs.length ≤ K := by
+  by_cases hK : K < rs.length
+  · left
+    have hs := (mealy_spec (uStep b) rs (fun i s => s.recd = decide (K < i))
+      (fun i r r' => r'.f = r.f ∧ r'.org = r.org ∧ (r'.ans = none ↔ K + 1 ≤ i)) US.init
+      (by simp [US.init])
+      (fun i hi s hs => by
+        dsimp only at hs ⊢
+        refine ⟨by rw [uStep_recd]; exact free_step hi (h.ans i hi) _ hs, uStep_f b s _,
+          uStep_org b s _, ?_⟩
+        rw [uStep_ans, hs]
+        have h' := h.ans i hi
+        by_cases h1 : K ≤ i
+        · have he : rs[i].ans = none := h'.2 h1
+          by_cases h2 : K < i
+          · simp [he, h2]; omega
+          · simp [he, h2]; omega
+        · have he : rs[i].ans.isNone = false := by
+            cases e : rs[i].ans with
+            | none => exact absurd (h'.1 e) h1
+            | some _ => rfl
+          simp only [he, Bool.false_and, Bool.false_eq_true, if_false]
+          constructor
+          · intro e; exact absurd (h'.1 e) h1
+          · intro e; omega)).2
+    have hl : (mealy (uStep b) US.init rs).2.length = rs.length := mealy_length _ _ _
+    show GInv x (mealy (uStep b) US.init rs).2 (K + 1)
+    refine ⟨by rw [hl, h.len], fun i hi => ?_, fun i hi => ?_, by omega, fun i hi => ?_⟩
+    · rw [(hs i (by omega)).1, h.f i (by omega)]
+    · rw [(hs i (by omega)).2.1, h.org i (by omega)]
+    · exact (hs i (by omega)).2.2
+  · right; omega
+
+/-- **The loop.**  From the start of a query pass, the machine runs iterations of query pass,
+call and update pass until a query pass reports that the loop is finished.  Each iteration costs
+at most `7|x| + 6 t_D + 10` steps, where `t_D` bounds the running time of `D` on the queries.
+Any property `Φ` that every iteration preserves holds at the end. -/
+theorem loop (x : List Bool) (hx : 1 ≤ x.length) (tD : ℕ)
+    (hD : ∀ Q : List Bool, Q.length = x.length → ∃ t ≤ tD, D.FirstHalt Q t)
+    (Φ : List Rec → Prop)
+    (hΦ : ∀ rs K, GInv x rs K → Φ rs → cont rs = true → ∀ b : Bool,
+      (b = true ↔ D.Accepts (qRun rs).2) → Φ (uRun b rs)) :
+    ∀ (j : ℕ) (rs : List Rec) (K : ℕ), GInv x rs K → Φ rs → x.length - K ≤ j →
+      ∃ (rsF : List Rec) (KF u : ℕ), GInv x rsF KF ∧ Φ rsF ∧ cont rsF = false ∧
+        u ≤ j * (7 * x.length + 6 * tD + 10) ∧
+        Segment (searchMTM D) ⟨lay D rs, 0, .host (.query QS.init)⟩
+          ⟨lay D rsF, 0, .host (.query QS.init)⟩ u := by
+  intro j
+  induction j with
+  | zero =>
+    intro rs K hG hΦr hj
+    have hc : cont rs = false := by
+      cases hc : cont rs
+      · rfl
+      · have := hG.lt_of_cont hc; have := hG.len; omega
+    exact ⟨rs, K, 0, hG, hΦr, hc, by simp, Segment.zero _ _⟩
+  | succ j ih =>
+    intro rs K hG hΦr hj
+    by_cases hc : cont rs = true
+    · have hK := hG.lt_of_cont hc
+      have hlen := hG.len
+      obtain ⟨t, ht, hft⟩ := hD (qRun rs).2 (by rw [qRun_length, hlen])
+      obtain ⟨b, u, hb, hu, hseg⟩ :=
+        iteration D rs (by rw [hlen]; exact hx) hG.isSome hG.org hc hft
+      have hG' : GInv x (uRun b rs) (K + 1) := by
+        rcases hG.upd b with h | h
+        · exact h
+        · omega
+      obtain ⟨rsF, KF, u', hGF, hΦF, hcF, hu', hseg'⟩ :=
+        ih (uRun b rs) (K + 1) hG' (hΦ rs K hG hΦr hc b hb) (by omega)
+      refine ⟨rsF, KF, u + u', hGF, hΦF, hcF, ?_, Segment.append hseg hseg'⟩
+      rw [Nat.succ_mul]
+      have : 6 * t ≤ 6 * tD := Nat.mul_le_mul_left 6 ht
+      omega
+    · exact ⟨rs, K, 0, hG, hΦr, by simpa using hc, by simp, Segment.zero _ _⟩
+
+/-! ## Preprocessing, output and the whole run -/
+
+/-- The host track after preprocessing. -/
+def rs0 (x : List Bool) : List Rec :=
+  (List.range x.length).map fun i =>
+    ⟨some (x.getD i false), x.getD (i + 1) false, decide (i = 0), none, none⟩
+
+theorem rs0_length (x : List Bool) : (rs0 x).length = x.length := by simp [rs0]
+
+theorem GInv_rs0 (x : List Bool) : GInv x (rs0 x) 0 := by
+  refine ⟨rs0_length x, fun i hi => ?_, fun i hi => ?_, by omega, fun i hi => ?_⟩ <;> simp [rs0]
+
+/-- **Preprocessing**: mark the origin, walk to the end, fill in the `nx` fields on the way back,
+and enter the first query pass.  `2|x| + 2` steps. -/
+theorem preprocess (x : List Bool) (hx : 1 ≤ x.length) :
+    Segment (searchMTM D) ⟨(searchMTM D).inputTape x, 0, .host .start⟩
+      ⟨lay D (rs0 x), 0, .host (.query QS.init)⟩ (2 * x.length + 2) := by
+  obtain ⟨N, hN⟩ : ∃ N, N = x.length := ⟨_, rfl⟩
+  have hT0n : ∀ i : ℕ, i < N →
+      (searchMTM D).inputTape x i = (Rec.inp (x.getD i false), D.blank, false) := by
+    intro i hi
+    simp only [MTM.inputTape]
+    rw [if_pos (by omega)]
+    simp
+    rfl
+  have hT0o : ∀ i : ℤ, (i < 0 ∨ N ≤ i) →
+      (searchMTM D).inputTape x i = (Rec.blank, D.blank, false) := by
+    intro i hi
+    simp only [MTM.inputTape]
+    rw [if_neg (by omega)]
+    rfl
+  -- mark the origin
+  have c0 : Rec × D.Γ × Bool := (⟨some (x.getD 0 false), false, true, none, none⟩, D.blank, false)
+  set T1 := Function.update ((searchMTM D).inputTape x) 0
+    ((⟨some (x.getD 0 false), false, true, none, none⟩ : Rec), D.blank, false) with hT1
+  have h1 : Segment (searchMTM D) ⟨(searchMTM D).inputTape x, 0, .host .start⟩
+      ⟨T1, 1, .host .toEnd⟩ 1 := by
+    have h0 := hT0n 0 (by omega)
+    rw [Nat.cast_zero] at h0
+    have := hstep D (T := (searchMTM D).inputTape x) (i := 0) (h := .start) (r := .inl .toEnd)
+      (c' := ((⟨some (x.getD 0 false), false, true, none, none⟩ : Rec), D.blank, false)) (m := .R)
+      (by rw [h0]; rfl) (by simp)
+    refine seg_cast _ this ?_ rfl
+    simp [Mv.shift, hT1]
+    rfl
+  have hT1n : ∀ i : ℕ, 0 < i → i < N → T1 i = (Rec.inp (x.getD i false), D.blank, false) := by
+    intro i h0 hi
+    rw [hT1, Function.update_of_ne (by omega), hT0n i hi]
+  have hT1o : ∀ i : ℤ, (i < 0 ∨ N ≤ i) → T1 i = (Rec.blank, D.blank, false) := by
+    intro i hi
+    rw [hT1, Function.update_of_ne (by omega), hT0o i hi]
+  -- walk to the end of the input
+  have h2 : Segment (searchMTM D) ⟨T1, 1, .host .toEnd⟩
+      ⟨T1, 1 + ((N - 1 : ℕ) : ℤ), .host .toEnd⟩ (N - 1) :=
+    walkR (searchMTM D) (.host .toEnd) (not_halting D (by simp)) T1 (N - 1) 1 (fun j hj => by
+      have hc : T1 (1 + (j : ℤ)) = (Rec.inp (x.getD (1 + j) false), D.blank, false) := by
+        have := hT1n (1 + j) (by omega) (by omega)
+        rwa [Nat.cast_add, Nat.cast_one] at this
+      rw [δ_host, hc]
+      rfl)
+  have hTN : T1 (N : ℤ) = (Rec.blank, D.blank, false) := hT1o _ (by omega)
+  have h3 : Segment (searchMTM D) ⟨T1, 1 + ((N - 1 : ℕ) : ℤ), .host .toEnd⟩
+      ⟨T1, (N : ℤ) - 1, .host (.nx false)⟩ 1 := by
+    have he : 1 + ((N - 1 : ℕ) : ℤ) = (N : ℤ) := by omega
+    rw [he]
+    have := hkeep D (T := T1) (i := (N : ℤ)) (h := .toEnd) (r := .inl (.nx false)) (m := .L)
+      (by rw [hTN]; rfl) (by simp)
+    refine seg_cast _ this ?_ rfl
+    simp only [Mv.shift, Int.reduceNeg]
+    congr 1
+  -- fill in the `nx` fields from right to left
+  have hcell : ∀ j : ℕ, j < N - 1 →
+      T1 ((N : ℤ) - 1 - j) = (Rec.inp (x.getD (N - 1 - j) false), D.blank, false) := by
+    intro j hj
+    have := hT1n (N - 1 - j) (by omega) (by omega)
+    rwa [show ((N - 1 - j : ℕ) : ℤ) = (N : ℤ) - 1 - j by omega] at this
+  have h4 := sweepL (searchMTM D) (S := Bool) (fun cy => .host (.nx cy))
+    (fun (cy : Bool) (c : Rec × D.Γ × Bool) => (c.1.f.getD false, ({ c.1 with nx := cy }, c.2)))
+    (fun _ => not_halting D (by simp))
+    ((List.range (N - 1)).map fun j : ℕ => T1 ((N : ℤ) - 1 - j)) T1 ((N : ℤ) - 1) false
+    (fun j hj => by simp)
+    (fun cy γ hγ => by
+      obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hγ
+      rw [List.mem_range] at hj
+      rw [δ_host, hcell j hj]
+      rfl)
+  have hmr := mealy_range
+    (fun (cy : Bool) (c : Rec × D.Γ × Bool) => (c.1.f.getD false, ({ c.1 with nx := cy }, c.2)))
+    (fun j : ℕ => T1 ((N : ℤ) - 1 - j)) (fun j => x.getD (N - j) false)
+    (fun j => ((⟨some (x.getD (N - 1 - j) false), x.getD (N - j) false, false, none, none⟩ : Rec),
+      D.blank, false)) (N - 1) (fun j hj => by
+        beta_reduce
+        rw [hcell j hj, show N - (j + 1) = N - 1 - j by omega]
+        rfl)
+  have hst0 : x.getD (N - 0) false = false := List.getD_eq_default _ _ (by omega)
+  beta_reduce at hmr
+  rw [hst0] at hmr
+  rw [hmr] at h4
+  beta_reduce at h4
+  simp only [List.length_map, List.length_range] at h4
+  set T2 := writeAtRev T1 ((N : ℤ) - 1)
+    ((List.range (N - 1)).map fun j =>
+      (((⟨some (x.getD (N - 1 - j) false), x.getD (N - j) false, false, none, none⟩ : Rec),
+        D.blank, false) : Rec × D.Γ × Bool)) with hT2
+  have he4 : (N : ℤ) - 1 - ((N - 1 : ℕ) : ℤ) = 0 := by omega
+  rw [he4, show N - (N - 1) = 1 by omega] at h4
+  -- the origin cell
+  have hT20 : T2 0 = ((⟨some (x.getD 0 false), false, true, none, none⟩ : Rec), D.blank, false) := by
+    rw [hT2, writeAtRev_outside _ _ _ _ (by simp; omega), hT1, Function.update_self]
+  have h5 : Segment (searchMTM D) ⟨T2, 0, .host (.nx (x.getD 1 false))⟩
+      ⟨Function.update T2 0
+        ((⟨some (x.getD 0 false), x.getD 1 false, true, none, none⟩ : Rec), D.blank, false),
+        0 + Mv.L.shift, .host (.bounce .query)⟩ 1 :=
+    hstep D (T := T2) (i := 0) (h := .nx (x.getD 1 false)) (r := .inl (.bounce .query))
+      (c' := ((⟨some (x.getD 0 false), x.getD 1 false, true, none, none⟩ : Rec), D.blank, false))
+      (m := .L) (by rw [hT20]; rfl) (by simp)
+  set T3 := Function.update T2 0
+    ((⟨some (x.getD 0 false), x.getD 1 false, true, none, none⟩ : Rec), D.blank, false) with hT3
+  have h6 : Segment (searchMTM D) ⟨T3, 0 + Mv.L.shift, .host (.bounce .query)⟩
+      ⟨T3, 0 + Mv.L.shift + Mv.R.shift, .host (.query QS.init)⟩ 1 :=
+    hkeep D (T := T3) (i := 0 + Mv.L.shift) (h := .bounce .query) (r := .inl (.query QS.init))
+      (m := .R) (by simp only [hδ]; rfl) (by simp)
+  have hT3e : T3 = lay D (rs0 x) := by
+    funext i
+    by_cases h0 : i = 0
+    · subst h0
+      rw [hT3, Function.update_self]
+      have := layR_nat (rs0 x) 0 (by rw [rs0_length]; omega)
+      rw [Nat.cast_zero] at this
+      simp only [lay, this]
+      simp [rs0]
+    · rw [hT3, Function.update_of_ne h0]
+      by_cases hr : 0 < i ∧ i < N
+      · obtain ⟨j, rfl⟩ : ∃ j : ℕ, i = (j : ℤ) := ⟨i.toNat, by omega⟩
+        have hL : T2 (j : ℤ) = ((⟨some (x.getD j false), x.getD (j + 1) false, false, none, none⟩ :
+            Rec), D.blank, false) := by
+          have e : (j : ℤ) = (N : ℤ) - 1 - ((N - 1 - j : ℕ) : ℤ) := by omega
+          rw [e, hT2, writeAtRev_inside _ _ _ _ (by simp; omega)]
+          simp only [List.getElem_map, List.getElem_range]
+          rw [show N - 1 - (N - 1 - j) = j by omega, show N - (N - 1 - j) = j + 1 by omega]
+        rw [hL]
+        simp only [lay]
+        rw [layR_nat _ _ (by rw [rs0_length]; omega)]
+        simp only [rs0, List.getElem_map, List.getElem_range]
+        rw [show decide (j = 0) = false from decide_eq_false (by omega)]
+      · rw [hT2, writeAtRev_outside _ _ _ _ (by simp; omega), hT1o _ (by omega)]
+        simp only [lay]
+        rw [layR_out _ _ (by rw [rs0_length]; omega)]
+  have hall := Segment.append (Segment.append (Segment.append (Segment.append
+    (Segment.append h1 h2) h3) h4) h5) h6
+  refine seg_cast _ hall ?_ (by omega)
+  rw [hT3e]
+  simp [Mv.shift]
+
+/-- The output: the answer records on cells `0, …, K-1`. -/
+def outList (rs : List Rec) (K : ℕ) : List Bool :=
+  (List.range K).map fun j => (rs.getD j Rec.blank).ans.getD false
+
+theorem hδ_out_some (c : Rec × D.Γ × Bool) {a : Bool} (h : c.1.ans = some a) :
+    hδ D .out c = (.inl .out, (Rec.inp a, D.blank, false), .R) := by
+  simp only [hδ, h]
+
+theorem hδ_out_none (c : Rec × D.Γ × Bool) (h : c.1.ans = none) :
+    hδ D .out c = (.inl .done, (Rec.blank, D.blank, false), .R) := by
+  simp only [hδ, h]
+
+/-- **The last query pass and the output phase.** -/
+theorem finish (x : List Bool) (hx : 1 ≤ x.length) (rs : List Rec) (K : ℕ) (hG : GInv x rs K)
+    (hc : cont rs = false) :
+    ∃ T : ℤ → Rec × D.Γ × Bool, Segment (searchMTM D) ⟨lay D rs, 0, .host (.query QS.init)⟩
+        ⟨T, K + 1, .host .done⟩ (2 * x.length + 2 + (K + 1)) ∧
+      (searchMTM D).Shows ⟨T, K + 1, .host .done⟩ (outList rs K) := by
+  have hlen := hG.len
+  have h1 := query_pass D rs (by rw [hlen]; exact hx) hG.isSome hG.org
+  simp only [hc, Bool.false_eq_true, if_false] at h1
+  set Tq : ℤ → Rec × D.Γ × Bool :=
+    fun i => (layR rs i, D.inputTape (qRun rs).2 i, decide (0 ≤ i ∧ i < (qRun rs).2.length))
+    with hTq
+  have hans : ∀ j : ℕ, j < K → ∃ a, (Tq j).1.ans = some a := by
+    intro j hj
+    have hj' : j < rs.length := by have := hG.le; omega
+    rw [hTq]
+    simp only
+    rw [layR_nat rs j hj']
+    cases e : rs[j].ans with
+    | none => exact absurd ((hG.ans j hj').1 e) (by omega)
+    | some a => exact ⟨a, rfl⟩
+  have h2 := sweepR (searchMTM D) (S := Unit) (fun _ => .host .out)
+    (fun _ (c : Rec × D.Γ × Bool) => ((), ((Rec.inp (c.1.ans.getD false), D.blank, false) :
+      Rec × D.Γ × Bool))) (fun _ => not_halting D (by simp))
+    ((List.range K).map fun j : ℕ => Tq j) Tq 0 ()
+    (fun j hj => by simp)
+    (fun _ γ hγ => by
+      obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hγ
+      rw [List.mem_range] at hj
+      obtain ⟨a, ha⟩ := hans j hj
+      rw [δ_host, hδ_out_some D _ ha]
+      beta_reduce
+      rw [ha]
+      rfl)
+  have hmu := mealy_unit (fun (c : Rec × D.Γ × Bool) =>
+    ((Rec.inp (c.1.ans.getD false), D.blank, false) : Rec × D.Γ × Bool))
+    ((List.range K).map fun j : ℕ => Tq j)
+  rw [hmu] at h2
+  simp only [List.length_map, List.length_range, zero_add] at h2
+  set T' := writeAt Tq 0 (((List.range K).map fun j : ℕ => Tq j).map fun c =>
+    ((Rec.inp (c.1.ans.getD false), D.blank, false) : Rec × D.Γ × Bool)) with hT'
+  have hTK : (T' K).1.ans = none := by
+    rw [hT', writeAt_outside _ _ _ _ (by simp)]
+    rw [hTq]
+    simp only
+    by_cases hK : K < rs.length
+    · rw [layR_nat rs K hK]
+      exact (hG.ans K hK).2 le_rfl
+    · rw [layR_out rs _ (by omega)]
+      rfl
+  have h3 := hstep D (T := T') (i := K) (h := .out) (r := .inl .done) (m := .R)
+    (hδ_out_none D _ hTK) (by simp)
+  refine ⟨Function.update T' K (Rec.blank, D.blank, false), ?_, ?_⟩
+  · refine seg_cast _ (Segment.append (Segment.append h1 h2) h3) ?_ (by omega)
+    simp [Mv.shift]
+    rfl
+  · have hol : (outList rs K).length = K := by simp [outList]
+    refine ⟨fun i hi => ?_, ?_⟩
+    · rw [hol] at hi
+      show Function.update T' K (Rec.blank, D.blank, false) i = _
+      rw [Function.update_of_ne (by omega), hT', show ((i : ℕ) : ℤ) = 0 + (i : ℤ) by ring,
+        writeAt_inside _ _ _ i (by simp; omega)]
+      simp only [List.getElem_map, List.getElem_range, outList]
+      rw [List.getD_eq_getElem _ _ (by simp; omega)]
+      simp only [List.getElem_map, List.getElem_range, hTq]
+      simp [layR]
+      rfl
+    · rw [hol]
+      show Function.update T' K (Rec.blank, D.blank, false) K = _
+      rw [Function.update_self]
+      rfl
+
+/-- Total running time on an input of length `N ≥ 1`, when `D` answers every query within
+`tD` steps. -/
+def runBound (N tD : ℕ) : ℕ := 2 * N + 2 + N * (7 * N + 6 * tD + 10) + (3 * N + 3)
+
+/-- **The whole run on a nonempty input.**  Any property `Φ` of the host track that holds after
+preprocessing and is preserved by every iteration holds when the loop ends; the machine then
+halts within `runBound` steps and shows the answer records. -/
+theorem run_spec (x : List Bool) (hx : 1 ≤ x.length) (tD : ℕ)
+    (hD : ∀ Q : List Bool, Q.length = x.length → ∃ t ≤ tD, D.FirstHalt Q t)
+    (Φ : List Rec → Prop)
+    (hΦ : ∀ rs K, GInv x rs K → Φ rs → cont rs = true → ∀ b : Bool,
+      (b = true ↔ D.Accepts (qRun rs).2) → Φ (uRun b rs))
+    (hΦ0 : Φ (rs0 x)) :
+    ∃ (rsF : List Rec) (KF : ℕ), GInv x rsF KF ∧ Φ rsF ∧ cont rsF = false ∧
+      (searchMTM D).Outputs x (outList rsF KF) (runBound x.length tD) := by
+  have h1 := preprocess D x hx
+  obtain ⟨rsF, KF, u, hGF, hΦF, hcF, hu, h2⟩ :=
+    loop D x hx tD hD Φ hΦ x.length (rs0 x) 0 (GInv_rs0 x) hΦ0 (by omega)
+  obtain ⟨T, h3, hshow⟩ := finish D x hx rsF KF hGF hcF
+  have hpath := Segment.append (Segment.append h1 h2) h3
+  have hK : KF ≤ x.length := by have := hGF.le; have := hGF.len; omega
+  refine ⟨rsF, KF, hGF, hΦF, hcF, _, ?_, ⟨?_, hpath.2⟩, ?_⟩
+  · unfold runBound
+    omega
+  · show (searchMTM D).Halting ((searchMTM D).run ⟨(searchMTM D).inputTape x, 0, .host .start⟩ _).q
+    rw [hpath.1, halting_iff]
+  · show (searchMTM D).Shows ((searchMTM D).run ⟨(searchMTM D).inputTape x, 0, .host .start⟩ _) _
+    rw [hpath.1]
+    exact hshow
+
+/-- The empty input: the machine halts after one step with empty output. -/
+theorem run_nil : (searchMTM D).Outputs [] [] 1 := by
+  have h0 : (searchMTM D).inputTape [] 0 = (Rec.blank, D.blank, false) := by
+    simp only [MTM.inputTape]
+    rw [if_neg (by simp)]
+    rfl
+  have h := hkeep D (T := (searchMTM D).inputTape []) (i := 0) (h := .start) (r := .inl .done)
+    (m := .R) (by rw [h0]; rfl) (by simp)
+  refine ⟨1, le_rfl, ⟨?_, h.2⟩, ?_⟩
+  · show (searchMTM D).Halting ((searchMTM D).run ⟨(searchMTM D).inputTape [], 0, .host .start⟩ 1).q
+    rw [h.1, halting_iff]
+    rfl
+  · show (searchMTM D).Shows ((searchMTM D).run ⟨(searchMTM D).inputTape [], 0, .host .start⟩ 1) []
+    rw [h.1]
+    refine ⟨fun i hi => absurd hi (Nat.not_lt_zero _), ?_⟩
+    show (searchMTM D).inputTape [] (([] : List Bool).length : ℕ) = _
+    simp only [List.length_nil, Nat.cast_zero]
+    rw [h0]
+    rfl
+
 end Machine
 
 end PVNP.SATSearchNative
