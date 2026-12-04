@@ -426,3 +426,6 @@ import PVNP.SATDecideNative
 -- Machines with finitely many tapes on the manuscript machine `MTM`: single-tape/multitape
 -- correspondence for `P` and `FP` (Part I, verifier lemma: "standard multitape implementation").
 import PVNP.MultiTape
+-- Representation-independent invariant program for the SAT lower bound: soundness of the program,
+-- the exact invariant (circuit complexity) and regression tests of candidate invariants (#102).
+import PVNP.InvariantRegression
