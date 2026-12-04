@@ -82,7 +82,7 @@ bound.
 | Invariant | What it measures | Family | Invariant value | Circuit size | Lean |
 |---|---|---|---|---|---|
 | `halfResid` | distinct residual functions across the first/second-half partition (rows of the communication matrix) | inner product on `2m` bits | `2^m` (`halfResid_ip`) | `7m + 1` (`ip_hasSize`) | `halfResid_not_bounded`, `halfResid_fails` |
-| `minResid` | the residual count of the worst balanced partition; independent of the order of the inputs | universal quadratic form `⊕_{i,j<n} Z_{ij} x_i x_j` on `n + n²` bits, `n = 4m + 4` | `≥ 2^m` across **every** balanced partition (`resid_qf_ge`, `minResid_qf`) | `9n² + 1` (`qf_hasSize`) | `minResid_not_bounded`, `minResid_fails` |
+| `minResid` | the least residual count over all balanced partitions; independent of the order of the inputs | universal quadratic form `⊕_{i,j<n} Z_{ij} x_i x_j` on `n + n²` bits, `n = 4m + 4` | `≥ 2^m` across **every** balanced partition (`resid_qf_ge`, `minResid_qf`) | `9n² + 1` (`qf_hasSize`) | `minResid_not_bounded`, `minResid_fails` |
 | `mobSupp` | nonzero coefficients of the multilinear (Möbius) expansion: algebraic interaction terms | `OR` on `n` bits | `2ⁿ − 1` (`mobSupp_or`) | `2n + 1` (`or_hasSize`) | `mobSupp_not_bounded`, `mobSupp_fails` |
 | auxiliary-free CNF size of the effective energy | clauses of a CNF with no auxiliary variables whose energy is the effective energy | parity chain | `≥ 2^(m−1)` clauses | `≤ 8m` clauses with auxiliaries | `RecursiveElimination.chain_representation_growth` (earlier) |
 | state count | the number of residuals across a block `A` | every function | `≤ 2^|A|` | — | `resid_le_two_pow_card` |
@@ -107,8 +107,9 @@ The failed inferences:
   zero set has a linear CNF with auxiliaries.
 * **State counting.** `2ⁿ` distinguishable states need only `n` bits. The residual count across `A`
   is at most `2^|A|` (`resid_le_two_pow_card`), so the logarithm of any such count is at most
-  linear in the input length. Summed over the input cuts, a cut-information argument gives at most
-  a quadratic bound. This is the ceiling of crossing sequences
+  linear in the input length. An argument that charges, at each of the `n` input cuts, the
+  logarithm of a residual count therefore yields at most a quadratic bound. The repository's
+  crossing-sequence bound for SAT is of this kind, and it is quadratic
   (`CrossingSATMatrix.quadratic_every_budget`).
 
 ## The mechanisms of the directive
@@ -121,7 +122,7 @@ The failed inferences:
 | Memoization | A circuit register is a stored intermediate value. `resid_le_two_pow_card` bounds what a cut can carry; the quadratic form's accumulator carries one bit along the evaluation order, not across the input partition. |
 | Symbolic computation | A symbolic procedure running in polynomial time is a polynomial-time machine, hence gives polynomial-size circuits (`TMCircuit.P_TM_subset_Ppoly`). Its output representation, such as the algebraic normal form, is measured by `mobSupp`, which fails. |
 | Nonlocal strategies | `minResid` minimizes over every balanced partition, so no locality assumption on the computation is made. |
-| Elimination orders | `halfResid` depends on the order of the inputs; `minResid` does not. The block eliminated first in any order is one of the blocks `minResid` ranges over. |
+| Elimination orders | `halfResid` depends on the order of the inputs; `minResid` does not. The first `⌊N/2⌋` variables of any elimination order form one of the blocks `minResid` ranges over. |
 | Adaptivity | Adaptive polynomial-time strategies are machines, and machines compile to circuits. Property (2) quantifies over all circuits. |
 | Algebraic shortcuts | `mobSupp` (`OR`) and the `ZMod 2` computation of the quadratic form (`bz_qAcc`, `qAcc_sparse`): an algebraic representation can be exponentially larger than a circuit. |
 | Temporal-for-spatial trade | Circuit size charges every gate once, so time and space are charged together. A machine of time `t` gives circuits of size polynomial in `t`, however it trades space for time. |
@@ -148,23 +149,23 @@ REFUTED.
 Soundness and property (2) for circuit complexity are proved. All three barriers act on
 property (3).
 
-* **Natural proofs.** `halfResid`, `minResid` and `mobSupp` are computable from the truth table in
-  time `2^{O(n)}`, so they are constructive. Any largeness would make them natural, and
-  `NaturalProofs.no_natural_SAT_proof` would block them under `ExpSecure`. The regression tests do
-  not use that hypothesis: they refute property (2) outright. Circuit complexity is large, but
+* **Natural proofs.** `halfResid`, `minResid` and `mobSupp` can be computed from the truth table
+  in time `2^{O(n)}`, so the properties "`Φ` exceeds a polynomial" are constructive. Where such a
+  property is also large it is natural, and `NaturalProofs.no_natural_SAT_proof` rules it out under
+  `ExpSecure`. The regression tests do not use that hypothesis: they refute property (2) outright. Circuit complexity is large, but
   computing it from a truth table is the minimum circuit size problem. That problem is not known
   to be solvable in time polynomial in the truth table, so the barrier does not apply to it as
   stated.
 * **Relativization.** A diagonal argument against every polynomial-time witness constructor
   relativizes, and Baker–Gill–Solovay give an oracle with `P^A = NP^A`. The repository formalizes
   the separating side (`Relativization.bgs_separation`). Such an argument therefore cannot prove
-  property (3), or I-2, alone. The program's objects are truth tables of oracle-free circuits, and
+  I-2, nor property (3) for circuit complexity, which implies it. The program's objects are truth tables of oracle-free circuits, and
   its open step is a statement about explicit functions, not a simulation.
 * **Algebrization.** `mobSupp` is the size of the arithmetized (multilinear) representation, and
   `mobSupp_fails` shows that this size is not bounded by circuit size. The repository's
   `Algebrization.no_algebraic_OR` shows that multiquadratic-extension access needs `2ⁿ` queries to
-  decide `OR`. Arguments that prove (3) through low-degree extensions algebrize, and
-  Aaronson–Wigderson show that algebrizing arguments cannot prove `P ≠ NP`.
+  decide `OR`. Aaronson and Wigderson show that the known arithmetization-based techniques
+  algebrize and that no algebrizing argument proves `P ≠ NP`.
 
 ## Consequences for I-2, I-16 and I-32
 
