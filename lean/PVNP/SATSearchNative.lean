@@ -38,8 +38,11 @@ alphabet, reading the answer and cleaning up are all charged.
 
 ## Results
 
-* `searchMTM_outputs`: for every input, the machine halts within the polynomial `searchPoly` of
-  the input length and shows its output in the `MTM.Shows` convention.
+* `run_spec`, `run_nil`: on every input the machine halts within the explicit bound
+  `runBound |x| t_D` and shows its output in the `MTM.Shows` convention, where `t_D` bounds the
+  running time of `D` on queries of length `|x|`.
+* `searchMTM_outputs`: if `D` runs in time `c·max(n,1)ᵏ`, this bound is the polynomial
+  `searchPoly c k` of the input length.
 * `searchMTM_correct`: on a satisfiable formula the output is a satisfying assignment no longer
   than the input.
 * `SAT_search_native`: `SAT_dense ∈ P_TM → ∃ f ∈ FP, ∀ x, x ∈ SAT_dense ↔ (|f x| ≤ |x| ∧
@@ -913,5 +916,581 @@ theorem run_nil : (searchMTM D).Outputs [] [] 1 := by
     rfl
 
 end Machine
+
+/-! ## The passes cell by cell -/
+
+section Cells
+
+theorem qStep_p_some {s : QS} {r : Rec} {a : Bool} (hp : s.pos = .p) (hv : r.val = some a) :
+    qStep s r = (⟨.q, s.found, if a then r.f.getD false else r.nx, s.conv, s.opn || r.ans.isNone⟩,
+      if a then r.f.getD false else r.nx) := by
+  simp only [qStep, hp, hv]
+
+theorem qStep_p_old {s : QS} {r : Rec} (hp : s.pos = .p) (hv : r.val = none)
+    (hf : s.found = true) :
+    qStep s r = (⟨.q, true, r.nx, s.conv, s.opn || r.ans.isNone⟩, r.f.getD false) := by
+  simp only [qStep, hp, hv, hf, if_true]
+
+theorem qStep_p_new {s : QS} {r : Rec} (hp : s.pos = .p) (hv : r.val = none)
+    (hf : s.found = false) :
+    qStep s r = (⟨.q, true, r.f.getD false, true, s.opn || r.ans.isNone⟩, r.f.getD false) := by
+  simp only [qStep, hp, hv, hf, Bool.false_eq_true, if_false]
+
+theorem qStep_q {s : QS} {r : Rec} (hp : s.pos = .q) :
+    qStep s r = (⟨.e, s.found, false, s.conv, s.opn || r.ans.isNone⟩, s.carry) := by
+  simp only [qStep, hp]
+
+theorem qStep_e {s : QS} {r : Rec} (hp : s.pos = .e) :
+    qStep s r =
+      (⟨.p, s.found && !(r.f.getD false), false, s.conv, s.opn || r.ans.isNone⟩, r.f.getD false) := by
+  simp only [qStep, hp]
+
+theorem uStep_p_new (b : Bool) {s : US} {r : Rec} (hp : s.pos = .p) (hv : r.val = none)
+    (hf : s.found = false) :
+    uStep b s r = (⟨.q, true, s.recd || r.ans.isNone⟩,
+      { r with val := some b, ans := if r.ans.isNone && !s.recd then some b else r.ans }) := by
+  simp only [uStep, hp, hv, hf, Option.isNone_none, Bool.not_false, Bool.and_self, if_true]
+
+theorem uStep_p_old (b : Bool) {s : US} {r : Rec} (hp : s.pos = .p)
+    (h : ¬ (r.val = none ∧ s.found = false)) :
+    uStep b s r = (⟨.q, s.found, s.recd || r.ans.isNone⟩,
+      { r with ans := if r.ans.isNone && !s.recd then some b else r.ans }) := by
+  have hc : (r.val.isNone && !s.found) = false := by
+    cases hv : r.val <;> cases hf : s.found <;> simp_all
+  simp only [uStep, hp, hc, Bool.false_eq_true, if_false]
+
+theorem uStep_q (b : Bool) {s : US} {r : Rec} (hp : s.pos = .q) :
+    uStep b s r = (⟨.e, s.found, s.recd || r.ans.isNone⟩,
+      { r with ans := if r.ans.isNone && !s.recd then some b else r.ans }) := by
+  simp only [uStep, hp]
+
+theorem uStep_e (b : Bool) {s : US} {r : Rec} (hp : s.pos = .e) :
+    uStep b s r = (⟨.p, s.found && !(r.f.getD false), s.recd || r.ans.isNone⟩,
+      { r with ans := if r.ans.isNone && !s.recd then some b else r.ans }) := by
+  simp only [uStep, hp]
+
+theorem posOf_p {i : ℕ} (h : i % 3 = 0) : posOf i = .p := by simp [posOf, h]
+theorem posOf_q {i : ℕ} (h : i % 3 = 1) : posOf i = .q := by simp [posOf, h]
+theorem posOf_e {i : ℕ} (h : i % 3 = 2) : posOf i = .e := by simp [posOf, h]
+
+end Cells
+
+/-! ## Correctness on clause matrices -/
+
+section Matrix
+
+theorem lit_ite (p q a : Bool) : lit p q a = if a then p else q := by
+  cases a <;> cases p <;> cases q <;> rfl
+
+theorem mod_succ' (q n : ℕ) (hn : 0 < n) :
+    (q + 1) % n = if q % n + 1 = n then 0 else q % n + 1 := by
+  have h1 := Nat.div_add_mod q n
+  have h2 := Nat.mod_lt q hn
+  split_ifs with h
+  · have e : q + 1 = n * (q / n + 1) := by rw [Nat.mul_succ]; omega
+    rw [e, Nat.mul_mod_right]
+  · have e : q + 1 = (q % n + 1) + n * (q / n) := by omega
+    rw [e, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
+
+/-- The first unassigned slot of the current clause lies behind cell `i`, when the variables
+`0, …, k-1` are assigned. -/
+def fnd (n k i : ℕ) : Bool := decide (k < i / 3 % n ∨ (i / 3 % n = k ∧ i % 3 ≠ 0))
+
+theorem fnd_zero (n k : ℕ) : fnd n k 0 = false := by simp [fnd]
+
+theorem fnd_succ (n k i : ℕ) (hn : 0 < n) :
+    fnd n k (i + 1) =
+      if i % 3 = 0 then (fnd n k i || decide (k ≤ i / 3 % n))
+      else if i % 3 = 1 then fnd n k i
+      else (fnd n k i && !decide (i / 3 % n + 1 = n)) := by
+  unfold fnd
+  have h3 : i % 3 < 3 := Nat.mod_lt _ (by norm_num)
+  have hj := Nat.mod_lt (i / 3) hn
+  generalize hJ : i / 3 % n = J at hj
+  split_ifs with h0 h1
+  · have e1 : (i + 1) / 3 = i / 3 := by omega
+    have e2 : (i + 1) % 3 = 1 := by omega
+    rw [e1, e2, hJ]
+    apply Bool.eq_iff_iff.2
+    simp only [Bool.or_eq_true, decide_eq_true_eq]
+    omega
+  · have e1 : (i + 1) / 3 = i / 3 := by omega
+    have e2 : (i + 1) % 3 = 2 := by omega
+    rw [e1, e2, hJ]
+    apply Bool.eq_iff_iff.2
+    simp only [decide_eq_true_eq]
+    omega
+  · have e1 : (i + 1) / 3 = i / 3 + 1 := by omega
+    have e2 : (i + 1) % 3 = 0 := by omega
+    rw [e1, e2, mod_succ' _ _ hn, hJ]
+    apply Bool.eq_iff_iff.2
+    simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq, decide_eq_false_iff_not]
+    split_ifs with h <;> omega
+
+/-- The conversion flag changes only on the conversion cell `3k` of the first clause. -/
+theorem conv_succ (n k i : ℕ) (hcase : ¬ (i % 3 = 0 ∧ i / 3 % n = k)) :
+    decide (k < n ∧ 3 * k < i + 1) = decide (k < n ∧ 3 * k < i) := by
+  apply Bool.eq_iff_iff.2
+  simp only [decide_eq_true_eq]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    by_contra h3
+    apply hcase
+    refine ⟨by omega, ?_⟩
+    rw [show i / 3 = k by omega]
+    exact Nat.mod_eq_of_lt h1
+  · rintro ⟨h1, h2⟩
+    exact ⟨h1, by omega⟩
+
+/-- Host track at the start of iteration `|as|` on a clause matrix with `n` variables: variables
+`0, …, |as|-1` carry the values `as`, and the answers `as` are recorded. -/
+def rsK (x : List Bool) (n : ℕ) (as : List Bool) : List Rec :=
+  (List.range x.length).map fun i =>
+    ⟨some (x.getD i false), x.getD (i + 1) false, decide (i = 0),
+      if i % 3 = 0 ∧ i / 3 % n < as.length then some (as.getD (i / 3 % n) false) else none,
+      if i < as.length then some (as.getD i false) else none⟩
+
+theorem rsK_length (x : List Bool) (n : ℕ) (as : List Bool) : (rsK x n as).length = x.length := by
+  simp [rsK]
+
+theorem rsK_getElem (x : List Bool) (n : ℕ) (as : List Bool) (i : ℕ)
+    (hi : i < (rsK x n as).length) :
+    (rsK x n as)[i] = ⟨some (x.getD i false), x.getD (i + 1) false, decide (i = 0),
+      if i % 3 = 0 ∧ i / 3 % n < as.length then some (as.getD (i / 3 % n) false) else none,
+      if i < as.length then some (as.getD i false) else none⟩ := by
+  simp [rsK]
+
+theorem rs0_eq_rsK (x : List Bool) (n : ℕ) : rs0 x = rsK x n [] := by
+  simp [rs0, rsK]
+
+theorem GInv_rsK (x : List Bool) (n : ℕ) (as : List Bool) (h : as.length ≤ x.length) :
+    GInv x (rsK x n as) as.length := by
+  refine ⟨rsK_length x n as, fun i hi => ?_, fun i hi => ?_, by rw [rsK_length]; exact h,
+    fun i hi => ?_⟩ <;> rw [rsK_getElem]
+  split_ifs with h1 <;> simp <;> omega
+
+/-- Two answer counts that describe the same host track agree. -/
+theorem GInv.K_unique {x : List Bool} {rs : List Rec} {K K' : ℕ} (h : GInv x rs K)
+    (h' : GInv x rs K') : K = K' := by
+  by_contra hne
+  rcases Nat.lt_or_gt_of_ne hne with hlt | hlt
+  · have hK : K < rs.length := by have := h'.le; omega
+    have := (h'.ans K hK).1 ((h.ans K hK).2 le_rfl)
+    omega
+  · have hK : K' < rs.length := by have := h.le; omega
+    have := (h.ans K' hK).1 ((h'.ans K' hK).2 le_rfl)
+    omega
+
+variable {n m : ℕ}
+
+theorem mat_bit (hn : 1 ≤ n) (P Qb : ℕ → ℕ → Bool) {i : ℕ} (hi : i < 3 * n * (m + 1)) :
+    (mat n (m + 1) P Qb).getD i false = matBit n P Qb i :=
+  getD_mat' n (m + 1) P Qb hn hi
+
+theorem next_lt {i : ℕ} (hi : i < 3 * n * (m + 1)) (h : i % 3 ≠ 2) : i + 1 < 3 * n * (m + 1) := by
+  have : 3 * n * (m + 1) = 3 * (n * (m + 1)) := by ring
+  omega
+
+/-- **One cell of the query pass on a clause matrix.** -/
+theorem query_step (hn : 1 ≤ n) (P Qb : ℕ → ℕ → Bool) (as : List Bool) (i : ℕ) (hi : i < (rsK (mat n (m + 1) P Qb) n as).length) (s : QS)
+    (hpos : s.pos = posOf i) (hfd : s.found = fnd n as.length i)
+    (hcv : s.conv = decide (as.length < n ∧ 3 * as.length < i))
+    (hcy : i % 3 = 1 → s.carry = qQ P Qb as (i / 3 / n) (i / 3 % n)) :
+    ((qStep s (rsK (mat n (m + 1) P Qb) n as)[i]).1.pos = posOf (i + 1) ∧
+      (qStep s (rsK (mat n (m + 1) P Qb) n as)[i]).1.found = fnd n as.length (i + 1) ∧
+      (qStep s (rsK (mat n (m + 1) P Qb) n as)[i]).1.conv =
+        decide (as.length < n ∧ 3 * as.length < i + 1) ∧
+      ((i + 1) % 3 = 1 → (qStep s (rsK (mat n (m + 1) P Qb) n as)[i]).1.carry =
+        qQ P Qb as ((i + 1) / 3 / n) ((i + 1) / 3 % n))) ∧
+    (qStep s (rsK (mat n (m + 1) P Qb) n as)[i]).2 = matBit n (qP P Qb as) (qQ P Qb as) i := by
+  have hiN : i < 3 * n * (m + 1) := by rw [rsK_length, length_mat] at hi; exact hi
+  have hn0 : 0 < n := by omega
+  have hjn : i / 3 % n < n := Nat.mod_lt _ hn0
+  have hfs := fnd_succ n as.length i hn0
+  rw [rsK_getElem]
+  rcases (by omega : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2) with h0 | h1 | h2
+  · -- the first cell of a slot
+    have hp := posOf_p h0
+    have hb : (mat n (m + 1) P Qb).getD i false = P (i / 3 / n) (i / 3 % n) := by
+      rw [mat_bit hn P Qb hiN]; simp [matBit, h0]
+    have hnx : (mat n (m + 1) P Qb).getD (i + 1) false = Qb (i / 3 / n) (i / 3 % n) := by
+      rw [mat_bit hn P Qb (next_lt hiN (by omega))]
+      simp [matBit, show (i + 1) % 3 = 1 by omega, show (i + 1) / 3 = i / 3 by omega]
+    have e1 : (i + 1) / 3 = i / 3 := by omega
+    rw [if_pos h0] at hfs
+    by_cases hjk : i / 3 % n < as.length
+    · rw [qStep_p_some (a := as.getD (i / 3 % n) false) (by rw [hpos, hp]) (by simp [h0, hjk])]
+      simp only [Option.getD_some, hb, hnx]
+      refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, ?_, ?_⟩, ?_⟩
+      · rw [hfs, hfd, decide_eq_false (by omega), Bool.or_false]
+      · rw [hcv, conv_succ _ _ _ (by omega)]
+      · intro _
+        rw [e1]
+        simp [qQ, hjk, lit_ite]
+      · simp [matBit, h0, qP, hjk, lit_ite]
+    · by_cases hjk' : i / 3 % n = as.length
+      · have hf0 : s.found = false := by rw [hfd]; simp [fnd, h0, hjk']
+        rw [qStep_p_new (by rw [hpos, hp]) (by simp [h0, hjk]) hf0]
+        simp only [Option.getD_some, hb]
+        refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, ?_, ?_⟩, ?_⟩
+        · rw [hfs, decide_eq_true (by omega), Bool.or_true]
+        · symm
+          apply decide_eq_true
+          refine ⟨by omega, ?_⟩
+          have := Nat.mod_le (i / 3) n
+          omega
+        · intro _
+          rw [e1]
+          simp [qQ, hjk']
+        · simp [matBit, h0, qP, hjk]
+      · have hf1 : s.found = true := by
+          rw [hfd]; simp only [fnd, decide_eq_true_eq]; omega
+        rw [qStep_p_old (by rw [hpos, hp]) (by simp [h0, hjk]) hf1]
+        simp only [Option.getD_some, hb, hnx]
+        refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, ?_, ?_⟩, ?_⟩
+        · rw [hfs, decide_eq_true (by omega), Bool.or_true]
+        · rw [hcv, conv_succ _ _ _ (by omega)]
+        · intro _
+          rw [e1]
+          simp [qQ, hjk, hjk']
+        · simp [matBit, h0, qP, hjk]
+  · -- the second cell of a slot
+    have hp := posOf_q h1
+    rw [qStep_q (by rw [hpos, hp])]
+    refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, ?_, fun h => absurd h (by omega)⟩, ?_⟩
+    · rw [hfs, if_neg (show ¬ (i % 3 = 0) by omega), if_pos h1, hfd]
+    · rw [hcv, conv_succ _ _ _ (by omega)]
+    · rw [hcy h1]; simp [matBit, h1]
+  · -- the third cell of a slot
+    have hp := posOf_e h2
+    have hb : (mat n (m + 1) P Qb).getD i false = decide (i / 3 % n + 1 = n) := by
+      rw [mat_bit hn P Qb hiN]; simp [matBit, h2]
+    rw [qStep_e (by rw [hpos, hp])]
+    simp only [Option.getD_some, hb]
+    refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, ?_, fun h => absurd h (by omega)⟩, ?_⟩
+    · rw [hfs, if_neg (show ¬ (i % 3 = 0) by omega), if_neg (show ¬ (i % 3 = 1) by omega), hfd]
+    · rw [hcv, conv_succ _ _ _ (by omega)]
+    · simp [matBit, h2]
+
+/-- **The query pass on a clause matrix** writes exactly the self-reduction query for the prefix
+`as`, and reports an unassigned slot iff `|as| < n`. -/
+theorem query_closed (hn : 1 ≤ n) (P Qb : ℕ → ℕ → Bool) (as : List Bool) :
+    (qRun (rsK (mat n (m + 1) P Qb) n as)).1.conv = decide (as.length < n) ∧
+      (qRun (rsK (mat n (m + 1) P Qb) n as)).2 = mat n (m + 1) (qP P Qb as) (qQ P Qb as) := by
+  have hs := mealy_spec qStep (rsK (mat n (m + 1) P Qb) n as)
+    (fun i s => s.pos = posOf i ∧ s.found = fnd n as.length i ∧
+      s.conv = decide (as.length < n ∧ 3 * as.length < i) ∧
+      (i % 3 = 1 → s.carry = qQ P Qb as (i / 3 / n) (i / 3 % n)))
+    (fun i _ o => o = matBit n (qP P Qb as) (qQ P Qb as) i) QS.init
+    ⟨rfl, (fnd_zero n _).symm, by simp [QS.init], fun h => absurd h (by norm_num)⟩
+    (fun i hi s hs => query_step hn P Qb as i hi s hs.1 hs.2.1 hs.2.2.1 hs.2.2.2)
+  have hlen : (rsK (mat n (m + 1) P Qb) n as).length = 3 * n * (m + 1) := by
+    rw [rsK_length, length_mat]
+  obtain ⟨-, -, hconv, -⟩ := hs.1
+  refine ⟨?_, ?_⟩
+  · show (mealy qStep QS.init _).1.conv = _
+    rw [hconv, hlen]
+    apply Bool.eq_iff_iff.2
+    simp only [decide_eq_true_eq]
+    refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
+    have : 3 * n ≤ 3 * n * (m + 1) := Nat.le_mul_of_pos_right _ (by omega)
+    omega
+  · apply List.ext_getElem
+    · rw [qRun_length, hlen, length_mat]
+    · intro i h1 h2
+      have hi : i < (rsK (mat n (m + 1) P Qb) n as).length := by rwa [qRun_length] at h1
+      have hR := hs.2 i hi
+      rw [← List.getD_eq_getElem _ false h2,
+        getD_mat' n (m + 1) _ _ hn (by rw [length_mat] at h2; exact h2)]
+      exact hR
+
+theorem ans_upd (as : List Bool) (b : Bool) (i : ℕ) :
+    (if (if i < as.length then some (as.getD i false) else none).isNone && !decide (as.length < i)
+      then some b else (if i < as.length then some (as.getD i false) else none)) =
+    (if i < (as ++ [b]).length then some ((as ++ [b]).getD i false) else none) := by
+  rw [List.length_append, List.length_singleton]
+  by_cases h1 : i < as.length
+  · have e1 : (if i < as.length then some (as.getD i false) else none) = some (as.getD i false) :=
+      if_pos h1
+    rw [e1, if_pos (show i < as.length + 1 by omega), List.getD_append _ _ _ _ h1]
+    simp
+  · have e1 : (if i < as.length then some (as.getD i false) else none) = none := if_neg h1
+    rw [e1]
+    by_cases h2 : i = as.length
+    · subst h2
+      rw [if_pos (show as.length < as.length + 1 by omega),
+        List.getD_append_right _ _ _ _ le_rfl, Nat.sub_self]
+      simp
+    · rw [if_neg (show ¬ (i < as.length + 1) by omega)]
+      have : decide (as.length < i) = true := decide_eq_true (by omega)
+      simp [this]
+
+/-- **One cell of the update pass on a clause matrix.** -/
+theorem upd_step (hn : 1 ≤ n) (P Qb : ℕ → ℕ → Bool) (as : List Bool) (b : Bool) (i : ℕ) (hi : i < (rsK (mat n (m + 1) P Qb) n as).length) (s : US)
+    (hpos : s.pos = posOf i) (hfd : s.found = fnd n as.length i)
+    (hrc : s.recd = decide (as.length < i)) :
+    ((uStep b s (rsK (mat n (m + 1) P Qb) n as)[i]).1.pos = posOf (i + 1) ∧
+      (uStep b s (rsK (mat n (m + 1) P Qb) n as)[i]).1.found = fnd n as.length (i + 1) ∧
+      (uStep b s (rsK (mat n (m + 1) P Qb) n as)[i]).1.recd = decide (as.length < i + 1)) ∧
+    (uStep b s (rsK (mat n (m + 1) P Qb) n as)[i]).2 =
+      (rsK (mat n (m + 1) P Qb) n (as ++ [b]))[i]'(by rw [rsK_length] at hi ⊢; exact hi) := by
+  have hn0 : 0 < n := by omega
+  have hfs := fnd_succ n as.length i hn0
+  have hrc' : (uStep b s (rsK (mat n (m + 1) P Qb) n as)[i]).1.recd =
+      decide (as.length < i + 1) := by
+    rw [uStep_recd, hrc, rsK_getElem]
+    apply Bool.eq_iff_iff.2
+    by_cases h1 : i < as.length
+    · simp [h1]; omega
+    · simp [h1]; omega
+  have hans : (uStep b s (rsK (mat n (m + 1) P Qb) n as)[i]).2.ans =
+      (if i < (as ++ [b]).length then some ((as ++ [b]).getD i false) else none) := by
+    rw [uStep_ans, hrc, rsK_getElem]
+    exact ans_upd as b i
+  have hlen' : (as ++ [b]).length = as.length + 1 := by simp
+  rcases (by omega : i % 3 = 0 ∨ i % 3 = 1 ∨ i % 3 = 2) with h0 | h1 | h2
+  · have hp := posOf_p h0
+    rw [if_pos h0] at hfs
+    by_cases hjk' : i / 3 % n = as.length
+    · -- the slot to convert
+      have hf0 : s.found = false := by rw [hfd]; simp [fnd, h0, hjk']
+      have hv : ((rsK (mat n (m + 1) P Qb) n as)[i]).val = none := by
+        rw [rsK_getElem]; simp [h0, hjk']
+      rw [uStep_p_new b (by rw [hpos, hp]) hv hf0] at hans hrc' ⊢
+      refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, hrc'⟩, ?_⟩
+      · rw [hfs, decide_eq_true (by omega), Bool.or_true]
+      · rw [rsK_getElem, rsK_getElem] at *
+        simp only at hans
+        simp only [Rec.mk.injEq, true_and]
+        refine ⟨?_, hans⟩
+        rw [if_pos ⟨h0, by rw [hlen']; omega⟩, hjk', List.getD_append_right _ _ _ _ le_rfl,
+          Nat.sub_self]
+        rfl
+    · have hold : ¬ (((rsK (mat n (m + 1) P Qb) n as)[i]).val = none ∧ s.found = false) := by
+        rintro ⟨hv, hf⟩
+        rw [rsK_getElem] at hv
+        rw [hfd] at hf
+        simp only [fnd, decide_eq_false_iff_not] at hf
+        by_cases hjk : i / 3 % n < as.length
+        · simp [h0, hjk] at hv
+        · omega
+      rw [uStep_p_old b (by rw [hpos, hp]) hold] at hans hrc' ⊢
+      refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, hrc'⟩, ?_⟩
+      · rw [hfs]
+        by_cases hjk : i / 3 % n < as.length
+        · rw [decide_eq_false (by omega), Bool.or_false, hfd]
+        · have : fnd n as.length i = true := by simp only [fnd, decide_eq_true_eq]; omega
+          rw [hfd, this, Bool.true_or]
+      · rw [rsK_getElem, rsK_getElem] at *
+        simp only at hans
+        simp only [Rec.mk.injEq, true_and]
+        refine ⟨?_, hans⟩
+        rw [hlen']
+        by_cases hjk : i / 3 % n < as.length
+        · rw [if_pos ⟨h0, hjk⟩, if_pos ⟨h0, by omega⟩, List.getD_append _ _ _ _ hjk]
+        · rw [if_neg (by omega), if_neg (by omega)]
+  · have hp := posOf_q h1
+    rw [uStep_q b (by rw [hpos, hp])] at hans hrc' ⊢
+    refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, hrc'⟩, ?_⟩
+    · rw [hfs, if_neg (show ¬ (i % 3 = 0) by omega), if_pos h1, hfd]
+    · rw [rsK_getElem, rsK_getElem] at *
+      simp only at hans
+      simp only [Rec.mk.injEq, true_and]
+      refine ⟨?_, hans⟩
+      rw [if_neg (by omega), if_neg (by omega)]
+  · have hp := posOf_e h2
+    rw [uStep_e b (by rw [hpos, hp])] at hans hrc' ⊢
+    refine ⟨⟨by rw [posOf_succ, hp]; rfl, ?_, hrc'⟩, ?_⟩
+    · rw [hfs, if_neg (show ¬ (i % 3 = 0) by omega), if_neg (show ¬ (i % 3 = 1) by omega), hfd]
+      rw [rsK_getElem]
+      simp only [Option.getD_some]
+      rw [mat_bit hn P Qb (by rw [rsK_length, length_mat] at hi; exact hi)]
+      simp [matBit, h2]
+    · rw [rsK_getElem, rsK_getElem] at *
+      simp only at hans
+      simp only [Rec.mk.injEq, true_and]
+      refine ⟨?_, hans⟩
+      rw [if_neg (by omega), if_neg (by omega)]
+
+/-- **The update pass on a clause matrix** extends the prefix by the answer. -/
+theorem upd_closed (hn : 1 ≤ n) (P Qb : ℕ → ℕ → Bool) (as : List Bool) (b : Bool) :
+    uRun b (rsK (mat n (m + 1) P Qb) n as) = rsK (mat n (m + 1) P Qb) n (as ++ [b]) := by
+  have hs := mealy_spec (uStep b) (rsK (mat n (m + 1) P Qb) n as)
+    (fun i s => s.pos = posOf i ∧ s.found = fnd n as.length i ∧ s.recd = decide (as.length < i))
+    (fun i _ r' => ∀ hi : i < (rsK (mat n (m + 1) P Qb) n (as ++ [b])).length,
+      r' = (rsK (mat n (m + 1) P Qb) n (as ++ [b]))[i])
+    US.init ⟨rfl, (fnd_zero n _).symm, by simp [US.init]⟩
+    (fun i hi s hs => by
+      obtain ⟨h1, h2⟩ := upd_step hn P Qb as b i hi s hs.1 hs.2.1 hs.2.2
+      exact ⟨h1, fun _ => h2⟩)
+  apply List.ext_getElem
+  · rw [uRun_length, rsK_length, rsK_length]
+  · intro i h1 h2
+    exact hs.2 i (by rwa [uRun_length] at h1) h2
+
+/-- The output on a clause matrix after `n` iterations is the prefix itself. -/
+theorem outList_rsK (x : List Bool) (as : List Bool) (h : as.length ≤ x.length) :
+    outList (rsK x n as) as.length = as := by
+  apply List.ext_getElem
+  · simp [outList]
+  · intro i h1 h2
+    simp only [outList, List.getElem_map, List.getElem_range]
+    rw [List.getD_eq_getElem _ _ (by rw [rsK_length]; omega), rsK_getElem]
+    simp [h2]
+
+end Matrix
+
+/-! ## The terminal theorem -/
+
+section Terminal
+
+theorem shows_unique {M : MTM} {c : M.Cfg} {y y' : List Bool} (h : M.Shows c y)
+    (h' : M.Shows c y') : y = y' := by
+  have hlen : y.length = y'.length := by
+    by_contra hne
+    rcases Nat.lt_or_gt_of_ne hne with hlt | hlt
+    · have e2 := h'.1 y.length hlt
+      rw [h.2] at e2
+      exact M.inp_ne_blank _ e2.symm
+    · have e2 := h.1 y'.length hlt
+      rw [h'.2] at e2
+      exact M.inp_ne_blank _ e2.symm
+  apply List.ext_getElem hlen
+  intro i h1 h2
+  have := M.inp_inj ((h.1 i h1).symm.trans (h'.1 i h2))
+  rwa [List.getD_eq_getElem _ _ h1, List.getD_eq_getElem _ _ h2] at this
+
+/-- A machine has at most one output on each input. -/
+theorem outputs_unique {M : MTM} {x y y' : List Bool} {B B' : ℕ} (h : M.Outputs x y B)
+    (h' : M.Outputs x y' B') : y = y' := by
+  obtain ⟨t, -, ht, hs⟩ := h
+  obtain ⟨t', -, ht', hs'⟩ := h'
+  rw [M.firstHalt_unique ht ht'] at hs
+  exact shows_unique hs hs'
+
+theorem outputs_mono {M : MTM} {x y : List Bool} {B B' : ℕ} (h : M.Outputs x y B)
+    (hB : B ≤ B') : M.Outputs x y B' := by
+  obtain ⟨t, ht, h1, h2⟩ := h
+  exact ⟨t, le_trans ht hB, h1, h2⟩
+
+variable (D : MTM)
+
+/-- **Correctness on satisfiable formulas.**  If `D` decides `SAT_dense`, then on every nonempty
+satisfiable input the search machine outputs a satisfying assignment no longer than the input. -/
+theorem searchMTM_correct (hacc : ∀ Q, D.Accepts Q ↔ Q ∈ SAT_dense) (tD : ℕ) (x : List Bool)
+    (hD : ∀ Q : List Bool, Q.length = x.length → ∃ t ≤ tD, D.FirstHalt Q t)
+    (hx : x ∈ SAT_dense) (hne : x ≠ []) :
+    ∃ y, (searchMTM D).Outputs x y (runBound x.length tD) ∧ y.length ≤ x.length ∧
+      chkFrom y x 0 false true = true := by
+  obtain ⟨n, m, P, Qb, hn, rfl⟩ := mem_SAT_dense_structure hx hne
+  have hxl : (mat n (m + 1) P Qb).length = 3 * n * (m + 1) := length_mat _ _ _ _
+  have hnx : n ≤ (mat n (m + 1) P Qb).length := by
+    rw [hxl]
+    have : n ≤ 3 * n := by omega
+    exact le_trans this (Nat.le_mul_of_pos_right _ (by omega))
+  have h1 : 1 ≤ (mat n (m + 1) P Qb).length := by omega
+  let Φ : List Rec → Prop := fun rs =>
+    ∃ as, rs = rsK (mat n (m + 1) P Qb) n as ∧ as.length ≤ n ∧ Ext (mat n (m + 1) P Qb) n as
+  have hΦ0 : Φ (rs0 (mat n (m + 1) P Qb)) :=
+    ⟨[], rs0_eq_rsK _ n, by simp, ext_init hn P Qb hx⟩
+  have hΦ : ∀ rs K, GInv (mat n (m + 1) P Qb) rs K → Φ rs → cont rs = true → ∀ b : Bool,
+      (b = true ↔ D.Accepts (qRun rs).2) → Φ (uRun b rs) := by
+    rintro rs K - ⟨as, rfl, hle, hext⟩ hc b hb
+    obtain ⟨hconv, hq⟩ := query_closed (m := m) hn P Qb as
+    have hlt : as.length < n := by
+      unfold cont at hc
+      rw [hconv, Bool.and_eq_true, decide_eq_true_eq] at hc
+      exact hc.1
+    have hb' : b = true ↔ mat n (m + 1) (qP P Qb as) (qQ P Qb as) ∈ SAT_dense := by
+      rw [← hacc, ← hq]
+      exact hb
+    refine ⟨as ++ [b], upd_closed hn P Qb as b, by simp; omega, ?_⟩
+    exact ext_step hn P Qb as hlt hext b hb'
+  obtain ⟨rsF, KF, hGF, ⟨as, rfl, hle, hext⟩, hcF, hout⟩ :=
+    run_spec D (mat n (m + 1) P Qb) h1 tD hD Φ hΦ hΦ0
+  have hKF : KF = as.length := hGF.K_unique (GInv_rsK _ n as (by omega))
+  have heq : as.length = n := by
+    by_contra hne'
+    have hlt : as.length < n := by omega
+    obtain ⟨hconv, -⟩ := query_closed (m := m) hn P Qb as
+    have hopn := qRun_opn (GInv_rsK (mat n (m + 1) P Qb) n as (by omega))
+    unfold cont at hcF
+    rw [hconv, hopn, rsK_length, Bool.and_eq_false_iff] at hcF
+    rcases hcF with h | h
+    · rw [decide_eq_false_iff_not] at h; exact h hlt
+    · rw [decide_eq_false_iff_not] at h; exact h (by omega)
+  subst hKF
+  refine ⟨as, ?_, by omega, ext_final heq hext⟩
+  rw [outList_rsK _ as (by omega)] at hout
+  exact hout
+
+/-- The polynomial time bound of the search machine, for a decider that runs in time
+`c·max(n,1)ᵏ`. -/
+noncomputable def searchPoly (c k : ℕ) : Polynomial ℕ :=
+  2 * Polynomial.X + 2 +
+    Polynomial.X * (7 * Polynomial.X + 6 * (Polynomial.C c * (Polynomial.X + 1) ^ k) + 10) +
+    (3 * Polynomial.X + 3)
+
+theorem searchPoly_eval (c k N : ℕ) :
+    (searchPoly c k).eval N = runBound N ((Polynomial.C c * (Polynomial.X + 1) ^ k).eval N) := by
+  simp only [searchPoly, runBound, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X,
+    Polynomial.eval_ofNat]
+
+theorem runBound_mono (N : ℕ) {a b : ℕ} (h : a ≤ b) : runBound N a ≤ runBound N b := by
+  unfold runBound
+  have := Nat.mul_le_mul_left N (show 7 * N + 6 * a + 10 ≤ 7 * N + 6 * b + 10 by omega)
+  omega
+
+/-- **Polynomial running time.**  If `D` halts within `c·max(n,1)ᵏ` steps on every input, then the
+search machine halts on every input within `searchPoly c k` steps of the input length and shows
+an output in the `MTM.Shows` convention. -/
+theorem searchMTM_outputs (c k : ℕ)
+    (htime : ∀ Q : List Bool, D.HaltsWithin Q (c * max Q.length 1 ^ k)) (x : List Bool) :
+    ∃ y, (searchMTM D).Outputs x y ((searchPoly c k).eval x.length) := by
+  have hD : ∀ Q : List Bool, Q.length = x.length →
+      ∃ t ≤ c * max x.length 1 ^ k, D.FirstHalt Q t := by
+    intro Q hQ
+    obtain ⟨t, ht, hf⟩ := htime Q
+    exact ⟨t, by rw [← hQ]; exact ht, hf⟩
+  by_cases hx : x = []
+  · subst hx
+    exact ⟨[], outputs_mono (run_nil D) (by simp [searchPoly_eval, runBound])⟩
+  · have h1 : 1 ≤ x.length := by
+      cases x with
+      | nil => exact absurd rfl hx
+      | cons _ _ => simp
+    obtain ⟨rsF, KF, -, -, -, hout⟩ :=
+      run_spec D x h1 _ hD (fun _ => True) (fun _ _ _ _ _ _ _ => trivial) trivial
+    exact ⟨_, outputs_mono hout (by
+      rw [searchPoly_eval]; exact runBound_mono _ (cmax_le_poly c k _))⟩
+
+/-- **Native search-to-decision for SAT.**  If `SAT_dense ∈ P_TM`, then some function computed in
+polynomial time by a native `MTM` (`PartIIUniform.FP`) outputs, on every satisfiable dense CNF
+code, a satisfying assignment no longer than the input.  The machine is `searchMTM D` for the
+decider `D` given by `P_TM_subset_P_Turing`; it calls `D` as a native subroutine. -/
+theorem SAT_search_native (hP : SAT_dense ∈ P_TM) :
+    ∃ f : List Bool → List Bool, PartIIUniform.FP f ∧
+      ∀ x, x ∈ SAT_dense ↔ ((f x).length ≤ x.length ∧ chkFrom (f x) x 0 false true = true) := by
+  obtain ⟨D, c, k, -, -, htime, hacc⟩ := P_TM_subset_P_Turing hP
+  have hD : ∀ x : List Bool, ∀ Q : List Bool, Q.length = x.length →
+      ∃ t ≤ c * max x.length 1 ^ k, D.FirstHalt Q t := by
+    intro x Q hQ
+    obtain ⟨t, ht, hf⟩ := htime Q
+    exact ⟨t, by rw [← hQ]; exact ht, hf⟩
+  choose f hf using searchMTM_outputs D c k htime
+  refine ⟨f, ⟨searchMTM D, searchPoly c k, hf⟩, fun x => ⟨fun hx => ?_, fun h => ⟨f x, h.1, h.2⟩⟩⟩
+  by_cases hne : x = []
+  · subst hne
+    rw [outputs_unique (hf []) (run_nil D)]
+    obtain ⟨w, hw, hchk⟩ := hx
+    have hw0 : w = [] := List.length_eq_zero_iff.1 (by simpa using hw)
+    subst hw0
+    exact ⟨le_rfl, hchk⟩
+  · obtain ⟨y, hy, hlen, hchk⟩ := searchMTM_correct D (fun Q => hacc Q) _ x (hD x) hx hne
+    rw [outputs_unique (hf x) hy]
+    exact ⟨hlen, hchk⟩
+
+end Terminal
 
 end PVNP.SATSearchNative
