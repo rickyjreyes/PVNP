@@ -411,3 +411,10 @@ import PVNP.MTMCompose
 import PVNP.LockedExpanderScope
 -- I-32 in the published stationary-witness semantics (Part I, eqs. (8)-(9), Appendices K-L).
 import PVNP.StationaryWitness
+-- Native subroutine calls on the manuscript machine `MTM` (isolated scratch, query copying,
+-- answer extraction, restoration of the host tape).
+import PVNP.MTMSubroutine
+-- The self-reduction of dense CNF-SAT used by the native search machine.
+import PVNP.SATSelfReduction
+-- Native search-to-decision for dense CNF-SAT on `MTM` (#102).
+import PVNP.SATSearchNative
