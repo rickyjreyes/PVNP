@@ -609,14 +609,50 @@
         {
           "id": "C10.10",
           "status": "analyzed",
-          "statement": "Degenerate dispersion: Strichartz-type transfer",
+          "statement": "Degenerate dispersion: Strichartz-type transfer. The Hessian of omega(xi) = (|xi|^2 - kappa)^2 on R^2 has eigenvalues 4(3|xi|^2 - kappa) and 4(|xi|^2 - kappa): degenerate on |xi|^2 = kappa/3 and |xi|^2 = kappa for kappa > 0, at the origin for kappa = 0, nowhere for kappa < 0; no transfer of Strichartz or bilinear estimates is formalized",
           "lean": []
         },
         {
           "id": "C10.11",
-          "status": "analyzed",
-          "statement": "Search versus decision",
-          "lean": []
+          "status": "refuted",
+          "statement": "Search versus decision as a separate lever: on native machines SAT search in FP is equivalent to SAT_dense in P_TM, so the search reading of I-2 is exactly P_TM != NP_TM",
+          "lean": [
+            "PVNP.SATSearchNative.SAT_search_native",
+            "PVNP.SATDecideNative.SAT_dense_mem_P_TM_of_search",
+            "PVNP.SATDecideNative.P_eq_NP_iff_SAT_search",
+            "PVNP.SATDecideNative.P_ne_NP_iff_no_SAT_search"
+          ]
+        },
+        {
+          "id": "C10.12",
+          "status": "proved",
+          "statement": "Relativization, query model: an oracle relative to which no polynomially bounded deterministic query algorithm decides a language with one-query verifiers, and an oracle relative to which every language accepted by a polynomially bounded nondeterministic query algorithm is decided by one deterministic query (oracle Turing machines are not formalized; C10.1 stays analyzed)",
+          "lean": [
+            "PVNP.Relativization.bgs_separation",
+            "PVNP.Relativization.exists_separating_oracle",
+            "PVNP.Relativization.collapse",
+            "PVNP.Relativization.relativization_barrier"
+          ]
+        },
+        {
+          "id": "C10.13",
+          "status": "proved",
+          "statement": "Natural proofs, conditional form: an exponentially secure keyed family with n^e-size circuits rules out every natural property useful against P/poly, in particular every natural proof of SATLowerBound (security is an explicit premise; C10.2 stays analyzed)",
+          "lean": [
+            "PVNP.NaturalProofs.natural_proofs_barrier",
+            "PVNP.NaturalProofs.not_Ppoly_of_natural",
+            "PVNP.NaturalProofs.no_natural_SAT_proof"
+          ]
+        },
+        {
+          "id": "C10.14",
+          "status": "proved",
+          "statement": "Algebrization, query form: fewer than 2^n queries to a multiquadratic extension cannot decide OR, although Boolean access has one-query certificates (class-level algebrization is not formalized; C10.3 stays analyzed)",
+          "lean": [
+            "PVNP.Algebrization.exists_vanishing_extension",
+            "PVNP.Algebrization.algebraic_query_lower_bound",
+            "PVNP.Algebrization.no_algebraic_OR"
+          ]
         }
       ]
     },
@@ -715,6 +751,65 @@
           "id": "C12.1",
           "status": "open",
           "statement": "Unconditional, noncircular, kernel-checked resolution of P_TM = NP_TM or P_TM != NP_TM",
+          "lean": []
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "Foundations: well-posedness and diagonal bounds (not a P vs NP bar)",
+      "subjective_percent": 50,
+      "obligations": [
+        {
+          "id": "C13.1",
+          "status": "proved",
+          "statement": "Arithmetical normal form: P_TM != NP_TM iff for every code c and exponent k some input x has R(c,k,x) = false, where R decodes a table machine, runs it (|x|+2)^k steps and compares with brute-force SAT_dense membership; the Sigma_2 dual for P_TM = NP_TM; both forms with quantifiers over N",
+          "lean": [
+            "PVNP.WellPosed.SAT_dense_mem_P_TM_iff_exists_forall",
+            "PVNP.WellPosed.P_eq_NP_iff_exists_forall",
+            "PVNP.WellPosed.P_ne_NP_iff_forall_exists",
+            "PVNP.WellPosed.P_ne_NP_iff_forall_exists_nat",
+            "PVNP.WellPosed.P_eq_NP_iff_exists_forall_nat"
+          ]
+        },
+        {
+          "id": "C13.2",
+          "status": "proved",
+          "statement": "Non-degeneracy and frozen definitions: R holds at some arguments and fails at others; P_TM, NP_TM, the single-tape step and output semantics and SAT_dense unfold by rfl to their textbook statements",
+          "lean": [
+            "PVNP.WellPosed.R_nonconstant",
+            "PVNP.WellPosed.P_TM_contract",
+            "PVNP.WellPosed.NP_TM_contract",
+            "PVNP.WellPosed.step_contract",
+            "PVNP.WellPosed.out_contract",
+            "PVNP.WellPosed.SAT_dense_contract"
+          ]
+        },
+        {
+          "id": "C13.3",
+          "status": "proved",
+          "statement": "Unconditional time lower bound for an explicit computable language: no single-tape TM decides the time-bounded diagonal hierDiag within any bound that is eventually at most (n+2)^n; hierDiag is outside P_TM",
+          "lean": [
+            "PVNP.WellPosed.hierDiag_not_decided_within",
+            "PVNP.WellPosed.hierDiag_not_mem_P_TM"
+          ]
+        },
+        {
+          "id": "C13.4",
+          "status": "open",
+          "statement": "Upper half of the time hierarchy: a universal table-machine simulator placing hierDiag in an explicit single-tape time class",
+          "lean": []
+        },
+        {
+          "id": "C13.5",
+          "status": "open",
+          "statement": "Primitive recursiveness of the matrix R in Mathlib's Primrec sense (a formal, rather than meta-level, arithmetical classification)",
+          "lean": []
+        },
+        {
+          "id": "C13.6",
+          "status": "analyzed",
+          "statement": "Classification: the classical question is well posed; independence from a theory, relativized separations, restricted-device separations and proof-technique barriers are distinct from ill-posedness (phase-xxxiii-well-posedness.md)",
           "lean": []
         }
       ]

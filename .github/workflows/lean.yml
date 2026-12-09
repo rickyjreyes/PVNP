@@ -139,8 +139,22 @@ jobs:
       - name: Phase XXIV finite Fourier trajectory convergence
         run: lake build PVNP.TorusGalerkinTrajectory
       - name: Phase XXVI exponential amplification versus Taylor cost
-        run: lake build PVNP.ExpTaylorAmplification PVNP.ExpTaylorBits PVNP.TaylorMajorant PVNP.GalerkinTaylorNorm PVNP.GalerkinTaylorSeries PVNP.TaylorIntegrator PVNP.SpatialModeCount PVNP.AnalyticNorm PVNP.AnalyticPropagation PVNP.AnalyticSimulation PVNP.SweepArith PVNP.SweepMul PVNP.FrozenResonance PVNP.SweepDiv PVNP.DetectorQuadratic PVNP.DualResidual PVNP.DetectorDynamic PVNP.DetectorPDE PVNP.SweepCompose PVNP.SweepLens PVNP.SweepFixMul PVNP.AnalyticAlmostConservation PVNP.SweepComplex PVNP.SweepLoop PVNP.SweepLayout PVNP.SweepSDiv PVNP.SweepGcd PVNP.SweepRat PVNP.SweepAccess PVNP.SweepPoly PVNP.SweepConv PVNP.SweepPi PVNP.SweepReg PVNP.SweepRegLib PVNP.EvalKron PVNP.EvalTaylor PVNP.EvalWords PVNP.EvalLevel PVNP.EvalRec PVNP.EvalSpec PVNP.EvalMode PVNP.EvalOrder PVNP.EvalStep PVNP.EvalInteg PVNP.EvalReadout PVNP.EvalDevice PVNP.EvalBudget PVNP.EvalBounds PVNP.EvalParams PVNP.EvalSetup PVNP.EvalStages PVNP.EvalLoad PVNP.EvalBoot PVNP.EvalProg PVNP.EvalRun PVNP.EvalLink PVNP.EvalMain PVNP.EvalSize PVNP.EvalChoose PVNP.EvalSeparation PVNP.EvalGauge PVNP.PhysicalTMEmbedding PVNP.ControlledSATRealization PVNP.WCCDepthLowerBound PVNP.InterfaceComplexity PVNP.ActivityTradeoff PVNP.DegreeFrontier PVNP.LandscapeAccess PVNP.RecursiveElimination PVNP.ConservationCompatibility PVNP.RelativizationBarrier PVNP.NaturalProofsBarrier PVNP.AlgebrizationBarrier PVNP.LowerBoundFramework PVNP.InterfaceScope PVNP.MTMCompose PVNP.LockedExpanderScope PVNP.StationaryWitness PVNP.MTMSubroutine PVNP.SATSelfReduction PVNP.SATSearchNative PVNP.PublishedWCCDepth PVNP.SATDecideNative PVNP.MultiTape PVNP.InvariantRegression
+        run: lake build PVNP.ExpTaylorAmplification PVNP.ExpTaylorBits PVNP.TaylorMajorant PVNP.GalerkinTaylorNorm PVNP.GalerkinTaylorSeries PVNP.TaylorIntegrator PVNP.SpatialModeCount PVNP.AnalyticNorm PVNP.AnalyticPropagation PVNP.AnalyticSimulation PVNP.SweepArith PVNP.SweepMul PVNP.FrozenResonance PVNP.SweepDiv PVNP.DetectorQuadratic PVNP.DualResidual PVNP.DetectorDynamic PVNP.DetectorPDE PVNP.SweepCompose PVNP.SweepLens PVNP.SweepFixMul PVNP.AnalyticAlmostConservation PVNP.SweepComplex PVNP.SweepLoop PVNP.SweepLayout PVNP.SweepSDiv PVNP.SweepGcd PVNP.SweepRat PVNP.SweepAccess PVNP.SweepPoly PVNP.SweepConv PVNP.SweepPi PVNP.SweepReg PVNP.SweepRegLib PVNP.EvalKron PVNP.EvalTaylor PVNP.EvalWords PVNP.EvalLevel PVNP.EvalRec PVNP.EvalSpec PVNP.EvalMode PVNP.EvalOrder PVNP.EvalStep PVNP.EvalInteg PVNP.EvalReadout PVNP.EvalDevice PVNP.EvalBudget PVNP.EvalBounds PVNP.EvalParams PVNP.EvalSetup PVNP.EvalStages PVNP.EvalLoad PVNP.EvalBoot PVNP.EvalProg PVNP.EvalRun PVNP.EvalLink PVNP.EvalMain PVNP.EvalSize PVNP.EvalChoose PVNP.EvalSeparation PVNP.EvalGauge PVNP.PhysicalTMEmbedding PVNP.ControlledSATRealization PVNP.WCCDepthLowerBound PVNP.InterfaceComplexity PVNP.ActivityTradeoff PVNP.DegreeFrontier PVNP.LandscapeAccess PVNP.RecursiveElimination PVNP.ConservationCompatibility PVNP.RelativizationBarrier PVNP.NaturalProofsBarrier PVNP.AlgebrizationBarrier PVNP.LowerBoundFramework PVNP.InterfaceScope PVNP.MTMCompose PVNP.LockedExpanderScope PVNP.StationaryWitness PVNP.MTMSubroutine PVNP.SATSelfReduction PVNP.SATSearchNative PVNP.PublishedWCCDepth PVNP.SATDecideNative PVNP.MultiTape PVNP.InvariantRegression PVNP.WellPosedness
       - name: Axiom audit of principal theorems (only propext, Classical.choice, Quot.sound allowed)
         run: |
           lake env lean audit/AxiomAudit.lean | tee axiom-audit.txt
           python3 audit/check_axioms.py audit/AxiomAudit.lean axiom-audit.txt
+      - name: Semantic audit of terminal theorems (lean4-trojan-horse inspector, bounded traversal)
+        run: |
+          if ! SEMANTIC_AUDIT_LOG=semantic-events.log lake env lean audit/semantic/SemanticAudit.lean > semantic-stdout.log; then
+            cat semantic-stdout.log
+            exit 1
+          fi
+          cat semantic-stdout.log
+          tail -n 2 semantic-events.log.progress
+          python3 audit/semantic/summarize.py semantic-stdout.log semantic-events.log --json semantic-audit.json
+      - name: Obligation registry and progress bars (Phases XXXI–XXXIII)
+        working-directory: .
+        run: |
+          python3 -m unittest discover -s pvnp/tests -p 'test_phase_xxxi_progress.py'
+          python3 pvnp/phase_xxxi/progress.py --check

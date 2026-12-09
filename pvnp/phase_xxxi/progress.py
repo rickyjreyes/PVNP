@@ -9,7 +9,8 @@ Each bar is discharged / total over the obligations of one category (the registr
 
 The subjective estimates are printed in a separate, labelled column and are not computed from the
 obligations. Only category C12 measures progress toward classical P versus NP; it is 0 while that
-problem is open.
+problem is open. Category C13 (well-posedness and diagonal bounds) is foundational and does not
+measure progress toward P versus NP.
 
 Usage: `python3 pvnp/phase_xxxi/progress.py [--check]`.
 """
@@ -115,8 +116,8 @@ def evaluate(registry, audited, sources, root=ROOT):
             errors.append(f"{cat['id']}: subjective_percent must be an integer in [0, 100]")
         rows.append((cat["id"], cat["title"], discharged, len(cat["obligations"]), pct))
     by_id = {r[0]: r for r in rows}
-    if len(rows) != 12:
-        errors.append(f"expected 12 categories, found {len(rows)}")
+    if len(rows) != 13:
+        errors.append(f"expected 13 categories, found {len(rows)}")
     for guarded in ("C9", "C12"):
         if guarded in by_id and by_id[guarded][2] == 0 and by_id[guarded][4] != 0:
             errors.append(f"{guarded}: nonzero subjective estimate while nothing is discharged")

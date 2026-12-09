@@ -429,3 +429,6 @@ import PVNP.MultiTape
 -- Representation-independent invariant program for the SAT lower bound: soundness of the program,
 -- the exact invariant (circuit complexity) and regression tests of candidate invariants (#102).
 import PVNP.InvariantRegression
+-- Well-posedness of the classical question: Π₂ normal form of `P_TM ≠ NP_TM` with an explicit
+-- matrix, and an unconditional lower bound for the time-bounded diagonal (registry C13).
+import PVNP.WellPosedness

@@ -132,7 +132,9 @@
     {"title": "Residual certificate composition", "decl": "TorusGalerkin.certified_readout", "pr": 97, "statement": "Numeric residual plus nonlinear Fourier tail yields an a posteriori Gronwall detector bound; producing the certificates remains an obligation."},
     {"title": "No uniform H2 cutoff", "decl": "TorusGalerkin.no_uniform_H2_cutoff", "pr": 97, "statement": "For every finite mode set a unit H2 datum has projection error one. This does not rule out other representations or weaker-norm simulation."},
     {"title": "Higher regularity tail", "decl": "TorusGalerkin.higher_regularity_tail", "pr": 97, "statement": "A squared H4 budget B and omitted-mode weight at least K imply squared H2 error at most B/K². Effective propagation of that budget remains open."},
-    {"title": "Sharp controlled escape", "decl": "SATDynamics.readout_requires_sharp_peak", "pr": 97, "statement": "Every successful continuous escape from the false corner crosses energy 32/25. An explicit time-one common-phase path matches that upper bound and reaches energy zero, with zero graph curvature. This is for one fixed instance."}
+    {"title": "Sharp controlled escape", "decl": "SATDynamics.readout_requires_sharp_peak", "pr": 97, "statement": "Every successful continuous escape from the false corner crosses energy 32/25. An explicit time-one common-phase path matches that upper bound and reaches energy zero, with zero graph curvature. This is for one fixed instance."},
+    {"title": "Π₂ normal form of P vs NP", "decl": "WellPosed.P_ne_NP_iff_forall_exists", "pr": 146, "statement": "P_TM ≠ NP_TM iff for every table code c and exponent k some input x has R c k x = false, where R runs the decoded table machine for (|x|+2)^k steps and compares its first answer with brute-force SAT_dense membership. The question is a well-posed arithmetical Π₂ sentence; its truth value is not determined here."},
+    {"title": "Time-bounded diagonal outside P_TM", "decl": "WellPosed.hierDiag_not_mem_P_TM", "pr": 146, "statement": "The explicit computable diagonal hierDiag is not decided by any single-tape machine within a bound eventually at most (n+2)^n, so it is not in P_TM. This is unconditional but is not about SAT: hierDiag is not shown to be in NP_TM, and diagonalization relativizes."}
   ],
   "pending": [],
   "open": [
@@ -156,9 +158,10 @@
     },
     {
       "title": "Classical P_TM ≠ NP_TM",
-      "statement": "Uniform Cook–Levin gives SATLowerBound ↔ P_TM ≠ NP_TM. An unconditional proof of either side remains open.",
+      "statement": "Uniform Cook–Levin gives SATLowerBound ↔ P_TM ≠ NP_TM, and both are equivalent to the explicit arithmetical Π₂ sentence ∀ c k, ∃ x, R c k x = false, so the question is well posed. An unconditional proof of either side remains open.",
       "decls": [
-        "CookLevin.Gen.satLowerBound_iff_P_ne_NP"
+        "CookLevin.Gen.satLowerBound_iff_P_ne_NP",
+        "WellPosed.P_ne_NP_iff_forall_exists"
       ],
       "formal": "Equivalence proved; separation open"
     },

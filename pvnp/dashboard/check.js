@@ -151,8 +151,8 @@ test("conditional annotations", () => {
 
 /* 6. Phase X supporting results: 11 statements, kernel-checked on main, linked, audited. */
 test("Phase X supporting results", () => {
-  assert.equal(d.supporting.length, 35);
-  assert.equal(new Set(d.supporting.map(s => s.decl)).size, 35);
+  assert.equal(d.supporting.length, 37);
+  assert.equal(new Set(d.supporting.map(s => s.decl)).size, 37);
   const sha = d.verification.main.sha;
   for (const s of d.supporting) {
     assert.equal(s.audited, true, s.decl);
@@ -188,6 +188,12 @@ test("open obligations", () => {
   for (const o of d.open) assert.ok(!/%/.test(JSON.stringify(o)), o.title + " has no percentage");
   assert.ok(d.supporting.some(s => s.decl === "CookLevin.Gen.satLowerBound_iff_P_ne_NP"));
   assert.ok(d.open.some(o => /P_TM ≠ NP_TM/.test(o.title)));
+  /* Phase XXXIII: the open classical question links its Π₂ normal form, and the unconditional
+     diagonal bound is a supporting result, not a separation. */
+  const classical = d.open.find(o => o.title === "Classical P_TM ≠ NP_TM");
+  assert.ok(classical.decls.some(x => x.name === "WellPosed.P_ne_NP_iff_forall_exists"));
+  for (const name of ["WellPosed.P_ne_NP_iff_forall_exists", "WellPosed.hierDiag_not_mem_P_TM"])
+    assert.ok(d.supporting.some(s => s.decl === name && s.audited), name);
 });
 
 /* 9. Every Lean name in the inventory resolves, except listed non-declarations. */
