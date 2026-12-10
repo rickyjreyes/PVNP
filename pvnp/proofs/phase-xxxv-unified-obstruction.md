@@ -430,11 +430,14 @@ reports a redundant `conclusion_present_as_premise` beside `empty_or_false_premi
 reduce to `False`. The PVNP traversal adds `conclusion_present_as_premise_unreduced`, which
 compares the premises with the conclusion as written, up to reducible unfolding. It is soft, so it
 reports without failing the audit. The PVNP copy of the inspector is otherwise unchanged. The fix
-belongs upstream: [lean4-trojan-horse PR #12](https://github.com/rickyjreyes/lean4-trojan-horse/pull/12)
-adds the second comparison to `conclusion_present_as_premise` itself, at `.all` transparency, and
-reports it once per theorem. Its fixtures are `assumedNegation`, `assumedNegationAlias` (the
-conclusion is a definition that unfolds to the negated premise) and the control `negationValid`.
-The upstream inspector on main misses both negated fixtures; the patched one catches both.
+belongs upstream: [lean4-trojan-horse PR #12](https://github.com/rickyjreyes/lean4-trojan-horse/pull/12),
+merged as `a091e8a`, adds the second comparison to `conclusion_present_as_premise` itself, at `.all`
+transparency, and reports it once per theorem. Its fixtures are `assumedNegation`,
+`assumedNegationAlias` (the conclusion is a definition that unfolds to the negated premise) and the
+control `negationValid`. The upstream inspector before that merge misses both negated fixtures; the
+patched one catches both. The PVNP copy keeps the soft supplementary rule and has not adopted the
+upstream hard rule: adopting it requires a new full run of the semantic audit, which this phase
+did not make.
 
 **Second scanner defect: tautologies.** The inspector tests a theorem's conclusion for a literal
 `True` only. Three fixtures state tautologies and passed it: `P ↔ P`, `SAT_dense = SAT_dense` and
@@ -533,5 +536,8 @@ contracts. Hosted CI runs the whole audit at the exact head of the pull request.
 * Adversarial suite (`check_adversarial.py`): passes. 8 caught by scanner rules, 4 more by
   contracts, 2 by nothing; controls 1 true negative, 2 soft false positives, 0 hard false
   positives; 0 inconclusive.
-* Upstream (`lean4-trojan-horse`, PR #12 merged with its main): the fixtures, the contract-mismatch
-  check, the K3 witness and 55 unit tests pass.
+* Upstream (`lean4-trojan-horse` PR #12, merged as `a091e8a`, whose tree equals its head `767e13c`):
+  locally at that head the fixtures and 69 unit tests pass, and the contract and taxonomy
+  benchmarks, which use synthetic fixtures only, report 2 + 2 and 10 + 10 correct verdicts with no
+  false positive or false negative; the hosted workflows (fixtures, tests, benchmarks, contract and
+  source witness, census) passed at `767e13c`.
