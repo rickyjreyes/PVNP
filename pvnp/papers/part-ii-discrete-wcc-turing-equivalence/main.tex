@@ -2096,4 +2096,11 @@ then separately study any model-relative physical resource lower bounds.
 \end{enumerate}
 
 
+\section*{November 2026 research update: explicit charged machines}
+\addcontentsline{toc}{section}{November 2026 research update}
+The original two-phase machine's canonical window and input-code writers are verified polynomial-time transducers, not assumed encoders (II-10). The November implementation extends explicit single-tape computation to binary addition, subtraction, comparison, shift-and-add multiplication, restoring division, signed fixed-point arithmetic, complex products, Euclidean normalization and rational addition and multiplication. First-arrival composition, track-lens transport and data-dependent loops preserve charged transition counts.
+Uniform indexed word access and Horner evaluation avoid treating memory access or polynomial evaluation as free. Kronecker substitution realizes finite two-dimensional Fourier convolution by integer multiplication, including complex coefficients. Euler's arctangent identity gives a certified finite-bit approximation of $\pi$. Exponential Taylor partial sums have polynomial bit-size bounds; the exponential sensitivity of a linearized mode alone is not an exponential computation lower bound.
+These constructions support the restricted continuum evaluator: bootstrap, parameter setup, loading, factorial-scaled Taylor recurrence, rounded evolution and detector comparison form a single charged program. The rational coefficient scaling avoids computing $\pi$ or the algebra constant at runtime in this evaluator. The separate general algebra-constant approximation obligation C6.3 remains open.
+\par\noindent Formal references: \texttt{TwoPhasePolynomialWriter.originalWindowCode\_fp}, \texttt{TwoPhasePolynomialWriter.originalInputCode\_fp}, \texttt{SweepArith.poly\_tm}, \texttt{SweepArith.cconv2\_tm}, \texttt{SweepArith.pi\_tm\_prec}, and \texttt{Ev.restricted\_evaluator}. The restricted physical class is not identified with the discrete WCC class.
+
 \end{document}
