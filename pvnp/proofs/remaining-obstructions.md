@@ -1,4 +1,4 @@
-# Remaining obstructions and obligations (updated December 10, 2026; Phases VI, VIII, IX, XXXIII and XXXIV integrated)
+# Remaining obstructions and obligations (updated December 10, 2026; Phases VI, VIII, IX, XXXIII, XXXIV and XXXV integrated)
 
 Each item gives the precise missing statement, what has already been proved around it, and why it
 is not closed. None of these items is assumed by any kernel-checked PVNP theorem. Each appears
@@ -234,6 +234,33 @@ implication is `CrossingSAT.SATLowerBound` (`SAT_dense ∉ P_TM`), which would g
   constant-class I-32, and `SAT_dense ∉ P/poly` for the non-uniform I-32. A proof must not
   relativize, must not algebrize, and must separate `SAT_dense` from every polynomial-time
   language, `PARITY` included. See [Phase XXXIV](phase-xxxiv-final-obligations.md).
+
+## Phase XXXV: unified dimensional and representation obstruction (10 December 2026)
+
+- **Why the obstructions recur.** Every lower bound proposed in Phases I–XXXIV is a property of a
+  representation. In a sound representation it either fails to separate, because the
+  representation misses a polynomial-time language, or it is equivalent to `P_TM ≠ NP_TM`
+  (`ResourceTransfer.Rep.confinement_dichotomy`). Lower bounds transfer to Turing machines
+  exactly when the representation is complete (`Rep.transfer_to_TM_iff`).
+- **No weaker invariant.** A property invariant under polynomial-time re-encoding that separates
+  `SAT_dense` from one nontrivial polynomial-time language exists iff `P_TM ≠ NP_TM`
+  (`RepresentationInvariance.separating_invariant_iff`). The invariant sought in registry C9.3
+  exists iff `P_TM ≠ NP_TM` (`ResourceTransfer.four_properties_iff`), and so does a superpolynomial
+  bound on the optimal cost over an admissible family (`optimal_lowerBound_iff`). The I-2 and I-32 measures
+  are not invariant (`orderExcess_not_invariant`, `cubeExcess_not_invariant`).
+- **I-32 has no geometric content under mesh semantics.** The separator measure of a
+  cell-constant field is at most `2(⌊L/h⌋+1)L` (`GeometricConfinement.sep_le_mesh_real`). With
+  polynomial box side and inverse spacing, I-32 holds exactly when no device of the class decides
+  the language (`meshGrowth_iff`, `meshGrowthReal_iff`).
+- **Locality.** No local code in a fixed dimension has a linear energy barrier
+  (`LocalityBarrier.grid_barrier`); the non-local complete code has a quadratic one
+  (`complete_barrier`).
+- **Space and time.** One cell, one bit, radius 0 and lattice time 0 decide every language of
+  `P_TM` (`ResourceTransfer.mem_P_TM_iff_oneBit`); stationary and dynamic decision coincide
+  (`P_stat_eq_P_TM`); the polynomial class does not depend on the dimension
+  (`dimension_invariance`).
+- **The exact remaining gap is unchanged:** `SAT_dense ∉ P_TM`, equivalently
+  `∀ c k, ∃ x, R c k x = false`. See [Phase XXXV](phase-xxxv-unified-obstruction.md).
 
 ## Not claimed
 

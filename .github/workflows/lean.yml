@@ -134,12 +134,19 @@ jobs:
           grep -Fq '#print axioms PVNP.SATDynamics.no_corner_preparation_decides' audit/AxiomAudit.lean
           grep -Fq '#print axioms PVNP.NonconstructibleFamily.wavefield_separation_iff' audit/AxiomAudit.lean
           grep -Fq '#print axioms PVNP.ContinuumPrecision.precision_suffices' audit/AxiomAudit.lean
+          grep -Fq '#print axioms PVNP.ObstructionGraph.obstruction_graph' audit/AxiomAudit.lean
+          grep -Fq '#print axioms PVNP.RepresentationInvariance.separating_invariant_iff' audit/AxiomAudit.lean
+          grep -Fq '#print axioms PVNP.GeometricConfinement.meshGrowth_iff' audit/AxiomAudit.lean
+          grep -Fq '#print axioms PVNP.LocalityBarrier.grid_barrier' audit/AxiomAudit.lean
+          grep -Fq '#print axioms PVNP.ResourceTransfer.mem_P_TM_iff_oneBit' audit/AxiomAudit.lean
+          grep -Fq '#print axioms PVNP.ResourceTransfer.four_properties_iff' audit/AxiomAudit.lean
+          grep -Fq '#print axioms PVNP.ResourceTransfer.optimal_lowerBound_iff' audit/AxiomAudit.lean
       - name: Phase XXIII forced barrier and Fourier certificate modules
         run: lake build PVNP.SATForcedBarrier PVNP.SATForcedEscape PVNP.TorusGalerkinCertificate
       - name: Phase XXIV finite Fourier trajectory convergence
         run: lake build PVNP.TorusGalerkinTrajectory
       - name: Phase XXVI exponential amplification versus Taylor cost
-        run: lake build PVNP.ExpTaylorAmplification PVNP.ExpTaylorBits PVNP.TaylorMajorant PVNP.GalerkinTaylorNorm PVNP.GalerkinTaylorSeries PVNP.TaylorIntegrator PVNP.SpatialModeCount PVNP.AnalyticNorm PVNP.AnalyticPropagation PVNP.AnalyticSimulation PVNP.SweepArith PVNP.SweepMul PVNP.FrozenResonance PVNP.SweepDiv PVNP.DetectorQuadratic PVNP.DualResidual PVNP.DetectorDynamic PVNP.DetectorPDE PVNP.SweepCompose PVNP.SweepLens PVNP.SweepFixMul PVNP.AnalyticAlmostConservation PVNP.SweepComplex PVNP.SweepLoop PVNP.SweepLayout PVNP.SweepSDiv PVNP.SweepGcd PVNP.SweepRat PVNP.SweepAccess PVNP.SweepPoly PVNP.SweepConv PVNP.SweepPi PVNP.SweepReg PVNP.SweepRegLib PVNP.EvalKron PVNP.EvalTaylor PVNP.EvalWords PVNP.EvalLevel PVNP.EvalRec PVNP.EvalSpec PVNP.EvalMode PVNP.EvalOrder PVNP.EvalStep PVNP.EvalInteg PVNP.EvalReadout PVNP.EvalDevice PVNP.EvalBudget PVNP.EvalBounds PVNP.EvalParams PVNP.EvalSetup PVNP.EvalStages PVNP.EvalLoad PVNP.EvalBoot PVNP.EvalProg PVNP.EvalRun PVNP.EvalLink PVNP.EvalMain PVNP.EvalSize PVNP.EvalChoose PVNP.EvalSeparation PVNP.EvalGauge PVNP.PhysicalTMEmbedding PVNP.ControlledSATRealization PVNP.WCCDepthLowerBound PVNP.InterfaceComplexity PVNP.ActivityTradeoff PVNP.DegreeFrontier PVNP.LandscapeAccess PVNP.RecursiveElimination PVNP.ConservationCompatibility PVNP.RelativizationBarrier PVNP.NaturalProofsBarrier PVNP.AlgebrizationBarrier PVNP.LowerBoundFramework PVNP.InterfaceScope PVNP.MTMCompose PVNP.LockedExpanderScope PVNP.StationaryWitness PVNP.MTMSubroutine PVNP.SATSelfReduction PVNP.SATSearchNative PVNP.PublishedWCCDepth PVNP.SATDecideNative PVNP.MultiTape PVNP.InvariantRegression PVNP.WellPosedness PVNP.InterferenceOrder PVNP.CubeInterface PVNP.ObligationCore
+        run: lake build PVNP.ExpTaylorAmplification PVNP.ExpTaylorBits PVNP.TaylorMajorant PVNP.GalerkinTaylorNorm PVNP.GalerkinTaylorSeries PVNP.TaylorIntegrator PVNP.SpatialModeCount PVNP.AnalyticNorm PVNP.AnalyticPropagation PVNP.AnalyticSimulation PVNP.SweepArith PVNP.SweepMul PVNP.FrozenResonance PVNP.SweepDiv PVNP.DetectorQuadratic PVNP.DualResidual PVNP.DetectorDynamic PVNP.DetectorPDE PVNP.SweepCompose PVNP.SweepLens PVNP.SweepFixMul PVNP.AnalyticAlmostConservation PVNP.SweepComplex PVNP.SweepLoop PVNP.SweepLayout PVNP.SweepSDiv PVNP.SweepGcd PVNP.SweepRat PVNP.SweepAccess PVNP.SweepPoly PVNP.SweepConv PVNP.SweepPi PVNP.SweepReg PVNP.SweepRegLib PVNP.EvalKron PVNP.EvalTaylor PVNP.EvalWords PVNP.EvalLevel PVNP.EvalRec PVNP.EvalSpec PVNP.EvalMode PVNP.EvalOrder PVNP.EvalStep PVNP.EvalInteg PVNP.EvalReadout PVNP.EvalDevice PVNP.EvalBudget PVNP.EvalBounds PVNP.EvalParams PVNP.EvalSetup PVNP.EvalStages PVNP.EvalLoad PVNP.EvalBoot PVNP.EvalProg PVNP.EvalRun PVNP.EvalLink PVNP.EvalMain PVNP.EvalSize PVNP.EvalChoose PVNP.EvalSeparation PVNP.EvalGauge PVNP.PhysicalTMEmbedding PVNP.ControlledSATRealization PVNP.WCCDepthLowerBound PVNP.InterfaceComplexity PVNP.ActivityTradeoff PVNP.DegreeFrontier PVNP.LandscapeAccess PVNP.RecursiveElimination PVNP.ConservationCompatibility PVNP.RelativizationBarrier PVNP.NaturalProofsBarrier PVNP.AlgebrizationBarrier PVNP.LowerBoundFramework PVNP.InterfaceScope PVNP.MTMCompose PVNP.LockedExpanderScope PVNP.StationaryWitness PVNP.MTMSubroutine PVNP.SATSelfReduction PVNP.SATSearchNative PVNP.PublishedWCCDepth PVNP.SATDecideNative PVNP.MultiTape PVNP.InvariantRegression PVNP.WellPosedness PVNP.InterferenceOrder PVNP.CubeInterface PVNP.ObligationCore PVNP.LocalityBarrier PVNP.RepresentationInvariance PVNP.GeometricConfinement PVNP.ResourceTransfer PVNP.ObstructionGraph
       - name: Axiom audit of principal theorems (only propext, Classical.choice, Quot.sound allowed)
         run: |
           lake env lean audit/AxiomAudit.lean | tee axiom-audit.txt
@@ -153,7 +160,9 @@ jobs:
           cat semantic-stdout.log
           tail -n 2 semantic-events.log.progress
           python3 audit/semantic/summarize.py semantic-stdout.log semantic-events.log --json semantic-audit.json
-      - name: Obligation registry and progress bars (Phases XXXI–XXXIV)
+      - name: Adversarial scanner regression (circular, vacuous and weakened fixtures that compile)
+        run: python3 audit/semantic/check_adversarial.py --json adversarial.json
+      - name: Obligation registry and progress bars (Phases XXXI–XXXV)
         working-directory: .
         run: |
           python3 -m unittest discover -s pvnp/tests -p 'test_phase_xxxi_progress.py'

@@ -441,3 +441,8 @@ import PVNP.InterferenceOrder
 import PVNP.CubeInterface
 -- The exact relationship of I-2, I-16 and I-32 to `P_TM ≠ NP_TM`.
 import PVNP.ObligationCore
+import PVNP.LocalityBarrier
+import PVNP.RepresentationInvariance
+import PVNP.GeometricConfinement
+import PVNP.ResourceTransfer
+import PVNP.ObstructionGraph

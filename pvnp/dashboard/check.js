@@ -151,8 +151,8 @@ test("conditional annotations", () => {
 
 /* 6. Phase X supporting results: 11 statements, kernel-checked on main, linked, audited. */
 test("Phase X supporting results", () => {
-  assert.equal(d.supporting.length, 40);
-  assert.equal(new Set(d.supporting.map(s => s.decl)).size, 40);
+  assert.equal(d.supporting.length, 46);
+  assert.equal(new Set(d.supporting.map(s => s.decl)).size, 46);
   const sha = d.verification.main.sha;
   for (const s of d.supporting) {
     assert.equal(s.audited, true, s.decl);
@@ -201,6 +201,13 @@ test("open obligations", () => {
     "CubeInterface.bigInterface_not_useful"])
     assert.ok(d.supporting.some(s => s.decl === name && s.audited), name);
   for (const id of ["I-2", "I-16", "I-32"]) assert.equal(claim(id).status, "Open", id);
+  /* Phase XXXV: the unified obstruction results are supporting results; the classical question
+     links the invariance–separation theorem, and I-2, I-16, I-32 stay Open. */
+  assert.ok(classical.decls.some(x => x.name === "RepresentationInvariance.separating_invariant_iff"));
+  for (const name of ["RepresentationInvariance.separating_invariant_iff", "ResourceTransfer.four_properties_iff",
+    "GeometricConfinement.meshGrowth_iff", "LocalityBarrier.grid_barrier", "ResourceTransfer.mem_P_TM_iff_oneBit",
+    "ObstructionGraph.obstruction_graph"])
+    assert.ok(d.supporting.some(s => s.decl === name && s.audited), name);
 });
 
 /* 9. Every Lean name in the inventory resolves, except listed non-declarations. */

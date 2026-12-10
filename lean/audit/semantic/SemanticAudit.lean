@@ -347,6 +347,79 @@ fails the run on any mismatch. -/
         ∀ p : Polynomial ℕ, ∀ N : ℕ, ∃ n, N ≤ n ∧ p.eval n < T n) ↔
       ∀ (c : List Bool) (k : ℕ), ∃ x : List Bool, PVNP.WellPosed.R c k x = false)
 
+
+/-! ### Phase XXXV contracts (unified dimensional and representation obstruction)
+Each statement below is written with the new definitions unfolded (`Invariant`, `PEquiv`,
+`ManyOne`, `Nontrivial`, `OneBitDecider`, `CellConst`, `sep`, `Rep.Poly`, `Rep.LowerBound`,
+`IsCodeword`, `energy`, `completeCode`), so a change to any of them is detected. -/
+
+#trojan_contract PVNP.RepresentationInvariance.separating_invariant_iff :
+  (∃ Φ : Set (List Bool) → Prop,
+      (∀ L K : Set (List Bool),
+        ((∃ f : List Bool → List Bool, PVNP.PartIIUniform.FP f ∧ ∀ x, x ∈ L ↔ f x ∈ K) ∧
+          (∃ f : List Bool → List Bool, PVNP.PartIIUniform.FP f ∧ ∀ x, x ∈ K ↔ f x ∈ L)) →
+        (Φ L ↔ Φ K)) ∧
+      Φ PVNP.Discrete.SATV.SAT_dense ∧
+      ∃ L₀ ∈ PVNP.Discrete.P_TM, ((∃ y, y ∈ L₀) ∧ ∃ y, y ∉ L₀) ∧ ¬ Φ L₀) ↔
+    PVNP.Discrete.P_TM ≠ PVNP.Discrete.NP_TM
+
+#trojan_contract PVNP.ResourceTransfer.mem_P_TM_iff_oneBit :
+  ∀ L : Set (List Bool), L ∈ PVNP.Discrete.P_TM ↔
+    ∃ W : PVNP.PartIIUniform.UWCC, W.d = 1 ∧ W.r = 0 ∧ W.w = 1 ∧ (∀ n, W.Λ n = {0}) ∧
+      ∀ x : List Bool, ∃ b, W.dec x.length (W.cfg x 0) = some b ∧ (b = true ↔ x ∈ L)
+
+#trojan_contract PVNP.GeometricConfinement.sep_le_mesh_real :
+  ∀ {h : ℝ}, 0 < h → ∀ (L : ℝ) {ψ : ℝ × ℝ → ℂ},
+    (∀ i j : ℤ,
+      ∀ p ∈ Set.Ioo ((i : ℝ) * h) (((i : ℝ) + 1) * h) ×ˢ Set.Ioo ((j : ℝ) * h) (((j : ℝ) + 1) * h),
+      ∀ q ∈ Set.Ioo ((i : ℝ) * h) (((i : ℝ) + 1) * h) ×ˢ Set.Ioo ((j : ℝ) * h) (((j : ℝ) + 1) * h),
+        (0 < (ψ p).re ↔ 0 < (ψ q).re)) →
+    MeasureTheory.Measure.hausdorffMeasure 1
+        (PVNP.SeparatorFrozen.toE '' (frontier {x | 0 < (ψ x).re} ∩ Set.Ico 0 L ×ˢ Set.Ico 0 L)) ≤
+      ENNReal.ofReal (2 * ((⌊L / h⌋₊ : ℝ) + 1) * L)
+
+universe u in
+#trojan_contract PVNP.ResourceTransfer.Rep.confinement_dichotomy :
+  ∀ (R : PVNP.ResourceTransfer.Rep.{u}),
+    {L | ∃ D, R.Decides D L ∧ ∃ p : Polynomial ℕ, ∀ n, R.cost D n ≤ p.eval n} ⊆
+        PVNP.Discrete.P_TM →
+      ({L | ∃ D, R.Decides D L ∧ ∃ p : Polynomial ℕ, ∀ n, R.cost D n ≤ p.eval n} =
+            PVNP.Discrete.P_TM ∧
+          ((∀ D, R.Decides D PVNP.Discrete.SATV.SAT_dense →
+              ∀ p : Polynomial ℕ, ∃ n, p.eval n < R.cost D n) ↔
+            PVNP.Discrete.P_TM ≠ PVNP.Discrete.NP_TM)) ∨
+        ∃ L₀ ∈ PVNP.Discrete.P_TM,
+          ∀ D, R.Decides D L₀ → ∀ p : Polynomial ℕ, ∃ n, p.eval n < R.cost D n
+
+-- The universe of `grid_barrier` is `u_3`: the module's section variables `{V ι : Type*}` take
+-- `u_1` and `u_2`. The contract must use the declaration's own universe name, because
+-- `#trojan_contract` compares the stored type, whose universe parameters are named.
+universe u_3 in
+#trojan_contract PVNP.LocalityBarrier.grid_barrier :
+  ∀ {D L : ℕ} {ι : Type u_3} [Fintype ι]
+    (S : PVNP.LocalityBarrier.CheckSystem (Fin (D + 1) → Fin L) ι) (r q : ℕ),
+    (∀ c, ∀ u ∈ S.supp c, ∀ v ∈ S.supp c, (v 0 : ℕ) ≤ (u 0 : ℕ) + r) →
+    (∀ v, (Finset.univ.filter fun c => v ∈ S.supp c).card ≤ q) →
+    ∀ {a b : (Fin (D + 1) → Fin L) → Bool},
+      (∀ c, S.check c a = true) → (∀ c, S.check c b = true) →
+      ∃ (m : ℕ) (x : ℕ → (Fin (D + 1) → Fin L) → Bool), x 0 = a ∧ x m = b ∧
+        (∀ k < m, ∃ v, ∀ u, u ≠ v → x k u = x (k + 1) u) ∧
+        ∀ k, (Finset.univ.filter fun c => S.check c (x k) = false).card ≤ (r + 1) * L ^ D * q
+
+#trojan_contract PVNP.ResourceTransfer.four_properties_iff :
+  (∃ R : PVNP.ResourceTransfer.Rep.{1},
+      PVNP.Discrete.P_TM ⊆
+          {L | ∃ D, R.Decides D L ∧ ∃ p : Polynomial ℕ, ∀ n, R.cost D n ≤ p.eval n} ∧
+        ∀ D, R.Decides D PVNP.Discrete.SATV.SAT_dense →
+          ∀ p : Polynomial ℕ, ∃ n, p.eval n < R.cost D n) ↔
+    PVNP.Discrete.P_TM ≠ PVNP.Discrete.NP_TM
+
+#trojan_contract PVNP.LocalityBarrier.complete_barrier :
+  ∀ (n m : ℕ) (x : ℕ → Fin n → Bool), x 0 = (fun _ => false) → x m = (fun _ => true) →
+    (∀ k < m, ∃ v, ∀ u, u ≠ v → x k u = x (k + 1) u) →
+    ∃ k ≤ m, n / 2 * (n - n / 2) ≤
+      (Finset.univ.filter fun p : Fin n × Fin n => (x k p.1 == x k p.2) = false).card
+
 /-! ## Bounded traversal
 
 The inspector's own command `#trojan_audit` is unsuitable for a 50-root bundle on this library
@@ -372,10 +445,18 @@ hard rules; `inspectExpr`; `inspectPredicate`).  Three things differ:
   `value` (`inspectExpr`, and `inspectPredicate` for definitions), each with a fresh budget of
   `nodeBudget` thousand heartbeats; the Meta state is restored after each phase, and a phase's
   events are buffered and written only if the phase completes;
-* a phase that exhausts its budget is retried once under `retryBudget` (a `retried` event), and a
-  phase that fails both attempts is recorded as an `analysis_error` event naming the phase; the
-  traversal continues.  `summarize.py` counts these per root (unknown is not zero) and fails if
-  the `premises` phase is unknown for a `PVNP` theorem. -/
+* a phase that exhausts its budget is retried once under `retryBudget` (a `retried` event); a
+  `value` phase that fails again gets a third attempt under `finalBudget` (Phase XXXV); a phase
+  that fails every attempt is recorded as an `analysis_error` event naming the phase, followed by
+  a `structural` event for a non-normalizing lambda check (`structuralLambdas`), which is weaker
+  and does not make the phase known; the traversal continues.  `summarize.py` counts these per
+  root (unknown is not zero) and fails if the `premises` phase is unknown for a `PVNP` theorem.
+
+Two supplementary rules (Phase XXXV) run alongside the inspector's checks.
+`inspectCircularUnreduced` compares each premise with the conclusion as written, which catches a
+circular premise behind a negated conclusion (soft: `conclusion_present_as_premise_unreduced`).
+`inspectRootStatements` runs once, on the listed terminal statements only, and reports a statement
+of the form `a ↔ a`, `a = a`, `a ∨ ¬ a` or `¬ a ∨ a` (hard: `tautological_root_conclusion`). -/
 
 namespace PVNPSemantic
 
@@ -386,6 +467,12 @@ def nodeBudget : Nat := 20000
 
 /-- A phase that exhausts `nodeBudget` is retried once under this budget. -/
 def retryBudget : Nat := 200000
+
+/-- A `value` phase that fails under `retryBudget` gets a third attempt under this budget (Phase
+XXXV). The value phase normalizes proof bodies at `.all` transparency. In Phase XXXIV, 19 value
+phases failed both attempts; in a probe under this budget 10 of them complete, in 10–115 s, and
+the other 9 fail after 88–124 s each. -/
+def finalBudget : Nat := 2000000
 
 /-- Run `x` under a fresh budget of `budget` thousand heartbeats, restoring the Meta state.  Its
 output is buffered and written to the current standard output only on success, so a failed
@@ -407,16 +494,125 @@ def attempt (budget : Nat) (x : MetaM Unit) : MetaM (Option Nat) := do
     out.write (← buffer.get).data
   pure r
 
-/-- One phase of the inspector's per-declaration analysis: an attempt under `nodeBudget` and, if
-it fails, one under `retryBudget`.  Returns whether the retry was needed and, if both attempts
-fail, their total elapsed milliseconds. -/
-def phase (x : MetaM Unit) : MetaM (Bool × Option Nat) := do
+/-- One phase of the inspector's per-declaration analysis: an attempt under `nodeBudget`; if it
+fails, one under `retryBudget`; and, when `final` holds and that fails too, one under
+`finalBudget`.  Returns the budget of the last attempt when a retry was needed and, if every
+attempt fails, their total elapsed milliseconds. -/
+def phase (x : MetaM Unit) (final : Bool := false) : MetaM (Option Nat × Option Nat) := do
   match ← attempt nodeBudget x with
-  | none => pure (false, none)
+  | none => pure (none, none)
   | some ms =>
     match ← attempt retryBudget x with
-    | none => pure (true, none)
-    | some ms' => pure (true, some (ms + ms'))
+    | none => pure (some retryBudget, none)
+    | some ms' =>
+      if final then
+        match ← attempt finalBudget x with
+        | none => pure (some finalBudget, none)
+        | some ms'' => pure (some finalBudget, some (ms + ms' + ms''))
+      else pure (some retryBudget, some (ms + ms'))
+
+/-- Structural fallback for a phase that fails every attempt (Phase XXXV): the inspector's
+lambda rule without normalization. It walks the expression and reports a lambda whose body is
+literally `True`/`Bool.true` or `False`/`Bool.false`, as `constant_true_lambda_structural` or
+`constant_false_lambda_structural`. It is weaker than `inspectExpr`, which also normalizes, so
+the phase stays unknown; the fallback records only what a non-normalizing check sees. -/
+def structuralLambdas (n : Name) (location : String) (expr : Expr) : MetaM Unit := do
+  let mut stack := #[expr]
+  let mut seen : Std.HashSet Expr := {}
+  let mut direct := false
+  let mut negative := false
+  while !stack.isEmpty do
+    let e := stack.back!
+    stack := stack.pop
+    if seen.contains e then continue
+    seen := seen.insert e
+    match e with
+    | .lam _ d b _ =>
+      if let some tag := truthKind b then
+        if tag == "constant_true" then direct := true else negative := true
+      stack := (stack.push d).push b
+    | .forallE _ d b _ => stack := (stack.push d).push b
+    | .app f a => stack := (stack.push f).push a
+    | .letE _ t v b _ => stack := ((stack.push t).push v).push b
+    | .mdata _ b => stack := stack.push b
+    | .proj _ _ b => stack := stack.push b
+    | _ => pure ()
+  if direct then finding n "constant_true_lambda_structural" location
+  if negative then finding n "constant_false_lambda_structural" location
+
+/-- Supplementary rule (PVNP, Phase XXXV). The inspector's `conclusion_present_as_premise` compares
+the premises with the conclusion left by `forallTelescopeReducing`, which also splits a negated
+conclusion: for `(h : P ≠ Q) : P ≠ Q` it binds `P = Q` and leaves `False`, so the circular premise
+is never compared with `P ≠ Q`, and a circular `P_TM ≠ NP_TM` is missed (adversarial fixture 3).
+This rule compares each premise with the conclusion as written, up to reducible unfolding. It is
+reported as `conclusion_present_as_premise_unreduced` and is not a hard rule of `summarize.py`. -/
+def inspectCircularUnreduced (n : Name) (ci : ConstantInfo) : MetaM Unit := do
+  forallTelescope ci.type fun xs result => do
+    for x in xs do
+      let ty ← inferType x
+      if (← isProp ty) && (← withReducible <| isDefEq ty result) then
+        finding n "conclusion_present_as_premise_unreduced" "type"
+
+/-- The proposition that `d` negates, if `d` is `¬ x`, `a ≠ b`, `a ∉ s` or `x → False`. Only
+reducible definitions are unfolded (`Ne` is reducible; `Not` is matched by name). -/
+def negated? (d : Expr) : MetaM (Option Expr) := do
+  let d ← withReducible <| whnf d
+  if d.isAppOfArity ``Not 1 then return some (d.getArg! 0)
+  match d with
+  | .forallE _ x b _ => return if !b.hasLooseBVars && b.isConstOf ``False then some x else none
+  | _ => return none
+
+/-- Supplementary rule (PVNP, Phase XXXV). The kind of tautology a statement is, if it is one of
+the schemata `a ↔ a`, `a = a`, `a ∨ ¬ a` or `¬ a ∨ a` after its premises. The two sides are
+compared syntactically, not up to definitional equality: `isDefEq` evaluates numerals even at
+reducible transparency and would report `2 + 2 = 4` as `a = a` (the control `valid_control`).
+Only the negation is unfolded, so `≠` and `∉` count as negations. The premises are telescoped
+without reduction, so a negated conclusion is not split. -/
+def tautologyKind (p : Expr) : MetaM (Option String) :=
+  forallTelescope p fun _ c => do
+    let c ← instantiateMVars c
+    let args := c.getAppArgs
+    if c.isAppOfArity ``Iff 2 && args[0]!.consumeMData == args[1]!.consumeMData then
+      return some "iff_self"
+    if c.isAppOfArity ``Eq 3 && args[1]!.consumeMData == args[2]!.consumeMData then
+      return some "eq_self"
+    if c.isAppOfArity ``Or 2 then
+      if let some x ← negated? args[1]! then
+        if x.consumeMData == args[0]!.consumeMData then return some "excluded_middle"
+      if let some x ← negated? args[0]! then
+        if x.consumeMData == args[1]!.consumeMData then return some "excluded_middle"
+    return none
+
+/-- Supplementary rule (PVNP, Phase XXXV). Checks the statement of every entry `⟨p, proof⟩` of a
+root list such as `auditRoots`, and reports `tautological_root_conclusion` on the entry whose
+statement is a tautology in the sense of `tautologyKind`. A long list literal elaborates to nested
+`have` chunks, so the entries are collected by a walk over the whole value, not by following
+`List.cons`. The rule applies to the listed terminal statements only. Dependencies are not checked,
+because library lemmas such as `Iff.refl`, `rfl` and `em` legitimately have these forms. The
+finding is named after the proof constant, or after the list and the entry index when the proof is
+not a constant. Emits `root_statements` with the number of entries checked. -/
+def inspectRootStatements (root : Name) (ci : ConstantInfo) : MetaM Unit := do
+  let some v := ci.value? | return
+  let mut stack := #[v]
+  let mut i := 0
+  while !stack.isEmpty do
+    let e := stack.back!
+    stack := stack.pop
+    if e.isAppOfArity ``PSigma.mk 4 && !e.hasLooseBVars then
+      let name := match (e.getArg! 3).getAppFn with
+        | .const c _ => c
+        | _ => root ++ Name.mkSimple s!"entry{i}"
+      if let some k ← tautologyKind (e.getArg! 2) then
+        finding name "tautological_root_conclusion" s!"root_statement:{k}"
+      i := i + 1
+    else
+      match e with
+      | .app f a => stack := (stack.push a).push f
+      | .letE _ _ w b _ => stack := (stack.push b).push w
+      | .mdata _ b => stack := stack.push b
+      | _ => pure ()
+  emit [("event", toJson "root_statements"), ("root", toJson root.toString),
+    ("checked", toJson i)]
 
 /-- The traversal; events go to the current standard output, which the caller redirects. -/
 def traverse (root : Name) (log progress : IO.FS.Handle) : MetaM Unit := do
@@ -425,7 +621,8 @@ def traverse (root : Name) (log progress : IO.FS.Handle) : MetaM Unit := do
   let statement ← ppExpr rootInfo.type
   emit [("event", toJson "start"), ("root", toJson root.toString),
     ("statement", toJson (toString statement)), ("node_budget", toJson nodeBudget),
-    ("retry_budget", toJson retryBudget)]
+    ("retry_budget", toJson retryBudget), ("final_budget", toJson finalBudget)]
+  inspectRootStatements root rootInfo
   let t0 ← IO.monoMsNow
   let mut queue := #[root]
   let mut seen : Std.HashSet Name := ({} : Std.HashSet Name).insert root
@@ -458,7 +655,10 @@ def traverse (root : Name) (log progress : IO.FS.Handle) : MetaM Unit := do
       if ci.isUnsafe then finding n "unsafe_dependency" "declaration"
       if ci.isPartial then finding n "partial_dependency" "declaration"
       let phases : List (String × MetaM Unit) :=
-        [("premises", if kind ci == "theorem" then inspectTheorem n ci else pure ()),
+        [("premises", if kind ci == "theorem" then do
+            inspectTheorem n ci
+            inspectCircularUnreduced n ci
+          else pure ()),
          ("type", inspectExpr n "type" ci.type),
          ("value", match value with
            | some v => do
@@ -466,16 +666,22 @@ def traverse (root : Name) (log progress : IO.FS.Handle) : MetaM Unit := do
              if kind ci == "definition" || kind ci == "opaque" then inspectPredicate n ci v
            | none => pure ())]
       for (label, x) in phases do
-        let (retried, failed) ← phase x
-        if retried then retries := retries + 1
+        let (retried, failed) ← phase x (final := label == "value")
+        if retried.isSome then retries := retries + 1
         if let some ms := failed then
           failures := failures + 1
           emit [("event", toJson "analysis_error"), ("declaration", toJson n.toString),
             ("phase", toJson label), ("elapsed_ms", toJson ms)]
           progress.putStrLn s!"unknown: {n} [{label}] after {ms} ms"
-        else if retried then
+          let structural ← match label, value with
+            | "value", some v => attempt nodeBudget (structuralLambdas n "value_structural" v)
+            | "type", _ => attempt nodeBudget (structuralLambdas n "type_structural" ci.type)
+            | _, _ => pure (some 0)
+          emit [("event", toJson "structural"), ("declaration", toJson n.toString),
+            ("phase", toJson label), ("complete", toJson structural.isNone)]
+        else if let some b := retried then
           emit [("event", toJson "retried"), ("declaration", toJson n.toString),
-            ("phase", toJson label)]
+            ("phase", toJson label), ("budget", toJson b)]
     log.flush
     if i % 2000 == 0 then
       progress.putStrLn (s!"progress: {i} of {queue.size} queued, " ++
@@ -572,7 +778,30 @@ def auditRoots : List (PSigma fun p : Prop => p) := [
   -- I-2, I-16, I-32: exact relationship (Phase XXXIV)
   ⟨_, @PVNP.ObligationCore.obligations_core⟩,
   ⟨_, @PVNP.NonconstructibleFamily.npFamily_iff_wccDepth⟩,
-  ⟨_, @PVNP.ExpanderInterface.expanderGrowth_SAT_iff⟩
+  ⟨_, @PVNP.ExpanderInterface.expanderGrowth_SAT_iff⟩,
+  -- Phase XXXV: unified dimensional and representation obstruction
+  ⟨_, @PVNP.LocalityBarrier.barrier_path.{0, 0}⟩,
+  ⟨_, @PVNP.LocalityBarrier.grid_barrier.{0}⟩,
+  ⟨_, @PVNP.LocalityBarrier.complete_barrier⟩,
+  ⟨_, @PVNP.LocalityBarrier.completeCode_witness⟩,
+  ⟨_, @PVNP.RepresentationInvariance.mem_P_TM_iff_FP_decide⟩,
+  ⟨_, @PVNP.RepresentationInvariance.manyOne_of_mem_P_TM⟩,
+  ⟨_, @PVNP.RepresentationInvariance.separating_invariant_iff⟩,
+  ⟨_, @PVNP.RepresentationInvariance.cubeExcess_not_invariant⟩,
+  ⟨_, @PVNP.RepresentationInvariance.orderExcess_not_invariant⟩,
+  ⟨_, @PVNP.GeometricConfinement.sep_le_mesh_real⟩,
+  ⟨_, @PVNP.GeometricConfinement.meshGrowth_iff.{0}⟩,
+  ⟨_, @PVNP.GeometricConfinement.meshGrowthReal_iff.{0}⟩,
+  ⟨_, @PVNP.GeometricConfinement.expanderGrowth_const_iff_vacuity⟩,
+  ⟨_, @PVNP.GeometricConfinement.mesh_class_decides_PARITY⟩,
+  ⟨_, @PVNP.ResourceTransfer.Rep.confinement_dichotomy.{0}⟩,
+  ⟨_, @PVNP.ResourceTransfer.tmRep_poly⟩,
+  ⟨_, @PVNP.ResourceTransfer.rdevRep_lowerBound⟩,
+  ⟨_, @PVNP.ResourceTransfer.mem_P_TM_iff_oneBit⟩,
+  ⟨_, @PVNP.ResourceTransfer.P_stat_eq_P_TM⟩,
+  ⟨_, @PVNP.ResourceTransfer.four_properties_iff⟩,
+  ⟨_, @PVNP.ResourceTransfer.optimal_lowerBound_iff.{0, 0}⟩,
+  ⟨_, @PVNP.ObstructionGraph.obstruction_graph⟩
   ]
 
 #trojan_audit_bounded auditRoots
