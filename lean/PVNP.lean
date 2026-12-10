@@ -432,3 +432,12 @@ import PVNP.InvariantRegression
 -- Well-posedness of the classical question: Π₂ normal form of `P_TM ≠ NP_TM` with an explicit
 -- matrix, and an unconditional lower bound for the time-bounded diagonal (registry C13).
 import PVNP.WellPosedness
+-- I-2 mechanism: no clause-superposition readout of bounded interaction order decides
+-- satisfiability (Tseitin chains, phase orthogonality); exact degree and round bounds.
+import PVNP.InterferenceOrder
+-- I-2 and I-32 invariants against the natural-proofs criteria: PARITY ∈ P_TM maximises both,
+-- the cube separator property is large but not useful, and the cube reading of I-32 holds for
+-- SAT_dense without separating.
+import PVNP.CubeInterface
+-- The exact relationship of I-2, I-16 and I-32 to `P_TM ≠ NP_TM`.
+import PVNP.ObligationCore

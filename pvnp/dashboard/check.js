@@ -151,8 +151,8 @@ test("conditional annotations", () => {
 
 /* 6. Phase X supporting results: 11 statements, kernel-checked on main, linked, audited. */
 test("Phase X supporting results", () => {
-  assert.equal(d.supporting.length, 37);
-  assert.equal(new Set(d.supporting.map(s => s.decl)).size, 37);
+  assert.equal(d.supporting.length, 40);
+  assert.equal(new Set(d.supporting.map(s => s.decl)).size, 40);
   const sha = d.verification.main.sha;
   for (const s of d.supporting) {
     assert.equal(s.audited, true, s.decl);
@@ -194,6 +194,13 @@ test("open obligations", () => {
   assert.ok(classical.decls.some(x => x.name === "WellPosed.P_ne_NP_iff_forall_exists"));
   for (const name of ["WellPosed.P_ne_NP_iff_forall_exists", "WellPosed.hierDiag_not_mem_P_TM"])
     assert.ok(d.supporting.some(s => s.decl === name && s.audited), name);
+  /* Phase XXXIV: the classical question links the exact relationship of I-2, I-16 and I-32; the
+     mechanism and invariant refutations are supporting results, and I-2, I-16, I-32 stay Open. */
+  assert.ok(classical.decls.some(x => x.name === "ObligationCore.obligations_core"));
+  for (const name of ["ObligationCore.obligations_core", "InterferenceOrder.WaveDevice.not_decides",
+    "CubeInterface.bigInterface_not_useful"])
+    assert.ok(d.supporting.some(s => s.decl === name && s.audited), name);
+  for (const id of ["I-2", "I-16", "I-32"]) assert.equal(claim(id).status, "Open", id);
 });
 
 /* 9. Every Lean name in the inventory resolves, except listed non-declarations. */

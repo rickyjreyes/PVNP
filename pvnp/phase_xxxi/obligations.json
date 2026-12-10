@@ -653,6 +653,34 @@
             "PVNP.Algebrization.algebraic_query_lower_bound",
             "PVNP.Algebrization.no_algebraic_OR"
           ]
+        },
+        {
+          "id": "C10.15",
+          "status": "refuted",
+          "statement": "Bounded interaction order (I-2 interference mechanism): no coherent clause-superposition device with a polynomial readout decides satisfiability; a readout of degree below m misclassifies a Tseitin chain formula over m+1 variables, degree m suffices, r rounds of degree-q updates need q^r deg P >= m, and the SAT_dense slice at length 6(m+1)^2 has threshold degree at least m. PARITY in P_TM has maximal threshold degree, so the order property is not useful against P/poly and implies no time lower bound",
+          "lean": [
+            "PVNP.InterferenceOrder.sum_sgn_mul_eq_zero",
+            "PVNP.InterferenceOrder.chain_no_threshold",
+            "PVNP.InterferenceOrder.WaveDevice.not_decides",
+            "PVNP.InterferenceOrder.chainDevice_decides",
+            "PVNP.InterferenceOrder.NonlinearDevice.fails",
+            "PVNP.InterferenceOrder.SAT_dense_no_threshold",
+            "PVNP.CubeInterface.PARITY_mem_P_TM",
+            "PVNP.CubeInterface.orderAtLeast_not_useful",
+            "PVNP.CubeInterface.order_lower_bound_in_P"
+          ]
+        },
+        {
+          "id": "C10.16",
+          "status": "refuted",
+          "statement": "Cube separator measure (decider-independent reading of I-32): the property B->(f) >= 2^n holds for at least half of all functions on n >= 2 bits and contains every slice of PARITY in P_TM, so it is not useful against P/poly (unconditional; constructivity not formalized). The cube reading of I-32 holds for SAT_dense with c0 = 1/2, gamma = 1/3, and for PARITY, so it does not separate",
+          "lean": [
+            "PVNP.CubeInterface.directed_add_twist",
+            "PVNP.CubeInterface.bigInterface_large",
+            "PVNP.CubeInterface.bigInterface_not_useful",
+            "PVNP.CubeInterface.cubeGrowth_SAT_dense",
+            "PVNP.CubeInterface.cubeGrowth_not_separating"
+          ]
         }
       ]
     },
@@ -811,6 +839,14 @@
           "status": "analyzed",
           "statement": "Classification: the classical question is well posed; independence from a theory, relativized separations, restricted-device separations and proof-technique barriers are distinct from ill-posedness (phase-xxxiii-well-posedness.md)",
           "lean": []
+        },
+        {
+          "id": "C13.7",
+          "status": "proved",
+          "statement": "Exact relationship of the three remaining core obligations: I-2 (NP-verified family reading) <-> I-16 (conj:wcc_depth for SAT_dense) <-> I-32 (charged constant class) <-> P_TM != NP_TM <-> forall c k, exists x, R c k x = false; I-32 (non-uniform) <-> SAT_dense not in Ppoly, which implies I-16. No obligation is discharged",
+          "lean": [
+            "PVNP.ObligationCore.obligations_core"
+          ]
         }
       ]
     }

@@ -41,6 +41,8 @@ The universal lower-bound claim, physical curvature-to-discrete resource equival
 
 The classical question itself is well posed: it is equivalent to an explicit arithmetical Π₂ sentence ([well-posedness and the exact remaining gap](pvnp/proofs/phase-xxxiii-well-posedness.md)).
 
+The three remaining core obligations of Part I, I-2, I-16 and I-32, are each equivalent to `P_TM ≠ NP_TM` in their formal readings (I-32 in its non-uniform reading is the stronger `SAT_dense ∉ P/poly`). The interference mechanism and the two hardness invariants proposed for them are refuted as lower-bound tools ([I-2, I-16 and I-32: exact statements and new theorems](pvnp/proofs/phase-xxxiv-final-obligations.md)).
+
 ## Lean verification
 
 [Lean overview](lean/README.md) · [Part I](lean/PVNP/PartI.lean) · [Part II](lean/PVNP/PartII.lean) · [Part III](lean/PVNP/PartIII.lean) · [Scope ledger](lean/formalization.yaml).

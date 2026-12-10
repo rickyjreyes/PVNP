@@ -3706,3 +3706,39 @@ Every listed declaration must depend only on `propext`, `Classical.choice`, `Quo
 #print axioms PVNP.Algebrization.exists_vanishing_extension
 #print axioms PVNP.Algebrization.algebraic_query_lower_bound
 #print axioms PVNP.Algebrization.no_algebraic_OR
+-- I-2: interaction order of clause-superposition readouts (InterferenceOrder)
+#print axioms PVNP.InterferenceOrder.OrderLE.mul
+#print axioms PVNP.InterferenceOrder.OrderLE.comp
+#print axioms PVNP.InterferenceOrder.OrderLE.eval_mvPolynomial
+#print axioms PVNP.InterferenceOrder.sgn_flip
+#print axioms PVNP.InterferenceOrder.sum_sgn_mul_eq_zero
+#print axioms PVNP.InterferenceOrder.not_weak_sign_rep
+#print axioms PVNP.InterferenceOrder.not_threshold
+#print axioms PVNP.InterferenceOrder.evalFormula_chain
+#print axioms PVNP.InterferenceOrder.sat_chain_iff_sgn
+#print axioms PVNP.InterferenceOrder.chain_no_threshold
+#print axioms PVNP.InterferenceOrder.WaveDevice.readout_order
+#print axioms PVNP.InterferenceOrder.WaveDevice.fails
+#print axioms PVNP.InterferenceOrder.WaveDevice.not_decides
+#print axioms PVNP.InterferenceOrder.WaveDevice.quadratic_fails
+#print axioms PVNP.InterferenceOrder.chainDevice_decides
+#print axioms PVNP.InterferenceOrder.NonlinearDevice.readout_order
+#print axioms PVNP.InterferenceOrder.NonlinearDevice.fails
+#print axioms PVNP.InterferenceOrder.SAT_dense_no_threshold
+-- I-2 and I-32 invariants against the natural-proofs criteria (CubeInterface)
+#print axioms PVNP.CubeInterface.PARITY_mem_P_TM
+#print axioms PVNP.CubeInterface.PARITY_mem_Ppoly
+#print axioms PVNP.CubeInterface.sgn_eq_par
+#print axioms PVNP.CubeInterface.PARITY_no_threshold
+#print axioms PVNP.CubeInterface.orderAtLeast_not_useful
+#print axioms PVNP.CubeInterface.order_lower_bound_in_P
+#print axioms PVNP.CubeInterface.PARITY_interface
+#print axioms PVNP.CubeInterface.directed_add_twist
+#print axioms PVNP.CubeInterface.bigInterface_large
+#print axioms PVNP.CubeInterface.bigInterface_not_useful
+#print axioms PVNP.CubeInterface.SAT_dense_directional
+#print axioms PVNP.CubeInterface.cubeGrowth_SAT_dense
+#print axioms PVNP.CubeInterface.cubeGrowth_PARITY
+#print axioms PVNP.CubeInterface.cubeGrowth_not_separating
+-- I-2, I-16, I-32: exact relationship to P_TM ≠ NP_TM (ObligationCore)
+#print axioms PVNP.ObligationCore.obligations_core
