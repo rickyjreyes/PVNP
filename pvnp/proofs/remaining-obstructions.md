@@ -1,4 +1,4 @@
-# Remaining obstructions and obligations (updated December 9, 2026; Phases VI, VIII, IX and XXXIII integrated)
+# Remaining obstructions and obligations (updated December 10, 2026; Phases VI, VIII, IX, XXXIII and XXXIV integrated)
 
 Each item gives the precise missing statement, what has already been proved around it, and why it
 is not closed. None of these items is assumed by any kernel-checked PVNP theorem. Each appears
@@ -211,6 +211,29 @@ implication is `CrossingSAT.SATLowerBound` (`SAT_dense ∉ P_TM`), which would g
 - **Open in this phase:** C13.4, the upper half of the time hierarchy (a universal simulator
   that places `hierDiag` in an explicit time class), and C13.5, `Primrec` membership of `R`.
   See [Phase XXXIII](phase-xxxiii-well-posedness.md).
+
+## Phase XXXIV: I-2, I-16 and I-32 (10 December 2026)
+
+- **Exact relationship.** `ObligationCore.obligations_core` proves that I-2 (NP-verified
+  families), I-16 (`conj:wcc_depth` for `SAT_dense`) and I-32 (charged constant class) are each
+  equivalent to `P_TM ≠ NP_TM` and to the Π₂ sentence `∀ c k, ∃ x, R c k x = false`. The
+  non-uniform I-32 is `SAT_dense ∉ P/poly`, which implies I-16. I-16 is the weakest of the three.
+  Whether I-16 implies the non-uniform I-32 is the open question whether `P ≠ NP` implies
+  `NP ⊄ P/poly`.
+- **The I-2 mechanism is refuted, sharply.** No coherent clause-superposition device with a
+  polynomial readout decides satisfiability (`InterferenceOrder.WaveDevice.not_decides`). Readout
+  degree `m` is necessary (`WaveDevice.fails`) and sufficient (`chainDevice_decides`) on Tseitin
+  chain formulas over `m + 1` variables. Nonlinear rounds need `q^r · deg P ≥ m`
+  (`NonlinearDevice.fails`).
+- **Both proposed hardness invariants are not useful.** `PARITY ∈ P_TM`
+  (`CubeInterface.PARITY_mem_P_TM`) has maximal interaction order and maximal separator measure.
+  So neither property is useful against `P/poly`, unconditionally (`orderAtLeast_not_useful`,
+  `bigInterface_not_useful`). The cube reading of I-32 holds for `SAT_dense` and does not
+  separate (`cubeGrowth_SAT_dense`, `cubeGrowth_not_separating`).
+- **The exact remaining gap is unchanged:** `SAT_dense ∉ P_TM` for I-2, I-16 and the
+  constant-class I-32, and `SAT_dense ∉ P/poly` for the non-uniform I-32. A proof must not
+  relativize, must not algebrize, and must separate `SAT_dense` from every polynomial-time
+  language, `PARITY` included. See [Phase XXXIV](phase-xxxiv-final-obligations.md).
 
 ## Not claimed
 

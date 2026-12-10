@@ -58,7 +58,10 @@ class PhaseXXXIProgressTest(unittest.TestCase):
                      "PVNP.DetectorQuadratic.detector_band_quadratic",
                      "PVNP.DetectorQuadratic.device_detector_quadratic",
                      "PVNP.WellPosed.P_ne_NP_iff_forall_exists",
-                     "PVNP.WellPosed.hierDiag_not_mem_P_TM"):
+                     "PVNP.WellPosed.hierDiag_not_mem_P_TM",
+                     "PVNP.InterferenceOrder.WaveDevice.not_decides",
+                     "PVNP.CubeInterface.bigInterface_not_useful",
+                     "PVNP.ObligationCore.obligations_core"):
             self.assertIn(name, self.audited)
             self.assertTrue(pg.is_declared(name, self.sources))
 

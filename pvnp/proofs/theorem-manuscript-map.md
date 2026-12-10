@@ -113,6 +113,19 @@ All Lean names are relative to `lean/PVNP/`. "Audit" means the name is listed in
 | Time-bounded diagonal: no single-tape machine decides `hierDiag` within any bound eventually `≤ (n+2)^n` | `WellPosed.hierDiag_not_decided_within`, `hierDiag_not_mem_P_TM` | none | single-tape TM | **PROVED** | unconditional; not about SAT; relativizes; the upper half (C13.4) is open |
 | `hierDiag ∈ NP_TM → P_TM ≠ NP_TM` | `WellPosed.P_ne_NP_of_hierDiag_mem_NP_TM` | `hierDiag ∈ NP_TM` | single-tape TM | **COND** | the premise is open and would itself imply the separation |
 
+## I-2, I-16 and I-32: relationship, mechanism and invariants (Phase XXXIV)
+
+| Statement | Lean declaration | Lean assumptions | Model | Status | Notes |
+|---|---|---|---|---|---|
+| I-2 (NP-verified families) ↔ I-16 ↔ I-32 (charged constant class) ↔ `P_TM ≠ NP_TM` ↔ `∀ c k, ∃ x, R c k x = false`; I-32 (non-uniform) ↔ `SAT_dense ∉ P/poly`, which implies I-16 | `ObligationCore.obligations_core` | none | single-tape TM, discrete WCC, frozen constant devices | **PROVED** | proves no obligation; I-16 is the weakest of the three |
+| Coherent clause superposition with a polynomial readout of degree `< m` misclassifies a Tseitin chain formula over `m+1` variables; no such device decides satisfiability | `InterferenceOrder.WaveDevice.fails`, `WaveDevice.not_decides`, `WaveDevice.quadratic_fails` | none | arbitrary clause fields in `ℂ^M`, arbitrary linear evolution, real polynomial readout | **PROVED** | refutes the I-2 mechanism, not I-2 |
+| Readout degree `m` decides every chain formula over `m+1` variables | `InterferenceOrder.chainDevice_decides` | none | same | **PROVED** | the degree bound is exact |
+| `r` rounds of degree-`q` updates and a degree-`d` readout fail once `q^r d < m` | `InterferenceOrder.NonlinearDevice.fails` | none | polynomial-update dynamics | **PROVED** | one Euler step of the frozen equation has `q = 5` |
+| The slice of `SAT_dense` at length `6(m+1)²` has threshold degree `≥ m` | `InterferenceOrder.SAT_dense_no_threshold` | none | bit-level language | **PROVED** | Minsky–Papert phenomenon through Tseitin chains |
+| `PARITY ∈ P_TM` has maximal threshold degree and maximal separator measure `n 2ⁿ`; neither property is useful against `P/poly` | `CubeInterface.PARITY_mem_P_TM`, `order_lower_bound_in_P`, `orderAtLeast_not_useful`, `PARITY_interface`, `bigInterface_large`, `bigInterface_not_useful` | none | single-tape TM; Boolean cube | **PROVED** | unconditional; constructivity not formalized |
+| Parity duality `B→(f) + B→(f ⊕ PARITY) = n 2ⁿ` | `CubeInterface.directed_add_twist` | none | Boolean cube | **PROVED** | total influence `I(f ⊕ χ) = n − I(f)` |
+| Cube reading of I-32 holds for `SAT_dense` (`c₀ = 1/2`, `γ = 1/3`) and for `PARITY` | `CubeInterface.cubeGrowth_SAT_dense`, `cubeGrowth_PARITY`, `cubeGrowth_not_separating` | none | Boolean cube | **PROVED** | does not separate `P_TM` from `NP_TM` |
+
 ## Not claimed anywhere
 
 Classical `P ≠ NP`, a physical `P ≠ NP`, any universal SAT lower bound, and any

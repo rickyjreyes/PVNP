@@ -243,9 +243,113 @@ fails the run on any mismatch. -/
 
 #trojan_contract PVNP.Discrete.P_TM_subset_NP_TM : PVNP.Discrete.P_TM ⊆ PVNP.Discrete.NP_TM
 
+/-! ### I-2, I-16, I-32 (Phase XXXIV) -/
+
+#trojan_contract PVNP.InterferenceOrder.sat_chain_iff_sgn :
+  ∀ (m : ℕ) (x : Fin m → Bool),
+    (∃ a : ℕ → Bool, PVNP.PartI.evalFormula a (PVNP.InterferenceOrder.chain m x) = true) ↔
+      (∏ i : Fin m, if x i then (-1 : ℝ) else 1) = 1
+
+#trojan_contract PVNP.InterferenceOrder.chain_no_threshold :
+  ∀ {m k : ℕ}, k < m → ∀ {R : PVNP.PartI.Formula → ℝ},
+    (∃ L : List (Finset (Fin m) × ((Fin m → Bool) → ℝ)),
+      (∀ p ∈ L, p.1.card ≤ k ∧
+        ∀ x y : Fin m → Bool, (∀ i ∈ p.1, x i = y i) → p.2 x = p.2 y) ∧
+      ∀ x : Fin m → Bool, R (PVNP.InterferenceOrder.chain m x) = (L.map fun p => p.2 x).sum) →
+    ∀ θ : ℝ, ∃ x : Fin m → Bool,
+      ¬ ((∃ a : ℕ → Bool, PVNP.PartI.evalFormula a (PVNP.InterferenceOrder.chain m x) = true) ↔
+        θ < R (PVNP.InterferenceOrder.chain m x))
+
+#trojan_contract PVNP.InterferenceOrder.WaveDevice.not_decides :
+  ∀ D : PVNP.InterferenceOrder.WaveDevice,
+    ¬ ∀ F : PVNP.PartI.Formula,
+      ((∃ a : ℕ → Bool, PVNP.PartI.evalFormula a F = true) ↔
+        D.θ < MvPolynomial.eval
+          (Sum.elim
+            (fun j => (D.U.mulVec
+              (fun i => ∑ p ∈ Finset.range F.length, D.prep p (F.getD p []) i) j).re)
+            (fun j => (D.U.mulVec
+              (fun i => ∑ p ∈ Finset.range F.length, D.prep p (F.getD p []) i) j).im))
+          D.P)
+
+#trojan_contract PVNP.InterferenceOrder.SAT_dense_no_threshold :
+  ∀ (m : ℕ) {k : ℕ}, k < m → ∀ {g : (Fin (6 * (m + 1) ^ 2) → Bool) → ℝ},
+    (∃ L : List (Finset (Fin (6 * (m + 1) ^ 2)) × ((Fin (6 * (m + 1) ^ 2) → Bool) → ℝ)),
+      (∀ p ∈ L, p.1.card ≤ k ∧
+        ∀ x y : Fin (6 * (m + 1) ^ 2) → Bool, (∀ i ∈ p.1, x i = y i) → p.2 x = p.2 y) ∧
+      ∀ x, g x = (L.map fun p => p.2 x).sum) →
+    ∀ θ : ℝ, ¬ ∀ z : Fin (6 * (m + 1) ^ 2) → Bool,
+      (List.ofFn z ∈ PVNP.Discrete.SATV.SAT_dense ↔ θ < g z)
+
+#trojan_contract PVNP.CubeInterface.sgn_eq_par :
+  ∀ {n : ℕ} (x : Fin n → Bool),
+    (∏ i : Fin n, if x i then (-1 : ℝ) else 1) =
+      if PVNP.CubeInterface.par (List.ofFn x) then -1 else 1
+
+#trojan_contract PVNP.CubeInterface.PARITY_mem_P_TM :
+  {x : List Bool | PVNP.CubeInterface.par x = true} ∈ PVNP.Discrete.P_TM
+
+#trojan_contract PVNP.CubeInterface.order_lower_bound_in_P :
+  ∃ L ∈ PVNP.Discrete.P_TM, ∀ (n k : ℕ), k < n → ∀ g : (Fin n → Bool) → ℝ,
+    (∃ Ls : List (Finset (Fin n) × ((Fin n → Bool) → ℝ)),
+      (∀ p ∈ Ls, p.1.card ≤ k ∧
+        ∀ x y : Fin n → Bool, (∀ i ∈ p.1, x i = y i) → p.2 x = p.2 y) ∧
+      ∀ x, g x = (Ls.map fun p => p.2 x).sum) →
+    ∀ θ : ℝ, ¬ ∀ z : Fin n → Bool, (List.ofFn z ∈ L ↔ θ < g z)
+
+#trojan_contract PVNP.CubeInterface.bigInterface_not_useful :
+  ¬ ∀ e : ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ f : (Fin n → Bool) → Bool,
+    2 ^ n ≤ (∑ i : Fin n, (Finset.univ.filter fun x : Fin n → Bool =>
+      f x ≠ f (Function.update x i (!x i))).card) →
+    ¬ ∃ (α : Type) (C : PVNP.Circuits.Circuit α),
+      C.size ≤ n ^ e ∧ ∀ x, C.eval (PVNP.NaturalProofs.toIn x) = f x
+
+#trojan_contract PVNP.CubeInterface.bigInterface_large :
+  ∀ n : ℕ, 2 ≤ n →
+    2 ^ (2 ^ n) ≤ 2 ^ (1 * n) * PVNP.NaturalProofs.count PVNP.CubeInterface.BigInterface n
+
+#trojan_contract PVNP.CubeInterface.cubeGrowth_SAT_dense :
+  ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ γ : ℝ, 0 < γ ∧ ∀ N : ℕ, ∃ n ≥ N,
+    c₀ * (2 : ℝ) ^ (γ * n) ≤
+      (((∑ i : Fin n, (Finset.univ.filter fun x : Fin n → Bool =>
+        PVNP.NaturalProofs.slice PVNP.Discrete.SATV.SAT_dense n x ≠
+          PVNP.NaturalProofs.slice PVNP.Discrete.SATV.SAT_dense n
+            (Function.update x i (!x i))).card) : ℕ) : ℝ)
+
+#trojan_contract PVNP.CubeInterface.cubeGrowth_not_separating :
+  ∃ L ∈ PVNP.Discrete.P_TM, ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ γ : ℝ, 0 < γ ∧ ∀ N : ℕ, ∃ n ≥ N,
+    c₀ * (2 : ℝ) ^ (γ * n) ≤
+      (((∑ i : Fin n, (Finset.univ.filter fun x : Fin n → Bool =>
+        PVNP.NaturalProofs.slice L n x ≠
+          PVNP.NaturalProofs.slice L n (Function.update x i (!x i))).card) : ℕ) : ℝ)
+
+#trojan_contract PVNP.ObligationCore.obligations_core :
+  ∀ κ β γ : ℝ,
+    ((PVNP.NonconstructibleFamily.npFamilyModel.NPst \
+        PVNP.NonconstructibleFamily.npFamilyModel.Pst).Nonempty ↔
+      ∀ (A : PVNP.Discrete.WCC) (T : ℕ → ℕ), A.Decides PVNP.Discrete.SATV.SAT_dense T →
+        ∀ p : Polynomial ℕ, ∀ N : ℕ, ∃ n, N ≤ n ∧ p.eval n < T n) ∧
+    ((∀ (A : PVNP.Discrete.WCC) (T : ℕ → ℕ), A.Decides PVNP.Discrete.SATV.SAT_dense T →
+        ∀ p : Polynomial ℕ, ∀ N : ℕ, ∃ n, N ≤ n ∧ p.eval n < T n) ↔
+      PVNP.Discrete.P_TM ≠ PVNP.Discrete.NP_TM) ∧
+    (PVNP.ExpanderInterface.ExpanderGrowth (PVNP.ExpanderInterface.ConstDecides κ β γ)
+        (fun _ _ => 1) (PVNP.ExpanderInterface.constTraj κ β γ) PVNP.Discrete.SATV.SAT_dense ↔
+      ∀ (A : PVNP.Discrete.WCC) (T : ℕ → ℕ), A.Decides PVNP.Discrete.SATV.SAT_dense T →
+        ∀ p : Polynomial ℕ, ∀ N : ℕ, ∃ n, N ≤ n ∧ p.eval n < T n) ∧
+    (PVNP.ExpanderInterface.ExpanderGrowth (PVNP.LockedExpanderScope.NUConstDecides κ β γ)
+        (fun _ _ => 1) (PVNP.ExpanderInterface.constTraj κ β γ) PVNP.Discrete.SATV.SAT_dense ↔
+      PVNP.Discrete.SATV.SAT_dense ∉ PVNP.Circuits.Ppoly) ∧
+    (PVNP.ExpanderInterface.ExpanderGrowth (PVNP.LockedExpanderScope.NUConstDecides κ β γ)
+        (fun _ _ => 1) (PVNP.ExpanderInterface.constTraj κ β γ) PVNP.Discrete.SATV.SAT_dense →
+      ∀ (A : PVNP.Discrete.WCC) (T : ℕ → ℕ), A.Decides PVNP.Discrete.SATV.SAT_dense T →
+        ∀ p : Polynomial ℕ, ∀ N : ℕ, ∃ n, N ≤ n ∧ p.eval n < T n) ∧
+    ((∀ (A : PVNP.Discrete.WCC) (T : ℕ → ℕ), A.Decides PVNP.Discrete.SATV.SAT_dense T →
+        ∀ p : Polynomial ℕ, ∀ N : ℕ, ∃ n, N ≤ n ∧ p.eval n < T n) ↔
+      ∀ (c : List Bool) (k : ℕ), ∃ x : List Bool, PVNP.WellPosed.R c k x = false)
+
 /-! ## Bounded traversal
 
-The inspector's own command `#trojan_audit` is unsuitable for a 29-root bundle on this library
+The inspector's own command `#trojan_audit` is unsuitable for a 50-root bundle on this library
 for two reasons, neither of which concerns its checks.
 
 * *Output.*  It prints every event with `IO.println`.  The elaborator captures a command's
@@ -405,7 +509,7 @@ end PVNPSemantic
 /-! ## Terminal roots
 
 `auditRoots` references every terminal root, so the traversal covers the union of their
-transitive closures once (one traversal per root would re-walk the shared Mathlib closure 29
+transitive closures once (one traversal per root would re-walk the shared Mathlib closure 50
 times).  The node events record every type, value and metadata dependency, and `summarize.py`
 recomputes the closure of each root from them and attributes every finding to the roots that
 reach it. -/
@@ -444,7 +548,31 @@ def auditRoots : List (PSigma fun p : Prop => p) := [
   -- Barrier cores
   ⟨_, @PVNP.Relativization.relativization_barrier⟩,
   ⟨_, @PVNP.NaturalProofs.no_natural_SAT_proof⟩,
-  ⟨_, @PVNP.Algebrization.no_algebraic_OR⟩
+  ⟨_, @PVNP.Algebrization.no_algebraic_OR⟩,
+  -- I-2: interaction order of clause-superposition readouts (Phase XXXIV)
+  ⟨_, @PVNP.InterferenceOrder.not_threshold.{0}⟩,
+  ⟨_, @PVNP.InterferenceOrder.sat_chain_iff_sgn⟩,
+  ⟨_, @PVNP.InterferenceOrder.chain_no_threshold⟩,
+  ⟨_, @PVNP.InterferenceOrder.WaveDevice.not_decides⟩,
+  ⟨_, @PVNP.InterferenceOrder.WaveDevice.quadratic_fails⟩,
+  ⟨_, @PVNP.InterferenceOrder.chainDevice_decides⟩,
+  ⟨_, @PVNP.InterferenceOrder.NonlinearDevice.fails⟩,
+  ⟨_, @PVNP.InterferenceOrder.SAT_dense_no_threshold⟩,
+  -- I-2 and I-32 invariants against the natural-proofs criteria (Phase XXXIV)
+  ⟨_, @PVNP.CubeInterface.PARITY_mem_P_TM⟩,
+  ⟨_, @PVNP.CubeInterface.PARITY_no_threshold⟩,
+  ⟨_, @PVNP.CubeInterface.orderAtLeast_not_useful⟩,
+  ⟨_, @PVNP.CubeInterface.order_lower_bound_in_P⟩,
+  ⟨_, @PVNP.CubeInterface.PARITY_interface⟩,
+  ⟨_, @PVNP.CubeInterface.directed_add_twist⟩,
+  ⟨_, @PVNP.CubeInterface.bigInterface_large⟩,
+  ⟨_, @PVNP.CubeInterface.bigInterface_not_useful⟩,
+  ⟨_, @PVNP.CubeInterface.cubeGrowth_SAT_dense⟩,
+  ⟨_, @PVNP.CubeInterface.cubeGrowth_not_separating⟩,
+  -- I-2, I-16, I-32: exact relationship (Phase XXXIV)
+  ⟨_, @PVNP.ObligationCore.obligations_core⟩,
+  ⟨_, @PVNP.NonconstructibleFamily.npFamily_iff_wccDepth⟩,
+  ⟨_, @PVNP.ExpanderInterface.expanderGrowth_SAT_iff⟩
   ]
 
 #trojan_audit_bounded auditRoots
