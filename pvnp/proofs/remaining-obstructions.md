@@ -1,4 +1,4 @@
-# Remaining obstructions and obligations (updated November 6, 2026; Phases VI, VIII and IX integrated)
+# Remaining obstructions and obligations (updated December 9, 2026; Phases VI, VIII, IX and XXXIII integrated)
 
 Each item gives the precise missing statement, what has already been proved around it, and why it
 is not closed. None of these items is assumed by any kernel-checked PVNP theorem. Each appears
@@ -184,6 +184,33 @@ implication is `CrossingSAT.SATLowerBound` (`SAT_dense ∉ P_TM`), which would g
   The `κ`-term of the flux contributes `4κ a P ‖∇ψ‖ ≤ 4κ a P^{3/2} √D`. That term is what forces the
   `√D` form. The stronger form `|J'| ≤ Γ D` does not follow from this argument, and it is not
   claimed.
+
+## Phase XXXIII: well-posedness and the exact gap (9 December 2026)
+
+- **The classical question is well posed.** `WellPosed.P_ne_NP_iff_forall_exists` proves
+  `P_TM ≠ NP_TM ↔ ∀ c k, ∃ x, R c k x = false`. Here `R` is an explicit compiled Boolean
+  function: decode `c` as a transition table, run it on `x` for `(|x|+2)^k` steps and compare
+  the first answer with brute-force `SAT_dense` membership. `P_ne_NP_iff_forall_exists_nat`
+  states the same over `ℕ`. The statement is an arithmetical Π₂ sentence. It has a definite
+  truth value in `ℕ`, and that value is absolute between transitive models of set theory.
+  Frozen `rfl` contracts pin the definitions, and `R_nonconstant` rules out a degenerate
+  matrix. Independence from a theory, relativized separations, restricted-device separations
+  and proof-technique barriers are distinct from ill-posedness, and none of them makes the
+  question ill posed.
+- **The exact remaining gap** is one statement in three proved-equivalent forms:
+  `CrossingSAT.SATLowerBound` (`SAT_dense ∉ P_TM`), `P_TM ≠ NP_TM`, and the Π₂ sentence
+  `∀ c k, ∃ x, R c k x = false` (`satLowerBound_iff_forall_exists`). Every reading in this
+  repository is a restricted-model statement that does not transfer, a statement proved
+  equivalent to this one, or a strictly stronger one (`SAT_dense ∉ P/poly`).
+- **Unconditional diagonal.** `hierDiag_not_decided_within`: no single-tape machine decides
+  the explicit computable diagonal `hierDiag` within any bound that is eventually at most
+  `(n+2)^n`; hence `hierDiag ∉ P_TM`. It yields `P_TM ≠ NP_TM` only together with the
+  sufficient premise `hierDiag ∈ NP_TM` (`P_ne_NP_of_hierDiag_mem_NP_TM`). That premise already
+  implies the separation. It fails relative to any oracle that collapses `P` and `NP`, so no
+  relativizing argument can supply it.
+- **Open in this phase:** C13.4, the upper half of the time hierarchy (a universal simulator
+  that places `hierDiag` in an explicit time class), and C13.5, `Primrec` membership of `R`.
+  See [Phase XXXIII](phase-xxxiii-well-posedness.md).
 
 ## Not claimed
 

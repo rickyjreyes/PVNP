@@ -104,6 +104,15 @@ All Lean names are relative to `lean/PVNP/`. "Audit" means the name is listed in
 | Algebrization, query core (Aaronson–Wigderson) | `Algebrization.exists_vanishing_extension`, `algebraic_query_lower_bound`, `no_algebraic_OR`; contrast `midpoint_detects` | none | any field; multiquadratic extensions | **PROVED** | class-level statements cited |
 | Model invariance and transfers | `LowerBoundFramework.target_invariance`, `conservation_constrained_iff`, `transfer_circuit`, `transfer_natural`, `crossing_not_separating`, `barriers` | none | repository models | **PROVED** | matrix in `barrier-framework-20261201.md` |
 
+## Foundations: well-posedness and the time-bounded diagonal (Phase XXXIII; not manuscript statements)
+
+| Statement | Lean declaration | Lean assumptions | Model | Status | Notes |
+|---|---|---|---|---|---|
+| Arithmetical normal form: `P_TM ≠ NP_TM ↔ ∀ c k, ∃ x, R c k x = false` (Π₂), and the Σ₂ form of `P_TM = NP_TM` | `WellPosed.P_ne_NP_iff_forall_exists`, `P_eq_NP_iff_exists_forall`, `P_ne_NP_iff_forall_exists_nat`, `P_eq_NP_iff_exists_forall_nat`, `satLowerBound_iff_forall_exists`, `SAT_dense_mem_P_TM_iff_exists_forall` | none | single-tape TM, table codes | **PROVED** | `R` is a compiled, evaluated Boolean function; `Primrec` is not formalized (C13.5) |
+| Non-degeneracy of the formulation | `WellPosed.R_nonconstant`; frozen contracts `P_TM_contract`, `NP_TM_contract`, `step_contract`, `out_contract`, `answerOf_contract`, `shift_contract`, `SAT_dense_contract`, `SATLowerBound_contract` | none | single-tape TM | **PROVED** | the contracts hold by `rfl` |
+| Time-bounded diagonal: no single-tape machine decides `hierDiag` within any bound eventually `≤ (n+2)^n` | `WellPosed.hierDiag_not_decided_within`, `hierDiag_not_mem_P_TM` | none | single-tape TM | **PROVED** | unconditional; not about SAT; relativizes; the upper half (C13.4) is open |
+| `hierDiag ∈ NP_TM → P_TM ≠ NP_TM` | `WellPosed.P_ne_NP_of_hierDiag_mem_NP_TM` | `hierDiag ∈ NP_TM` | single-tape TM | **COND** | the premise is open and would itself imply the separation |
+
 ## Not claimed anywhere
 
 Classical `P ≠ NP`, a physical `P ≠ NP`, any universal SAT lower bound, and any

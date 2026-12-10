@@ -12,7 +12,7 @@ def uniform_registry(obligation):
     return {"categories": [
         {"id": f"C{i}", "title": "t", "subjective_percent": 0,
          "obligations": [dict(obligation, id=f"{obligation['id']}{i}")]}
-        for i in range(1, 13)]}
+        for i in range(1, 14)]}
 
 
 class PhaseXXXIProgressTest(unittest.TestCase):
@@ -25,12 +25,18 @@ class PhaseXXXIProgressTest(unittest.TestCase):
     def test_registry_consistent(self):
         self.assertEqual(self.errors, [])
 
-    def test_twelve_categories(self):
-        self.assertEqual(len(self.rows), 12)
+    def test_thirteen_categories(self):
+        self.assertEqual(len(self.rows), 13)
 
     def test_separation_and_classical_problem_open(self):
         by_id = {r[0]: r for r in self.rows}
         self.assertEqual(by_id["C9"][2], 0)
+        self.assertEqual(by_id["C12"][2], 0)
+
+    def test_foundations_do_not_close_the_classical_problem(self):
+        # C13 (well-posedness, diagonal bounds) may be discharged while C12 stays open.
+        by_id = {r[0]: r for r in self.rows}
+        self.assertGreater(by_id["C13"][2], 0)
         self.assertEqual(by_id["C12"][2], 0)
 
     def test_derivations_never_count(self):
@@ -44,13 +50,15 @@ class PhaseXXXIProgressTest(unittest.TestCase):
                                 "lean": ["PVNP.NoSuchModule.no_such_theorem"]})
         rows, errors = pg.evaluate(reg, self.audited, self.sources)
         self.assertTrue(all(r[2] == 0 for r in rows))
-        self.assertEqual(len(errors), 12 * 2)
+        self.assertEqual(len(errors), 13 * 2)
 
     def test_new_theorems_counted(self):
         for name in ("PVNP.Discrete.SweepArith.div_exact_tm",
                      "PVNP.Discrete.SweepArith.fixdiv_tm",
                      "PVNP.DetectorQuadratic.detector_band_quadratic",
-                     "PVNP.DetectorQuadratic.device_detector_quadratic"):
+                     "PVNP.DetectorQuadratic.device_detector_quadratic",
+                     "PVNP.WellPosed.P_ne_NP_iff_forall_exists",
+                     "PVNP.WellPosed.hierDiag_not_mem_P_TM"):
             self.assertIn(name, self.audited)
             self.assertTrue(pg.is_declared(name, self.sources))
 

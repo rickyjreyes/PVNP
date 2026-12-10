@@ -39,6 +39,8 @@ The amended 91-claim inventory currently records **79 Exact, 3 Restricted, 5 Ref
 
 The universal lower-bound claim, physical curvature-to-discrete resource equivalence, and any physical or classical `P` versus `NP` separation remain open proof obligations. See each manuscript's scope notes.
 
+The classical question itself is well posed: it is equivalent to an explicit arithmetical Π₂ sentence ([well-posedness and the exact remaining gap](pvnp/proofs/phase-xxxiii-well-posedness.md)).
+
 ## Lean verification
 
 [Lean overview](lean/README.md) · [Part I](lean/PVNP/PartI.lean) · [Part II](lean/PVNP/PartII.lean) · [Part III](lean/PVNP/PartIII.lean) · [Scope ledger](lean/formalization.yaml).
