@@ -4059,7 +4059,7 @@ window.PVNP_DATA = {
   {
    "title": "No invariant weaker than the classical question",
    "decl": "RepresentationInvariance.separating_invariant_iff",
-   "pr": 149,
+   "pr": 150,
    "statement": "A property of languages that is invariant under polynomial-time re-encoding and separates SAT_dense from one nontrivial polynomial-time language exists if and only if P_TM ≠ NP_TM, because all nontrivial languages of P_TM are polynomially equivalent. The I-2 order and I-32 cube-interface measures are not invariant. No separation is claimed.",
    "file": "lean/PVNP/RepresentationInvariance.lean",
    "line": 253,
@@ -4069,7 +4069,7 @@ window.PVNP_DATA = {
   {
    "title": "Lower-bound transfer and the C9.3 invariant",
    "decl": "ResourceTransfer.four_properties_iff",
-   "pr": 149,
+   "pr": 150,
    "statement": "Lower bounds proved in a representation transfer to Turing machines exactly when the representation is complete; a sound representation is either complete, and then its SAT_dense lower bound is P_TM ≠ NP_TM, or it has a lower bound for a polynomial-time language. A complete representation with a superpolynomial SAT_dense lower bound (the invariant sought in registry C9.3) exists iff P_TM ≠ NP_TM.",
    "file": "lean/PVNP/ResourceTransfer.lean",
    "line": 270,
@@ -4079,7 +4079,7 @@ window.PVNP_DATA = {
   {
    "title": "Mesh interface bound and the vacuity of I-32",
    "decl": "GeometricConfinement.meshGrowth_iff",
-   "pr": 149,
+   "pr": 150,
    "statement": "A field whose decision region is constant on the cells of a mesh of spacing h has separator measure at most 2(⌊L/h⌋+1)L in a box of side L, whatever the number of configurations. With polynomial box side and inverse spacing, the I-32 growth hypothesis holds exactly when the device class has no decider of the language: an upper bound, not a lower bound.",
    "file": "lean/PVNP/GeometricConfinement.lean",
    "line": 235,
@@ -4089,7 +4089,7 @@ window.PVNP_DATA = {
   {
    "title": "Locality forbids linear energy barriers",
    "decl": "LocalityBarrier.grid_barrier",
-   "pr": 149,
+   "pr": 150,
    "statement": "Any two codewords of a local check system on a (D+1)-dimensional grid are joined by single-flip paths violating at most (r+1)q n^(D/(D+1)) checks, so no local code in a fixed dimension has a linear energy barrier; the non-local complete code needs ⌊n/2⌋⌈n/2⌉. Unconditional, and not a computational lower bound.",
    "file": "lean/PVNP/LocalityBarrier.lean",
    "line": 272,
@@ -4099,7 +4099,7 @@ window.PVNP_DATA = {
   {
    "title": "The lattice carries no cost",
    "decl": "ResourceTransfer.mem_P_TM_iff_oneBit",
-   "pr": 149,
+   "pr": 150,
    "statement": "A language is in P_TM exactly when a uniform machine with one cell, one bit, radius 0 and dimension 1 decides it at lattice time 0. Stationary and dynamic decision give the same class, and the polynomial class does not depend on the dimension; the computation is carried by the charged encoder.",
    "file": "lean/PVNP/ResourceTransfer.lean",
    "line": 196,
@@ -4109,7 +4109,7 @@ window.PVNP_DATA = {
   {
    "title": "Obstruction graph",
    "decl": "ObstructionGraph.obstruction_graph",
-   "pr": 149,
+   "pr": 150,
    "statement": "One kernel-checked statement collecting the invariance–separation theorem, the non-invariance of the geometric measures, the transfer criterion and confinement dichotomy for every representation, both branches of the dichotomy, zero lattice cost, stationary = dynamic, dimension reduction and the unsoundness of an uncharged encoder. It proves no obligation.",
    "file": "lean/PVNP/ObstructionGraph.lean",
    "line": 127,
