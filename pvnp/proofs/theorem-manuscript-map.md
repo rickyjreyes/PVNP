@@ -126,6 +126,23 @@ All Lean names are relative to `lean/PVNP/`. "Audit" means the name is listed in
 | Parity duality `B→(f) + B→(f ⊕ PARITY) = n 2ⁿ` | `CubeInterface.directed_add_twist` | none | Boolean cube | **PROVED** | total influence `I(f ⊕ χ) = n − I(f)` |
 | Cube reading of I-32 holds for `SAT_dense` (`c₀ = 1/2`, `γ = 1/3`) and for `PARITY` | `CubeInterface.cubeGrowth_SAT_dense`, `cubeGrowth_PARITY`, `cubeGrowth_not_separating` | none | Boolean cube | **PROVED** | does not separate `P_TM` from `NP_TM` |
 
+## Unified dimensional and representation obstruction (Phase XXXV)
+
+| Statement | Lean declaration | Lean assumptions | Model | Status | Notes |
+|---|---|---|---|---|---|
+| A re-encoding-invariant property separating `SAT_dense` from a nontrivial polynomial-time language exists iff `P_TM ≠ NP_TM` | `RepresentationInvariance.separating_invariant_iff`, `pequiv_of_mem_P_TM`, `mem_P_TM_iff_FP_decide` | none | single-tape TM, Part II FP | **PROVED** | the forward direction is the content; the backward witness is `(· ∉ P_TM)` |
+| The cube excess (I-32) and the interaction-order excess (I-2) are not invariant under polynomial-time equivalence | `RepresentationInvariance.cubeExcess_not_invariant`, `orderExcess_not_invariant`, `parity_equiv_firstBit`, `firstBit_interface` | none | Boolean cube | **PROVED** | `PARITY` and `firstBit` are equivalent with different measures |
+| Transfer criterion: lower bounds in `R` exclude `P_TM` membership for every language iff `R` is complete | `ResourceTransfer.Rep.transfer_iff`, `Rep.transfer_to_TM_iff`, `Rep.transfer_to_TM_iff_at` | none | any representation with charged cost | **PROVED** | the necessary and sufficient condition |
+| Confinement dichotomy: a sound representation is complete with `LowerBound SAT_dense ↔ P_TM ≠ NP_TM`, or has a lower bound for a language of `P_TM` | `ResourceTransfer.Rep.confinement_dichotomy`, `Rep.separating_lowerBound_iff`, `tmRep_poly`, `rdevRep_lowerBound`, `ObstructionGraph.class_dichotomy` | soundness (`Poly ⊆ P_TM`) | any representation | **PROVED** | both branches occur |
+| A complete representation with a superpolynomial `SAT_dense` lower bound exists iff `P_TM ≠ NP_TM` | `ResourceTransfer.four_properties_iff`, `P_ne_NP_of_complete_lowerBound` | none | any representation | **PROVED** | registry C9.3 stays open |
+| Over a family of sound representations with a complete member, polynomial optimal cost `inf_i C_i` is exactly `P_TM`, and a superpolynomial optimal-cost bound for `SAT_dense` holds iff `P_TM ≠ NP_TM` | `ResourceTransfer.optimal_class`, `optimal_lowerBound_iff` | soundness of every member, one complete member | any admissible family | **PROVED** | the representation-independent bound is the classical question |
+| Separator measure of a cell-constant field on `[0,L)²` is at most `2(⌊L/h⌋+1)L` | `GeometricConfinement.sep_le_mesh_real`, `frontier_subset_grid` | `h > 0` | fields `ℝ² → ℂ`, mesh semantics | **PROVED** | independent of the number of configurations |
+| Vacuity: with polynomial box and resolution, I-32 holds iff the class has no decider (natural and real exponent) | `GeometricConfinement.growth_iff_of_poly_bound`, `meshGrowth_iff`, `meshGrowthReal_iff`, `mesh_class_decides_PARITY` | polynomial side and inverse spacing | any device class | **PROVED** | non-vacuity witness: the constant class decides `PARITY` |
+| Local check systems on `(Fin L)^(D+1)` have single-flip codeword paths of energy `≤ (r+1) q L^D` | `LocalityBarrier.barrier_path`, `grid_barrier`, `grid_slab_pow` | spread `r`, degree `q` | classical check systems | **PROVED** | sublinear `n^(D/(D+1))`; the complete code needs `⌊n/2⌋⌈n/2⌉` (`complete_barrier`) |
+| `L ∈ P_TM` iff a one-cell, one-bit, radius-0, dimension-1 uniform machine decides `L` at lattice time 0 | `ResourceTransfer.mem_P_TM_iff_oneBit`, `lattice_zero_infinity`, `P_stat_eq_P_TM` | none | Part II uniform machine | **PROVED** | stationary = dynamic |
+| `P_WCCD d` is independent of `d`; `SAT_dense ∉ P_WCCD d ↔ P_TM ≠ NP_TM` | `ResourceTransfer.dimension_invariance`, `SAT_not_mem_WCCD_iff` | none | discrete WCC | **PROVED** | |
+| Obstruction graph (conjunction of the above with the uncharged-encoder unsoundness) | `ObstructionGraph.obstruction_graph`, `edge_complete_classes`, `uncharged_encoder_unsound` | none | all models above | **PROVED** | proves no obligation |
+
 ## Not claimed anywhere
 
 Classical `P ≠ NP`, a physical `P ≠ NP`, any universal SAT lower bound, and any

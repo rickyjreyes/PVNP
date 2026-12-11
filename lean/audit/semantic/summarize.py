@@ -5,8 +5,11 @@ type, value and metadata dependencies, and one event per candidate finding. The 
 single bundle definition, `auditRoots`, whose value references every terminal root, with the
 bounded traversal `#trojan_audit_bounded`: the inspector's checks run per declaration in three
 phases (`premises`, `type`, `value`), each under a fresh heartbeat budget. A phase that exhausts
-its budget is retried once under a larger one (a `retried` event), and a phase that fails both
-attempts is an `analysis_error` event naming the phase. This script rebuilds
+its budget is retried once under a larger one (a `retried` event); a `value` phase that fails
+again gets a third attempt under the final budget; and a phase that fails every attempt is an
+`analysis_error` event naming the phase, followed by a `structural` event for a weaker,
+non-normalizing lambda check whose findings carry the suffix `_structural`. A phase with only a
+structural check stays unknown. This script rebuilds
 the dependency graph from the node events and computes the transitive closure of each root. It
 then reports, per root:
 
@@ -20,9 +23,13 @@ Exit status is nonzero when a hard check fails:
 * a dependency is missing, unsafe or partial;
 * the audit has no `end` event, the log has no contract check, or a contract check reports a
   mismatch;
-* a `PVNP` declaration has a `trivial_conclusion`, `empty_or_false_premise` or
-  `conclusion_present_as_premise` finding that is not listed in `ADJUDICATED`;
-* the `premises` phase, which carries those three rules, is unknown for a `PVNP` theorem.
+* a `PVNP` declaration has a `trivial_conclusion`, `empty_or_false_premise`,
+  `conclusion_present_as_premise` or `tautological_root_conclusion` finding that is not listed in
+  `ADJUDICATED`;
+* the `premises` phase, which carries the first three rules, is unknown for a `PVNP` theorem;
+* the root-statement rule did not run on the bundle, or checked no entry (the `root_statements`
+  event). That rule reports a listed terminal statement of the form `a ↔ a`, `a = a`, `a ∨ ¬ a`
+  or `¬ a ∨ a`, with the two sides compared syntactically.
 
 Candidate findings of the lambda and predicate rules are reported but do not fail the run. They
 flag constant functions, which are common and legitimate (for example the accept flag of a
@@ -43,7 +50,8 @@ import sys
 from collections import Counter, defaultdict, deque
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-HARD_RULES = {"trivial_conclusion", "empty_or_false_premise", "conclusion_present_as_premise"}
+HARD_RULES = {"trivial_conclusion", "empty_or_false_premise", "conclusion_present_as_premise",
+              "tautological_root_conclusion"}
 BUNDLE_SUFFIX = "auditRoots"
 # PVNP declarations whose hard-rule findings were read and adjudicated as intended:
 # (declaration, rule) -> reason. Empty unless a finding has been reviewed.
@@ -62,6 +70,8 @@ def parse(paths):
     starts, ends, contracts, missing, errors = [], [], [], [], []
     phases = defaultdict(set)
     retried = []
+    structural = []
+    root_statements = []
     for line in _lines(paths):
         if not line.startswith("TROJAN_JSON "):
             continue
@@ -92,8 +102,13 @@ def parse(paths):
             errors.append(ev["declaration"])
             phases[ev["declaration"]].add(ev.get("phase", "all"))
         elif kind == "retried":
-            retried.append((ev["declaration"], ev.get("phase", "all")))
-    return nodes, findings, starts, ends, contracts, missing, errors, phases, retried
+            retried.append((ev["declaration"], ev.get("phase", "all"), ev.get("budget")))
+        elif kind == "structural":
+            structural.append((ev["declaration"], ev.get("phase", "all"), bool(ev.get("complete"))))
+        elif kind == "root_statements":
+            root_statements.append((ev.get("root"), ev.get("checked", 0)))
+    return (nodes, findings, starts, ends, contracts, missing, errors, phases, retried, structural,
+            root_statements)
 
 
 def roots_of(starts, nodes):
@@ -120,10 +135,18 @@ def closure(root, nodes):
     return seen
 
 
-def summarize(nodes, findings, starts, ends, contracts, missing, errors, phases, retried=()):
+def summarize(nodes, findings, starts, ends, contracts, missing, errors, phases, retried=(),
+              structural=(), root_statements=()):
     failures = []
     if not starts or len(ends) != len(starts):
         failures.append("audit did not finish (start/end events do not match)")
+    # The root-statement rule must have run on every bundle root and checked at least one entry.
+    # A walk that finds no entries reports nothing, which would look like a clean result.
+    checked = {r: c for r, c in root_statements}
+    for ev in starts:
+        r = ev["root"]
+        if r.endswith(BUNDLE_SUFFIX) and not checked.get(r):
+            failures.append(f"root statements of {r} were not checked")
     if missing:
         failures.append(f"missing declarations: {missing[:5]}")
     if not contracts:
@@ -184,13 +207,21 @@ def main(argv=None):
     ap.add_argument("--json", help="write the per-root summary as JSON")
     args = ap.parse_args(argv)
     parsed = parse(args.logs)
-    nodes, findings, starts, ends, contracts, missing, errors, phases, retried = parsed
+    (nodes, findings, starts, ends, contracts, missing, errors, phases, retried, structural,
+     root_statements) = parsed
     report, failures = summarize(*parsed)
     budgets = sorted({ev.get("node_budget") for ev in starts if "node_budget" in ev})
     retry_budgets = sorted({ev.get("retry_budget") for ev in starts if "retry_budget" in ev})
+    final_budgets = sorted({ev.get("final_budget") for ev in starts if "final_budget" in ev})
+    on_final = [r for r in retried if r[2] is not None and r[2] in final_budgets]
     print(f"declarations visited: {len(nodes)}; unknown phases: {len(errors)} "
           f"({len(set(errors))} declarations); missing: {len(missing)}; budget per phase: {budgets}")
-    print(f"phases completed on retry: {len(retried)}; retry budget: {retry_budgets}")
+    print(f"phases completed on retry: {len(retried)} ({len(on_final)} under the final budget); "
+          f"retry budget: {retry_budgets}; final budget: {final_budgets}")
+    print(f"unknown phases with a completed structural check: "
+          f"{sum(1 for s in structural if s[2])} of {len(errors)}")
+    print(f"root statements checked for tautologies: "
+          f"{', '.join(f'{r}: {c}' for r, c in root_statements) or 'none'}")
     print(f"contracts checked: {len(contracts)}; all definitionally equal: "
           f"{bool(contracts) and all(c.get('definitionally_equal') for c in contracts)}")
     print(f"roots: {len(report)}")
@@ -205,7 +236,9 @@ def main(argv=None):
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump({"declarations_visited": len(nodes),
                        "analysis_errors": {n: sorted(p) for n, p in sorted(phases.items())},
-                       "retried": sorted(retried),
+                       "retried": sorted(retried, key=lambda r: (r[0], r[1])),
+                       "structural": sorted(structural),
+                       "root_statements": dict(root_statements),
                        "contracts": contracts, "roots": report, "failures": failures}, f, indent=1)
     for msg in failures:
         print("FAIL:", msg, file=sys.stderr)

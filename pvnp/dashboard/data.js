@@ -6,7 +6,7 @@ window.PVNP_DATA = {
  "inventory": {
   "path": "pvnp/proofs/manuscript-lean-inventory.md",
   "date": "2026-11-14",
-  "blob": "d1a46bb956eda6e0281b858da8384b1036106a8a",
+  "blob": "ee192360572915bbab26fb43c3422760f62a322f",
   "url": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md",
   "table": {
    "parts": {
@@ -100,7 +100,7 @@ window.PVNP_DATA = {
   }
  },
  "lean": {
-  "tree": "da21f225d8e1d7c50a119c12a15255bac355974e",
+  "tree": "032a9874cbe2ab2e007d4963f5793612c3fae268",
   "matches_verified": false,
   "links_ref": "main"
  },
@@ -127,7 +127,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L88",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L89",
    "conditional": {
     "kind": "open",
     "note": "Verified: (1) curvature cost above every polynomial-time bound together with (2) verifiability implies ψ* ∈ NP \\ P (state version). Not proved: premise (1)."
@@ -140,7 +140,7 @@ window.PVNP_DATA = {
    "claim": "∃ verifiable non-constructible ψ* under WCT rails",
    "lean": "`NonconstructibleFamily.unrestricted_family_separation`, `NonconstructibleFamily.npFamily_separation_iff`, `NonconstructibleFamily.npFamily_SAT_iff`, `NonconstructibleFamily.wavefield_separation_iff`, `NonconstructibleFamily.npFamily_iff_wccDepth` (Phase XXII); `DepthBarrier.explicit_no_separation`, `DepthBarrier.explicit_state_constructible` (Phase XVIII)",
    "status": "Open",
-   "details": "Open (conjecture). The specified formalized readings are false, vacuous or equivalent to the classical separation; other models remain open. Explicit states: false, since a fixed machine of `def:tm` writes any word in |s|+1 transitions on every input, so `NPst \\ Pst = ∅` for every verifier. Input-indexed families `x ↦ ψ_x` with unrestricted verification: true for the vacuous reason that a diagonal language outside P_TM is verified by the trivial predicate. NP-verified families, and physical wavefield families prepared by charged zero-mode torus devices: `NPst \\ Pst ≠ ∅` iff P_TM ≠ NP_TM, which is `conj:wcc_depth` (I-16) for dense SAT. Missing: P_TM ≠ NP_TM. 4 December 2026: search reading (states encoding SAT witnesses): if no `PartIIUniform.FP` function constructs satisfying assignments, then `P_TM ≠ NP_TM` (`SATSearchNative.P_ne_NP_of_no_SAT_search`, from the native search-to-decision `SAT_search_native`); the reverse implication is kernel-checked on the native machine (`SATDecideNative.SAT_dense_mem_P_TM_of_search`), so this reading is exactly `P_TM ≠ NP_TM` (`SATDecideNative.P_ne_NP_iff_no_SAT_search`). Unique-witness reading: implies `P_TM ≠ NP_TM` (`SATDecideNative.P_ne_NP_of_no_unique_search`); the converse is open. 10 December 2026 (Phase XXXIV): the coherent clause-superposition mechanism of the conjecture is refuted at bounded degree, and the bound is exact (`InterferenceOrder`). No device with arbitrary clause fields, arbitrary linear evolution and a real polynomial readout decides satisfiability (`WaveDevice.not_decides`). A readout of degree below m misclassifies a Tseitin chain formula over m + 1 variables (`WaveDevice.fails`); degree m suffices (`chainDevice_decides`); r rounds of degree-q updates need q^r · deg P ≥ m (`NonlinearDevice.fails`); and the slice of `SAT_dense` at length 6(m+1)² has threshold degree at least m (`SAT_dense_no_threshold`). The order invariant gives no time bound, because `PARITY ∈ P_TM` has maximal threshold degree (`CubeInterface.PARITY_mem_P_TM`, `order_lower_bound_in_P`, `orderAtLeast_not_useful`). Reading C is unchanged: `I2 ↔ P_TM ≠ NP_TM` (`ObligationCore.obligations_core`). Missing: P_TM ≠ NP_TM.",
+   "details": "Open (conjecture). The specified formalized readings are false, vacuous or equivalent to the classical separation; other models remain open. Explicit states: false, since a fixed machine of `def:tm` writes any word in |s|+1 transitions on every input, so `NPst \\ Pst = ∅` for every verifier. Input-indexed families `x ↦ ψ_x` with unrestricted verification: true for the vacuous reason that a diagonal language outside P_TM is verified by the trivial predicate. NP-verified families, and physical wavefield families prepared by charged zero-mode torus devices: `NPst \\ Pst ≠ ∅` iff P_TM ≠ NP_TM, which is `conj:wcc_depth` (I-16) for dense SAT. Missing: P_TM ≠ NP_TM. 4 December 2026: search reading (states encoding SAT witnesses): if no `PartIIUniform.FP` function constructs satisfying assignments, then `P_TM ≠ NP_TM` (`SATSearchNative.P_ne_NP_of_no_SAT_search`, from the native search-to-decision `SAT_search_native`); the reverse implication is kernel-checked on the native machine (`SATDecideNative.SAT_dense_mem_P_TM_of_search`), so this reading is exactly `P_TM ≠ NP_TM` (`SATDecideNative.P_ne_NP_iff_no_SAT_search`). Unique-witness reading: implies `P_TM ≠ NP_TM` (`SATDecideNative.P_ne_NP_of_no_unique_search`); the converse is open. 10 December 2026 (Phase XXXIV): the coherent clause-superposition mechanism of the conjecture is refuted at bounded degree, and the bound is exact (`InterferenceOrder`). No device with arbitrary clause fields, arbitrary linear evolution and a real polynomial readout decides satisfiability (`WaveDevice.not_decides`). A readout of degree below m misclassifies a Tseitin chain formula over m + 1 variables (`WaveDevice.fails`); degree m suffices (`chainDevice_decides`); r rounds of degree-q updates need q^r · deg P ≥ m (`NonlinearDevice.fails`); and the slice of `SAT_dense` at length 6(m+1)² has threshold degree at least m (`SAT_dense_no_threshold`). The order invariant gives no time bound, because `PARITY ∈ P_TM` has maximal threshold degree (`CubeInterface.PARITY_mem_P_TM`, `order_lower_bound_in_P`, `orderAtLeast_not_useful`). Reading C is unchanged: `I2 ↔ P_TM ≠ NP_TM` (`ObligationCore.obligations_core`). Missing: P_TM ≠ NP_TM. 10 December 2026 (Phase XXXV): the interaction-order measure is not invariant under polynomial-time re-encoding: `PARITY` needs order 2 and the polynomially equivalent `firstBit` has order 1 (`RepresentationInvariance.orderExcess_not_invariant`), and any re-encoding-invariant property that separates `SAT_dense` from a nontrivial polynomial-time language is equivalent to P_TM ≠ NP_TM (`separating_invariant_iff`). Stationary and dynamic witnesses give the same class (`ResourceTransfer.P_stat_eq_P_TM`). Missing: P_TM ≠ NP_TM.",
    "refs": {
     "NonconstructibleFamily.unrestricted_family_separation": [
      {
@@ -192,7 +192,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L89",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L90",
    "historical": {
     "title": "Conj. \"Symbolic Separation Program\" §4",
     "claim": "∃ verifiable non-constructible ψ* under WCT rails",
@@ -318,7 +318,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L90",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L91",
    "formalized": {
     "pr": 95,
     "decl": "SATDynamics.sat_iff_corner_sweep",
@@ -352,7 +352,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L91",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L92",
    "conditional": {
     "kind": "open",
     "note": "Verified: verifiable and not constructible implies ψ* ∈ NP \\ P and P ≠ NP (state version). Not proved: premise (2), non-constructibility."
@@ -401,7 +401,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L92",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L93",
    "conditional": {
     "kind": "open",
     "note": "Verified: the class identifications, whose premises are proved for the discrete model, and the implication from a separation to P ≠ NP. Not proved: any such separation."
@@ -431,7 +431,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L93"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L94"
   },
   {
    "id": "I-7",
@@ -450,7 +450,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L94"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L95"
   },
   {
    "id": "I-8",
@@ -476,7 +476,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L95"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L96"
   },
   {
    "id": "I-9",
@@ -495,7 +495,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L96",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L97",
    "conditional": {
     "kind": "open",
     "note": "Verified: a verifier together with every decider exceeding a rail infinitely often implies P^phys ≠ NP^phys. Not proved: the hardness premise for any language."
@@ -532,7 +532,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L97",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L98",
    "conditional": {
     "kind": "open",
     "note": "Verified: under common-successor mixing of the observable transition relation, no nonconstant symbolic readout is invariant. Not proved: the mixing hypothesis, which curvature collapse is not shown to imply."
@@ -867,7 +867,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L98",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L99",
    "historical": {
     "title": "Remark `rem:infinite-compute`",
     "claim": "within the rail, P_WCC = P_Turing",
@@ -924,7 +924,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L99",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L100",
    "conditional": {
     "kind": "open",
     "note": "Verified: in the restricted charged-encoder frozen model, P_TM = NP_TM gives a constant-cost dense SAT implementation, so a barrier there would entail P_TM ≠ NP_TM. Not proved: P_TM = NP_TM or P_TM ≠ NP_TM."
@@ -1008,7 +1008,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L100",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L101",
    "amended": {
     "pr": 46,
     "scope": "Quiescence assumption added and the linear bound replaced by |supp C_t| ≤ |supp C_0|(2rt+1)^d. Locality alone does not give superpolynomial time.",
@@ -1088,7 +1088,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L101"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L102"
   },
   {
    "id": "I-15",
@@ -1107,7 +1107,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L102"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L103"
   },
   {
    "id": "I-16",
@@ -1116,7 +1116,7 @@ window.PVNP_DATA = {
    "claim": "every uniform discrete WCC decider of 3-SAT is superpolynomial i.o.",
    "lean": "`PartISeparation.WCCDepth` (statement), `PartISeparation.WCCDepth_iff_not_P_TM`, `DepthBarrier.wccDepth_SAT_iff`, `DepthBarrier.wccdDepth_SAT_iff`, `DepthBarrier.uniform_depth_SAT_iff` (Phase XVIII), `CrossingSATMatrix.quadratic_every_budget`, `FiniteHorizon.fast_through_horizon`, `WCTSATScaling.zeroSuperpoly_SAT_iff` (Phase XX), `NonconstructibleFamily.npFamily_iff_wccDepth` (Phase XXII)",
    "status": "Open",
-   "details": "Open. For dense SAT the conjecture is exactly P_TM ≠ NP_TM in the radius-one, `ℤ^(1+d)` and uniform models. For every sufficiently large budget H and every fixed correct one-tape decider there is a rejected input of length at most H requiring quadratic time in H. Superpolynomial time for one fixed machine remains open. Phase XX: the same holds for the charged zero-mode devices of the frozen torus model, with machine time, evolution time, curvature budget, mass and inverse margin charged. Phase XXII: equivalent to the NP-verified reading of I-2 (`npFamily_iff_wccDepth`). Diagonalization, crossing sequences (quadratic, one tape), causal-cone bounds (linear) and the physical-resource routes (I-31 refuted; the charged zero-mode class equals P_TM) give no superpolynomial bound, and no route here is shown to avoid the relativization, natural-proofs or algebrization barriers. 4 December 2026: the first sentence of the original published Conjecture 9.3 (one fixed slow machine) is kernel-checked true (`PublishedWCCDepth.published_conj93`); its second sentence is this conjecture, and the published equivalence of the two holds iff `P_TM ≠ NP_TM` (`published_conj93_equivalence_iff`). 10 December 2026 (Phase XXXIV): `ObligationCore.obligations_core` proves I-16 ↔ I-2 (NP-verified families) ↔ I-32 (charged constant class) ↔ P_TM ≠ NP_TM ↔ ∀ c k, ∃ x, R c k x = false, and that the non-uniform I-32 (`SAT_dense ∉ Ppoly`) implies I-16. I-16 is therefore the weakest of the three obligations, and no weaker statement suffices. The infinitely-often quantifier is sharp: `SAT_dense` has no members of length ≢ 0 (mod 3), so the version for all sufficiently large lengths is false (remark, not formalized). No new WCC lower bound: the causal cone gives linear bounds, and crossing sequences give at most quadratic one-tape bounds, which through the O(T(n+T)) one-tape simulation of the WCC give no superlinear WCC bound. Missing: P_TM ≠ NP_TM.",
+   "details": "Open. For dense SAT the conjecture is exactly P_TM ≠ NP_TM in the radius-one, `ℤ^(1+d)` and uniform models. For every sufficiently large budget H and every fixed correct one-tape decider there is a rejected input of length at most H requiring quadratic time in H. Superpolynomial time for one fixed machine remains open. Phase XX: the same holds for the charged zero-mode devices of the frozen torus model, with machine time, evolution time, curvature budget, mass and inverse margin charged. Phase XXII: equivalent to the NP-verified reading of I-2 (`npFamily_iff_wccDepth`). Diagonalization, crossing sequences (quadratic, one tape), causal-cone bounds (linear) and the physical-resource routes (I-31 refuted; the charged zero-mode class equals P_TM) give no superpolynomial bound, and no route here is shown to avoid the relativization, natural-proofs or algebrization barriers. 4 December 2026: the first sentence of the original published Conjecture 9.3 (one fixed slow machine) is kernel-checked true (`PublishedWCCDepth.published_conj93`); its second sentence is this conjecture, and the published equivalence of the two holds iff `P_TM ≠ NP_TM` (`published_conj93_equivalence_iff`). 10 December 2026 (Phase XXXIV): `ObligationCore.obligations_core` proves I-16 ↔ I-2 (NP-verified families) ↔ I-32 (charged constant class) ↔ P_TM ≠ NP_TM ↔ ∀ c k, ∃ x, R c k x = false, and that the non-uniform I-32 (`SAT_dense ∉ Ppoly`) implies I-16. I-16 is therefore the weakest of the three obligations, and no weaker statement suffices. The infinitely-often quantifier is sharp: `SAT_dense` has no members of length ≢ 0 (mod 3), so the version for all sufficiently large lengths is false (remark, not formalized). No new WCC lower bound: the causal cone gives linear bounds, and crossing sequences give at most quadratic one-tape bounds, which through the O(T(n+T)) one-tape simulation of the WCC give no superlinear WCC bound. Missing: P_TM ≠ NP_TM. 10 December 2026 (Phase XXXV): the polynomial class of the d-dimensional discrete model does not depend on d, and `SAT_dense ∉ P_WCCD d ↔ P_TM ≠ NP_TM` in every dimension (`ResourceTransfer.dimension_invariance`, `SAT_not_mem_WCCD_iff`). The lattice carries no cost: a one-cell, one-bit, radius-0 machine at lattice time 0 decides every language of P_TM (`mem_P_TM_iff_oneBit`), so a WCC depth bound is a bound on the charged encoder, that is, on Turing time. Missing: P_TM ≠ NP_TM.",
    "refs": {
     "PartISeparation.WCCDepth": [
      {
@@ -1182,7 +1182,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L103",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L104",
    "historical": {
     "title": "Conj. `conj:wcc_depth`",
     "claim": "every uniform discrete WCC decider of 3-SAT is superpolynomial i.o.",
@@ -1225,7 +1225,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L104"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L105"
   },
   {
    "id": "I-18",
@@ -1251,7 +1251,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L105",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L106",
    "conditional": {
     "kind": "open",
     "note": "Verified: the conjecture implies dense CNF-SAT ∈ NP_WCC \\ P_WCC, hence P_WCC ⊊ NP_WCC. Not proved: the conjecture."
@@ -1274,7 +1274,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L106",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L107",
    "conditional": {
     "kind": "open",
     "note": "Verified: the conjecture implies P ≠ NP. Not proved: the conjecture."
@@ -1304,7 +1304,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L107",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L108",
    "amended": {
     "pr": 47,
     "scope": "Now a negative description-size obstruction, K_D(s) ≤ |s|+c. The original state-as-short-witness inference is withdrawn; this is not a lower bound or a separation.",
@@ -1348,7 +1348,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L108",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L109",
    "conditional": {
     "kind": "open",
     "note": "Verified: substituting an area lower bound and a coercivity bound yields the curvature-cost bound. Not proved: the two input lower bounds for deciders."
@@ -1378,7 +1378,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L109"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L110"
   },
   {
    "id": "I-23",
@@ -1404,7 +1404,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L110"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L111"
   },
   {
    "id": "I-24",
@@ -1423,7 +1423,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L111",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L112",
    "conditional": {
     "kind": "open",
     "note": "Verified: a verifier and the absence of an admissible decider give L ∈ NP^phys \\ P^phys. Not proved: the absence of a decider for any language."
@@ -1453,7 +1453,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L112"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L113"
   },
   {
    "id": "I-26",
@@ -1480,7 +1480,7 @@ window.PVNP_DATA = {
     ]
    },
    "same_as": "I-25",
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L113"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L114"
   },
   {
    "id": "I-27",
@@ -1499,7 +1499,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L114"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L115"
   },
   {
    "id": "I-28",
@@ -1518,7 +1518,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L115"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L116"
   },
   {
    "id": "I-29",
@@ -1544,7 +1544,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L116"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L117"
   },
   {
    "id": "I-30",
@@ -1563,7 +1563,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L117"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L118"
   },
   {
    "id": "I-31",
@@ -1631,7 +1631,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L118",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L119",
    "formalized": {
     "pr": 78,
     "decl": "SeparatorFrozen.no_uniform_separator_price",
@@ -1655,7 +1655,7 @@ window.PVNP_DATA = {
    "claim": "encoding-uniform interface growth 2^{γn}",
    "lean": "`ExpanderInterface.expanderGrowth_SAT_iff`, `ExpanderInterface.expanderGrowth_implies_P_ne_NP`, `ExpanderInterface.expanderGrowth_const_iff`, `ExpanderInterface.sep_const` (Phase XVIII); `SeparatorPrice.binary_cut_price`, `CurvatureBarrier.graphStorageCost_le_n_mul_d_sq`, `WCTSATScaling.superpoly_SAT_implies_P_ne_NP` (Phase XX); `NonconstructibleFamily.npFamily_iff_expanderGrowth` (Phase XXII); `LockedExpanderScope.expanderGrowthNU_SAT_iff`, `lockedExpander_literal_false`, `theoremL14_transfer`, `StationaryWitness.published_L3_refuted`, `published_L13_refuted`, `stationaryGrowth_iff`, `stationaryGrowth_SAT_P_ne_NP` (3 December 2026)",
    "status": "Open",
-   "details": "Open. The charged constant devices of the frozen model have no decision interface. Hence, for dense SAT in the class of charged constant devices, the hypothesis is equivalent to P_TM ≠ NP_TM, and in any device class containing them it implies P_TM ≠ NP_TM; for every language in P_TM it is false. Bounded-degree binary graph storage costs at most a constant times the cut size. Phase XX: any superpolynomial physical-resource lower bound for SAT over such a class implies P_TM ≠ NP_TM. Phase XXII: for dense SAT in the charged constant class it is equivalent to the NP-verified reading of I-2 and to I-16. The manuscript turns interface growth into an energy bound through `lem:separator-price` (I-31), which is refuted for the frozen class, so a proof of I-32 would not by itself give that bound. 3 December 2026: in the polynomial-description class of Definition L.2 the hypothesis for dense SAT is exactly `SAT_dense ∉ Ppoly`; the original published Props. L.3/L.6/L.11 decide the evaluation of a fixed formula and are refuted in that reading (frozen readout model and published stationary semantics), Lemma L.13 fails (`C_Θ(F_n) = 0`) and contradicts Lemma L.9, and Lemmas K.4/L.1/L.10 fail in `d = 1`; in the stationary semantics the dense-SAT hypothesis, restricted to the Definition L.2 constant devices, is exactly `SAT_dense ∉ Ppoly`. 10 December 2026 (Phase XXXIV): the decider-independent cube reading (the directed boundary count of the accepted region, `CubeInterface.CubeGrowth`) holds for `SAT_dense` unconditionally with c₀ = 1/2 and γ = 1/3 (`cubeGrowth_SAT_dense`). It also holds for `PARITY ∈ P_TM` (`cubeGrowth_not_separating`), so it does not separate. By parity duality, B→(f) + B→(f ⊕ PARITY) = n2ⁿ (`directed_add_twist`), the property B→ ≥ 2ⁿ is large (`bigInterface_large`; constructivity not formalized) and not useful against P/poly (`bigInterface_not_useful`). The device readings are unchanged (`ObligationCore.obligations_core`): P_TM ≠ NP_TM in the charged constant class, `SAT_dense ∉ Ppoly` in the non-uniform class. Missing: P_TM ≠ NP_TM (constant class) or `SAT_dense ∉ Ppoly` (non-uniform).",
+   "details": "Open. The charged constant devices of the frozen model have no decision interface. Hence, for dense SAT in the class of charged constant devices, the hypothesis is equivalent to P_TM ≠ NP_TM, and in any device class containing them it implies P_TM ≠ NP_TM; for every language in P_TM it is false. Bounded-degree binary graph storage costs at most a constant times the cut size. Phase XX: any superpolynomial physical-resource lower bound for SAT over such a class implies P_TM ≠ NP_TM. Phase XXII: for dense SAT in the charged constant class it is equivalent to the NP-verified reading of I-2 and to I-16. The manuscript turns interface growth into an energy bound through `lem:separator-price` (I-31), which is refuted for the frozen class, so a proof of I-32 would not by itself give that bound. 3 December 2026: in the polynomial-description class of Definition L.2 the hypothesis for dense SAT is exactly `SAT_dense ∉ Ppoly`; the original published Props. L.3/L.6/L.11 decide the evaluation of a fixed formula and are refuted in that reading (frozen readout model and published stationary semantics), Lemma L.13 fails (`C_Θ(F_n) = 0`) and contradicts Lemma L.9, and Lemmas K.4/L.1/L.10 fail in `d = 1`; in the stationary semantics the dense-SAT hypothesis, restricted to the Definition L.2 constant devices, is exactly `SAT_dense ∉ Ppoly`. 10 December 2026 (Phase XXXIV): the decider-independent cube reading (the directed boundary count of the accepted region, `CubeInterface.CubeGrowth`) holds for `SAT_dense` unconditionally with c₀ = 1/2 and γ = 1/3 (`cubeGrowth_SAT_dense`). It also holds for `PARITY ∈ P_TM` (`cubeGrowth_not_separating`), so it does not separate. By parity duality, B→(f) + B→(f ⊕ PARITY) = n2ⁿ (`directed_add_twist`), the property B→ ≥ 2ⁿ is large (`bigInterface_large`; constructivity not formalized) and not useful against P/poly (`bigInterface_not_useful`). The device readings are unchanged (`ObligationCore.obligations_core`): P_TM ≠ NP_TM in the charged constant class, `SAT_dense ∉ Ppoly` in the non-uniform class. Missing: P_TM ≠ NP_TM (constant class) or `SAT_dense ∉ Ppoly` (non-uniform). 10 December 2026 (Phase XXXV): under the Definition L.2 mesh semantics, the separator measure of a field whose decision region is constant on the open cells of spacing h is at most 2(⌊L/h⌋+1)L, independent of the number of inputs, of the number of configurations and of any expansion property (`GeometricConfinement.sep_le_mesh_real`). With polynomially bounded box side and inverse spacing, the hypothesis holds for a language exactly when no device of the class decides it (`meshGrowth_iff`), so its geometric content is vacuous; a bandlimited reading gives the bound 4KL (paper proof in the phase note, not formalized). The frozen `ExpanderGrowth` quantifies γ over ℕ, which is stronger than the published real γ > 0; `ExpanderGrowthReal`, `expanderGrowth_toReal` and `meshGrowthReal_iff` cover the published form. The cube excess is not invariant under re-encoding (`RepresentationInvariance.cubeExcess_not_invariant`), and a locked basin with a linear violation barrier cannot be realized by a local medium in fixed dimension (`LocalityBarrier.grid_barrier`). Missing: P_TM ≠ NP_TM (constant class) or `SAT_dense ∉ Ppoly` (non-uniform).",
    "refs": {
     "ExpanderInterface.expanderGrowth_SAT_iff": [
      {
@@ -1763,7 +1763,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L119",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L120",
    "historical": {
     "title": "Hyp. `prop:locked-expander-full`",
     "claim": "encoding-uniform interface growth 2^{γn}",
@@ -1791,7 +1791,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L120",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L121",
    "conditional": {
     "kind": "open",
     "note": "Verified: the price inequality and the area-growth hypothesis, both quantified over every decider, give C_Θ(L,n) ≥ κ₀c₀2^{γn}. Not proved: either hypothesis for a concrete language."
@@ -1821,7 +1821,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L121"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L122"
   },
   {
    "id": "I-35",
@@ -1845,7 +1845,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L122",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L123",
    "conditional": {
     "kind": "open",
     "note": "Verified: under the same-class identifications, a separation gives P ≠ NP. Not proved: the separation."
@@ -1868,7 +1868,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L123"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L124"
   },
   {
    "id": "I-37",
@@ -1985,7 +1985,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L124",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L125",
    "formalized": {
     "pr": 95,
     "decl": "SpatialLocking.sat_iff_locked",
@@ -2040,7 +2040,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L125"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L126"
   },
   {
    "id": "I-39",
@@ -2080,7 +2080,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L126"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L127"
   },
   {
    "id": "I-40",
@@ -2099,7 +2099,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L127"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L128"
   },
   {
    "id": "I-41",
@@ -2125,7 +2125,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L128",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L129",
    "conditional": {
     "kind": "open",
     "note": "Verified: physical NP membership plus asymptotic hardness against every decider gives a physical separation; the fixed-n impossibility remark is unconditional. Not proved: the hardness premise."
@@ -2148,7 +2148,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L154"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L155"
   },
   {
    "id": "II-2",
@@ -2174,7 +2174,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L155"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L156"
   },
   {
    "id": "II-3",
@@ -2193,7 +2193,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L156"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L157"
   },
   {
    "id": "II-4",
@@ -2219,7 +2219,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L157"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L158"
   },
   {
    "id": "II-5",
@@ -2238,7 +2238,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L158"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L159"
   },
   {
    "id": "II-6",
@@ -2257,7 +2257,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L159"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L160"
   },
   {
    "id": "II-7",
@@ -2290,7 +2290,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L160",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L161",
    "amended": {
     "pr": 45,
     "scope": "Quantifier range corrected from all t ≥ 0 to 0 ≤ t ≤ L(n). The corrected theorem was already kernel-checked; the manuscript now states it.",
@@ -2369,7 +2369,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L161",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L162",
    "amended": {
     "pr": 45,
     "scope": "Same correction: C_{2t} encodes the configuration for 0 ≤ t ≤ L(n), and the two-step identity holds while the head stays in Λ_n.",
@@ -2448,7 +2448,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L162"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L163"
   },
   {
    "id": "II-10",
@@ -2516,7 +2516,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L163",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L164",
    "formalized": {
     "pr": 73,
     "decl": "TwoPhasePolynomialWriter.originalWM_decides",
@@ -2608,7 +2608,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L164"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L165"
   },
   {
    "id": "II-12",
@@ -2634,7 +2634,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L165",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L166",
    "historical": {
     "title": "Cor. `cor:pwcc_equals_pturing`",
     "claim": "P_WCC = P_Turing",
@@ -2684,7 +2684,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L166"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L167"
   },
   {
    "id": "II-14",
@@ -2703,7 +2703,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L167"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L168"
   },
   {
    "id": "II-15",
@@ -2729,7 +2729,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L168"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L169"
   },
   {
    "id": "II-16",
@@ -2748,7 +2748,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L169",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L170",
    "conditional": {
     "kind": "open",
     "note": "Verified: a language in NP^disc \\ P^disc implies P ≠ NP. Not proved: the existence of such a language, which the proved class equalities make equivalent to P ≠ NP."
@@ -2792,7 +2792,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L170",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L171",
    "amended": {
     "pr": 45,
     "scope": "Time bound corrected from c·n^k to c·max(n,1)^k. With the original bound, n = 0 forced T_M(0) = 0 and P_Turing degenerated to {∅, Σ*}.",
@@ -2866,7 +2866,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L171",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L172",
    "conditional": {
     "kind": "model",
     "note": "Verified from the manuscript's physical identities, stated as explicit hypotheses. The identities are modelling assumptions, not Lean theorems."
@@ -2896,7 +2896,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L172"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L173"
   },
   {
    "id": "II-20",
@@ -2915,7 +2915,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L173"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L174"
   },
   {
    "id": "II-21",
@@ -2934,7 +2934,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L174",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L175",
    "conditional": {
     "kind": "model",
     "note": "Verified with the independent-lane premise as an explicit hypothesis. The premise is a modelling assumption."
@@ -2957,7 +2957,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L175"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L176"
   },
   {
    "id": "II-23",
@@ -2983,7 +2983,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L176",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L177",
    "conditional": {
     "kind": "model",
     "note": "Verified under the explicit counting premise T_W ≤ N_updates + 1 and the capacity premises, which are modelling assumptions."
@@ -3013,7 +3013,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L177",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L178",
    "conditional": {
     "kind": "open",
     "note": "Assumes polynomial physical resources, the capacity law, uniform simulation with counted update rounds, and P_Turing ≠ NP_Turing."
@@ -3065,7 +3065,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L178"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L179"
   },
   {
    "id": "II-26",
@@ -3112,7 +3112,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L179"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L180"
   },
   {
    "id": "II-27",
@@ -3131,7 +3131,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L180",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L181",
    "conditional": {
     "kind": "model",
     "note": "Verified through phys_step_ceiling, under the same capacity and counting premises as II-23."
@@ -3161,7 +3161,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L181"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L182"
   },
   {
    "id": "III-1",
@@ -3180,7 +3180,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L220"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L221"
   },
   {
    "id": "III-2",
@@ -3200,7 +3200,7 @@ window.PVNP_DATA = {
     ]
    },
    "same_as": "III-1",
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L221"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L222"
   },
   {
    "id": "III-3",
@@ -3219,7 +3219,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L222",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L223",
    "conditional": {
     "kind": "model",
     "note": "Verified: additivity of stored energy and a per-cell minimum c₀ give E_store ≥ n·c₀. Assumed: additivity and the per-cell bound."
@@ -3242,7 +3242,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L223"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L224"
   },
   {
    "id": "III-5",
@@ -3261,7 +3261,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L224"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L225"
   },
   {
    "id": "III-6",
@@ -3287,7 +3287,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L225"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L226"
   },
   {
    "id": "III-7",
@@ -3320,7 +3320,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L226"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L227"
   },
   {
    "id": "III-8",
@@ -3339,7 +3339,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L227"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L228"
   },
   {
    "id": "III-9",
@@ -3358,7 +3358,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L228"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L229"
   },
   {
    "id": "III-10",
@@ -3377,7 +3377,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L229"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L230"
   },
   {
    "id": "III-11",
@@ -3396,7 +3396,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L230",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L231",
    "conditional": {
     "kind": "model",
     "note": "Verified: an area lower bound A and the coercivity κ·area ≤ cost give C_Θ ≥ κA. Assumed: both bounds."
@@ -3419,7 +3419,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L231"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L232"
   },
   {
    "id": "III-13",
@@ -3438,7 +3438,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L232"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L233"
   },
   {
    "id": "III-14",
@@ -3464,7 +3464,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L233"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L234"
   },
   {
    "id": "III-15",
@@ -3490,7 +3490,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L234"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L235"
   },
   {
    "id": "III-16",
@@ -3509,7 +3509,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L235"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L236"
   },
   {
    "id": "III-17",
@@ -3528,7 +3528,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L236"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L237"
   },
   {
    "id": "III-18",
@@ -3547,7 +3547,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L237"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L238"
   },
   {
    "id": "III-19",
@@ -3566,7 +3566,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L238"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L239"
   },
   {
    "id": "III-20",
@@ -3592,7 +3592,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L239"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L240"
   },
   {
    "id": "III-21",
@@ -3611,7 +3611,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L240"
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L241"
   },
   {
    "id": "III-22",
@@ -3637,7 +3637,7 @@ window.PVNP_DATA = {
      }
     ]
    },
-   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L241",
+   "source": "https://github.com/rickyjreyes/PVNP/blob/main/pvnp/proofs/manuscript-lean-inventory.md?plain=1#L242",
    "reclassified": {
     "pr": 91,
     "from": "Open",
@@ -4055,6 +4055,66 @@ window.PVNP_DATA = {
    "line": 336,
    "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/CubeInterface.lean#L336",
    "audited": true
+  },
+  {
+   "title": "No invariant weaker than the classical question",
+   "decl": "RepresentationInvariance.separating_invariant_iff",
+   "pr": 150,
+   "statement": "A property of languages that is invariant under polynomial-time re-encoding and separates SAT_dense from one nontrivial polynomial-time language exists if and only if P_TM ≠ NP_TM, because all nontrivial languages of P_TM are polynomially equivalent. The I-2 order and I-32 cube-interface measures are not invariant. No separation is claimed.",
+   "file": "lean/PVNP/RepresentationInvariance.lean",
+   "line": 253,
+   "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/RepresentationInvariance.lean#L253",
+   "audited": true
+  },
+  {
+   "title": "Lower-bound transfer and the C9.3 invariant",
+   "decl": "ResourceTransfer.four_properties_iff",
+   "pr": 150,
+   "statement": "Lower bounds proved in a representation transfer to Turing machines exactly when the representation is complete; a sound representation is either complete, and then its SAT_dense lower bound is P_TM ≠ NP_TM, or it has a lower bound for a polynomial-time language. A complete representation with a superpolynomial SAT_dense lower bound (the invariant sought in registry C9.3) exists iff P_TM ≠ NP_TM.",
+   "file": "lean/PVNP/ResourceTransfer.lean",
+   "line": 270,
+   "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/ResourceTransfer.lean#L270",
+   "audited": true
+  },
+  {
+   "title": "Mesh interface bound and the vacuity of I-32",
+   "decl": "GeometricConfinement.meshGrowth_iff",
+   "pr": 150,
+   "statement": "A field whose decision region is constant on the cells of a mesh of spacing h has separator measure at most 2(⌊L/h⌋+1)L in a box of side L, whatever the number of configurations. With polynomial box side and inverse spacing, the I-32 growth hypothesis holds exactly when the device class has no decider of the language: an upper bound, not a lower bound.",
+   "file": "lean/PVNP/GeometricConfinement.lean",
+   "line": 235,
+   "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/GeometricConfinement.lean#L235",
+   "audited": true
+  },
+  {
+   "title": "Locality forbids linear energy barriers",
+   "decl": "LocalityBarrier.grid_barrier",
+   "pr": 150,
+   "statement": "Any two codewords of a local check system on a (D+1)-dimensional grid are joined by single-flip paths violating at most (r+1)q n^(D/(D+1)) checks, so no local code in a fixed dimension has a linear energy barrier; the non-local complete code needs ⌊n/2⌋⌈n/2⌉. Unconditional, and not a computational lower bound.",
+   "file": "lean/PVNP/LocalityBarrier.lean",
+   "line": 272,
+   "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/LocalityBarrier.lean#L272",
+   "audited": true
+  },
+  {
+   "title": "The lattice carries no cost",
+   "decl": "ResourceTransfer.mem_P_TM_iff_oneBit",
+   "pr": 150,
+   "statement": "A language is in P_TM exactly when a uniform machine with one cell, one bit, radius 0 and dimension 1 decides it at lattice time 0. Stationary and dynamic decision give the same class, and the polynomial class does not depend on the dimension; the computation is carried by the charged encoder.",
+   "file": "lean/PVNP/ResourceTransfer.lean",
+   "line": 196,
+   "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/ResourceTransfer.lean#L196",
+   "audited": true
+  },
+  {
+   "title": "Obstruction graph",
+   "decl": "ObstructionGraph.obstruction_graph",
+   "pr": 150,
+   "statement": "One kernel-checked statement collecting the invariance–separation theorem, the non-invariance of the geometric measures, the transfer criterion and confinement dichotomy for every representation, both branches of the dichotomy, zero lattice cost, stationary = dynamic, dimension reduction and the unsoundness of an uncharged encoder. It proves no obligation.",
+   "file": "lean/PVNP/ObstructionGraph.lean",
+   "line": 127,
+   "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/ObstructionGraph.lean#L127",
+   "audited": true
   }
  ],
  "pending": [],
@@ -4088,7 +4148,7 @@ window.PVNP_DATA = {
   },
   {
    "title": "Classical P_TM ≠ NP_TM",
-   "statement": "Uniform Cook–Levin gives SATLowerBound ↔ P_TM ≠ NP_TM, and both are equivalent to the explicit arithmetical Π₂ sentence ∀ c k, ∃ x, R c k x = false, so the question is well posed. The Part I obligations I-2, I-16 and I-32 (charged constant class) are each equivalent to it. An unconditional proof of either side remains open.",
+   "statement": "Uniform Cook–Levin gives SATLowerBound ↔ P_TM ≠ NP_TM, and both are equivalent to the explicit arithmetical Π₂ sentence ∀ c k, ∃ x, R c k x = false, so the question is well posed. The Part I obligations I-2, I-16 and I-32 (charged constant class) are each equivalent to it, and so is the existence of a re-encoding-invariant property separating SAT_dense from a nontrivial polynomial-time language. An unconditional proof of either side remains open.",
    "decls": [
     {
      "name": "CookLevin.Gen.satLowerBound_iff_P_ne_NP",
@@ -4101,6 +4161,10 @@ window.PVNP_DATA = {
     {
      "name": "ObligationCore.obligations_core",
      "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/ObligationCore.lean#L58"
+    },
+    {
+     "name": "RepresentationInvariance.separating_invariant_iff",
+     "url": "https://github.com/rickyjreyes/PVNP/blob/main/lean/PVNP/RepresentationInvariance.lean#L253"
     }
    ],
    "formal": "Equivalence proved; separation open"

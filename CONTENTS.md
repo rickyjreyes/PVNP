@@ -43,6 +43,8 @@ The classical question itself is well posed: it is equivalent to an explicit ari
 
 The three remaining core obligations of Part I, I-2, I-16 and I-32, are each equivalent to `P_TM ≠ NP_TM` in their formal readings (I-32 in its non-uniform reading is the stronger `SAT_dense ∉ P/poly`). The interference mechanism and the two hardness invariants proposed for them are refuted as lower-bound tools ([I-2, I-16 and I-32: exact statements and new theorems](pvnp/proofs/phase-xxxiv-final-obligations.md)).
 
+The recurring dimensional, geometric, interface and encoding obstructions have one explanation. A lower bound in a sound model either fails to separate, because the model misses a polynomial-time language, or it is equivalent to `P_TM ≠ NP_TM`; and a re-encoding-invariant property separates `SAT_dense` from a polynomial-time language exactly when `P_TM ≠ NP_TM`. Under mesh semantics with polynomial resources the interface hypothesis I-32 has no geometric content, and local media in a fixed dimension have only sublinear energy barriers ([unified dimensional and representation obstruction](pvnp/proofs/phase-xxxv-unified-obstruction.md)).
+
 ## Lean verification
 
 [Lean overview](lean/README.md) · [Part I](lean/PVNP/PartI.lean) · [Part II](lean/PVNP/PartII.lean) · [Part III](lean/PVNP/PartIII.lean) · [Scope ledger](lean/formalization.yaml).
