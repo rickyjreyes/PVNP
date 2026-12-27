@@ -5,9 +5,7 @@
 ## 1. Source-model audit (do not conflate models)
 
 We used the two explicitly distinct models maintained in
-[rickyjreyes/wct-pde README](https://github.com/rickyjreyes/wct-pde/blob/main/README.md)
-and
-[projection_free.py](https://github.com/rickyjreyes/wct-pde/blob/main/src/wct_pde/projection_free.py).
+the README and `projection_free.py` of the author's unpublished PDE solver repository.
 
 **H (projection-free Hamiltonian rail, complex field):**
 \[
@@ -212,8 +210,8 @@ arbitrary-WCC SAT curvature lower bound, let alone P≠NP.
 
 ### Sources
 
-- [Maintained PDE models and Hamiltonian](https://github.com/rickyjreyes/wct-pde/blob/main/README.md).
-- [Projection-free complex-field equation](https://github.com/rickyjreyes/wct-pde/blob/main/src/wct_pde/projection_free.py).
-- [Real-gradient baseline equation](https://github.com/rickyjreyes/wct-pde/blob/main/docs/EQUATION_MAP.md).
+- Maintained PDE models and Hamiltonian (unpublished repository, README).
+- Projection-free complex-field equation (unpublished repository, `projection_free.py`).
+- Real-gradient baseline equation (unpublished repository, `EQUATION_MAP.md`).
 - [Source-model matrix and limits](https://github.com/rickyjreyes/geometry_of_resonance/blob/main/docs/foundational/FOUNDATIONAL_ACTION_AUDIT.md).
 - [Previous communication and countermodel attempts](curvature-communication-bridge.md).

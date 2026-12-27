@@ -9,7 +9,7 @@ The maintained complex-field Hamiltonian
 i\partial_t\psi=(\Delta+\kappa)^2\psi
    -\beta|\psi|^2\psi+\gamma|\psi|^4\psi
 \]
-has conserved mass \(\|\psi(t)\|_2^2=M\) on smooth unforced periodic solutions. This model is an independent maintained PDE rail, not automatically the original WCT action or every WCC device. [Equation source](https://github.com/rickyjreyes/wct-pde/blob/main/src/wct_pde/projection_free.py).
+has conserved mass \(\|\psi(t)\|_2^2=M\) on smooth unforced periodic solutions. This model is an independent maintained PDE rail, not automatically the original WCT action or every WCC device. Equation source: `projection_free.py` in the author's unpublished PDE solver repository.
 
 At a declared readout instant \(t_*\), the receiver observes the orthogonal projection \(P_D\psi\) onto a **specified complex \(D\)-dimensional spectral subspace**. Here \(D\ge1\). Parseval gives
 \[

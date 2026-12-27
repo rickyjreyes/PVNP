@@ -6,7 +6,7 @@
 
 ## 1. Governing equation and resource rails
 
-The maintained, separate projection-free rail of [wct-pde](https://github.com/rickyjreyes/wct-pde/blob/main/src/wct_pde/projection_free.py) is
+The maintained, separate projection-free rail of the author's unpublished PDE solver repository is
 \[
 i\partial_t\psi=(\Delta+\kappa)^2\psi-\beta|\psi|^2\psi+\gamma|\psi|^4\psi,
 \quad \kappa=k_\star^2,\quad \beta,\gamma>0 .
@@ -185,7 +185,6 @@ Poincaré, or the nonlinear complex Lipschitz estimate.** Those are
 analytical arguments documented above.
 
 Equation source:
-[rickyjreyes/wct-pde projection_free.py](https://github.com/rickyjreyes/wct-pde/blob/main/src/wct_pde/projection_free.py)
-and [model README](https://github.com/rickyjreyes/wct-pde/blob/main/README.md).
+`projection_free.py` and the model README in the author's unpublished PDE solver repository.
 Related prior result:
 [WCT Hamiltonian transport note](wct-pde-transport-bound.md).
