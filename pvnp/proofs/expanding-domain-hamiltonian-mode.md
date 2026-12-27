@@ -9,7 +9,7 @@ Take the actual separately maintained projection-free WCT Hamiltonian
 i\partial_t u=(\Delta+\kappa)^2u-\beta|u|^2u+\gamma|u|^4u,
 \qquad \kappa>0,\ \beta,\gamma>0.
 \]
-It is implemented in [wct-pde](https://github.com/rickyjreyes/wct-pde/blob/main/src/wct_pde/projection_free.py), not identified with the full S004 parent action.
+It is implemented in `projection_free.py` in the author's unpublished PDE solver repository, not identified with the full S004 parent action.
 
 Let \(\Omega_L=(\mathbb R/L\mathbb Z)^2\) with volume \(V=L^2\).
 Fix mass \(M>0\) independent of \(L\). Take
