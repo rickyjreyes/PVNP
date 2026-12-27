@@ -56,3 +56,12 @@ Create the actual record in the gitignored
 `.release-verification/publication-approval.json` and use
 `python3 scripts/check_publication_approval.py --require-approved`
 only after the active approved licenses and all review gates exist.
+
+## Addendum, 27 December 2026: proposals not adopted
+
+This dated note supersedes the working recommendation above, which is kept unchanged as a record.
+The BSD-3-Clause and CC BY 4.0 proposals were not adopted, and no permission was ever granted under
+them. The root [LICENSE](../LICENSE) now sets the terms: all rights reserved, with a limited
+permission for non-commercial scientific review and replication. It is a custom licence that legal
+counsel has not yet reviewed. Works published elsewhere, such as Zenodo preprints, keep the licences
+they were published under.
