@@ -1,0 +1,32 @@
+{
+  "repository": "PVNP",
+  "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+  "comparison_receipt": {
+    "name": "PVNP Lean supporting theorems",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "id": 48685048068,
+    "url": "https://github.com/rickyjreyes/PVNP/actions/runs/48685048068",
+    "changed": []
+  },
+  "lean_files": 303,
+  "lexical_declarations": 8275,
+  "coverage_classes": {
+    "unreviewed": 8187,
+    "existing-ledger-reference": 65,
+    "new-root-mapped": 23
+  },
+  "theorem_lemma_source_count": 5547,
+  "marker_files": 0,
+  "new_mapped_roots": 23,
+  "existing_tex": [
+    "pvnp/papers/consolidated-wave-computation/main.tex",
+    "pvnp/papers/part-i-curvature-bounded-wave-computation/main.tex",
+    "pvnp/papers/part-ii-discrete-wcc-turing-equivalence/main.tex",
+    "pvnp/papers/part-iii-physical-complexity-reassessment/main.tex",
+    "pvnp/papers/supplement-fixed-mass-nodal-coercivity/main.tex"
+  ],
+  "existing_pdf_paths_including_mirrors": [
+    "pvnp/preprints/consolidated-wave-computation/paper.pdf"
+  ],
+  "declaration_scan": "Heuristic lexical record only; not Lean environment enumeration. Local declarations, generated names, other constructors and signatures may be missed; private names are not kernel mangled. Marker flags include textual occurrences, not transitive dependencies. No per-declaration validation or novelty status inferred. All unreviewed and related-module-only rows remain open. Historical ledgers may be stale; existing-ledger-reference is not a verified coverage percentage."
+}

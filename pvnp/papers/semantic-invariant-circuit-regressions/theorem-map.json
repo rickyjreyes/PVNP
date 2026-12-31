@@ -1,0 +1,209 @@
+[
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.not_Ppoly_of_invariant",
+    "label": "thm:sound",
+    "scope": "Soundness.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.circuitComplexity_bounded",
+    "label": "thm:sound",
+    "scope": "Complexity itself meets the circuit bound; text after theorem.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.exists_hasSize",
+    "label": "thm:sound",
+    "scope": "Existence of circuits for all truth tables; text after theorem.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.superpoly_circuitComplexity_iff",
+    "label": "thm:sound",
+    "scope": "Equivalence for the exact circuit invariant; text after theorem.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.resid_le_two_pow_card",
+    "label": "thm:ip",
+    "scope": "General counting upper bound.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.halfResid_ip",
+    "label": "thm:ip",
+    "scope": "Lower bound; equality uses the preceding upper bound.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.ip_hasSize",
+    "label": "thm:ip",
+    "scope": "Exact register count.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.halfResid_not_bounded",
+    "label": "thm:ip",
+    "scope": "Failure of circuit-boundedness.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.mobSupp_or",
+    "label": "thm:or",
+    "scope": "Support count.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.or_hasSize",
+    "label": "thm:or",
+    "scope": "Register count.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.mobSupp_not_bounded",
+    "label": "thm:or",
+    "scope": "Failure of circuit-boundedness.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.resid_qf_ge",
+    "label": "thm:quad",
+    "scope": "Every balanced partition.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.minResid_qf",
+    "label": "thm:quad",
+    "scope": "Minimum over all balanced partitions.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.qf_hasSize",
+    "label": "thm:quad",
+    "scope": "Register count.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.minResid_not_bounded",
+    "label": "thm:quad",
+    "scope": "Failure of circuit-boundedness.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.effZero_of_Ppoly",
+    "label": "prop:tseitin",
+    "scope": "Admissible family of polynomial circuit language.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.effZero_of_NP_TM",
+    "label": "prop:tseitin",
+    "scope": "Uniform NP verifier simulation and constraint representation.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.halfResid_fails",
+    "label": "prop:tseitin",
+    "scope": "Admissible regression following proposition.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.mobSupp_fails",
+    "label": "prop:tseitin",
+    "scope": "Admissible regression following proposition.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.minResid_fails",
+    "label": "prop:tseitin",
+    "scope": "Admissible regression following proposition.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.exists_admissible_not_Ppoly_iff",
+    "label": "thm:equiv",
+    "scope": "Equivalence with nonuniform dense SAT lower bound.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.circuitComplexity_program_iff",
+    "label": "thm:equiv",
+    "scope": "Equivalent program for the exact circuit invariant.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InvariantRegression",
+    "name": "PVNP.InvariantRegression.program_transfer_admissible",
+    "label": "thm:equiv",
+    "scope": "Conditional WCC and lower-bound transfer, using existing discrete equivalences.",
+    "file": "lean/PVNP/InvariantRegression.lean",
+    "manuscript": "pvnp/papers/semantic-invariant-circuit-regressions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  }
+]

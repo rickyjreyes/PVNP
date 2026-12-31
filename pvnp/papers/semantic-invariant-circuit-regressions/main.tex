@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Semantic Invariants of Boolean Functions: A Lower-Bound Criterion and Three Counterexamples}
+\author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A semantic invariant of Boolean functions can certify a nonuniform circuit lower bound only if the invariant is uniformly polynomially bounded in circuit size and input length. We give a soundness proof for this method and three counterexamples to candidate invariants: a fixed balanced residual count, the real multilinear support size, and the minimum residual count over all balanced partitions. Explicit polynomial-size circuits compute each counterexample family; the final family has exponentially many distinct residuals in the square root of the input length for every balanced partition. Tseitin constraints realize each easy language as an admissible effective zero set. These results explain why counting distinguishable states or interaction terms alone cannot settle a circuit lower bound. We give the proof and Lean correspondence without claiming a solution to P versus NP.
+\end{abstract}
+\noindent\textbf{Keywords:} circuit complexity, residual functions, nonuniform computation, Boolean functions, Lean 4.\\
+\textbf{MSC 2020:} 68Q15, 68Q17, 68V15.
+
+\section{Introduction}
+Semantic complexity measures are attractive because they do not depend on the representation of a computation. However, a measure that is large on a language in $\mathrm P/\mathrm{poly}$ cannot be polynomially bounded on all Boolean circuits. Communication complexity and multilinear representations provide standard tools for constructing such examples \cite{kn,odonnell}. We organize the examples and the conditional lower-bound program in the form of the maintained Lean development \cite{source}. The work is a verification and exposition of counterexamples and a soundness criterion; the classical nonuniform and uniform separation questions remain open.
+
+\section{The semantic-invariant program}
+Work with Boolean functions $f:\{0,1\}^n\to\{0,1\}$. The circuit model has ordered acyclic registers for inputs, constants, AND, OR and NOT. Its size $s$ counts all registers, including input reads. Let $\Phi(n,f)\in\mathbb N$ depend only on the truth table. Call it circuit-bounded if a polynomial $p$ with natural coefficients satisfies
+\[
+\Phi(n,f)\le p(n+s)
+\]
+for every circuit of size $s$ computing $f$. For a language $L\subseteq\{0,1\}^*$ let $f_n$ be its slice at length $n$. Say that $\Phi$ is superpolynomial on $L$ if for every natural-coefficient polynomial $q$, some $n$ has $\Phi(n,f_n)>q(n)$.
+
+\begin{theorem}\label{thm:sound}
+If $\Phi$ is circuit-bounded and superpolynomial on $L$, then $L\notin\mathrm P/\mathrm{poly}$.
+\end{theorem}
+\begin{proof}
+Otherwise choose a polynomial size bound $b(n)$ for circuits computing $f_n$. If the bound is given only for sufficiently large $n$, enlarge its constant to cover the finitely many smaller lengths (each finite Boolean function has a circuit). Natural-coefficient polynomials are nondecreasing on $\mathbb N$. Thus $\Phi(n,f_n)\le p(n+b(n))$ for every $n$. The right side is itself a polynomial, contradicting the definition of superpolynomial growth.
+\end{proof}
+
+Let $C(f)$ be the least circuit size computing $f$, which exists by the disjunctive normal form construction and well-ordering. The invariant $C$ is circuit-bounded by $p(t)=t$, while superpolynomial growth of $C(f_n)$ is equivalent to $L\notin\mathrm P/\mathrm{poly}$. It therefore supplies a valid criterion without an independent method for establishing the growth.
+
+\section{Residual count at a fixed partition}
+For a set $A$ of input positions let $B$ be its complement. For $a\in\{0,1\}^A$ define $f_a(b)=f(a,b)$ on $\{0,1\}^B$. Write $R_A(f)=|\{f_a:a\in\{0,1\}^A\}|$. This is the number of distinct rows of the communication matrix. Always $R_A(f)\le2^{|A|}$ because each row is indexed by an assignment on $A$.
+
+\begin{theorem}\label{thm:ip}
+The function $I_m(x,y)=\bigoplus_{j=1}^m x_j y_j$ on $2m$ input bits has $R_A(I_m)=2^m$ for $A$ the first $m$ positions. It is computed by a circuit of size $7m+1$ in the stated register model. Hence the residual count for the first half partition is not circuit-bounded.
+\end{theorem}
+\begin{proof}
+For two different assignments $x,x'$ choose an index $j$ where they differ. Probe $y=e_j$ to obtain outputs $x_j$ and $x'_j$. Every assignment gives a distinct row, yielding $2^m$ rows. The count cannot exceed $2^m$ by the general bound. A circuit starts with a false accumulator. For each $j$, read $x_j,y_j$ (two registers), form their AND $t$ (one), and use four registers to compute $r\oplus t=(r\lor t)\land\neg(r\land t)$ from the previous accumulator $r$. Induction on the block verifies the parity and gives the claimed register count. If the invariant were circuit-bounded, $2^m\le p(2m+7m+1)$ for all $m$, impossible since exponential growth dominates every fixed polynomial. 
+\end{proof}
+
+\section{Multilinear support}
+Use the real multilinear expansion of a $\{0,1\}$-valued function on the Boolean cube,
+\[
+f(x)=\sum_{S\subseteq[n]}c_S \prod_{i\in S}x_i,\quad
+c_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}f(1_T).
+\]
+Uniqueness follows by substituting each $1_T$ and applying Boolean-lattice M\"obius inversion, or by recursion on $|T|$. Let $M(f)$ count the nonzero coefficients. This basis is the source's real-valued indicator basis, distinct from the $\{-1,1\}$ Walsh basis.
+
+\begin{theorem}\label{thm:or}
+The disjunction $O_n(x)=x_1\lor\cdots\lor x_n$ has $M(O_n)=2^n-1$ and a circuit of size $2n+1$. Therefore the multilinear support invariant is not circuit-bounded.
+\end{theorem}
+\begin{proof}
+On the Boolean cube, $O_n=1-\prod_{i=1}^n(1-x_i)$. Expanding the product gives coefficient zero for the empty set and $(-1)^{|S|+1}$ for each nonempty $S$. Uniqueness of the expansion proves the support count, including $n=0$. A false initial accumulator followed by an input read and one OR per input realizes the stated circuit. The inequalities $2^n-1\le p(3n+1)$ cannot hold for all $n$.
+\end{proof}
+
+\section{Residual count across every balanced partition}
+The first-half residual invariant depends on input order. To remove this dependence set $R_{\min}(f)=\min_{|A|=\lfloor N/2\rfloor}R_A(f)$ on $N$ inputs. Consider
+\[
+Q_n(x,Z)=\bigoplus_{1\le i,j\le n} Z_{ij}x_i x_j ,
+\quad N=n+n^2 ,
+\]
+with all $n^2$ coefficient bits independent.
+
+\begin{theorem}\label{thm:quad}
+For $n=4m+4$ every balanced partition $A,B$ of the $N$ input bits satisfies $R_A(Q_n)\ge 2^m$. A circuit computing $Q_n$ has size $9n^2+1$. Consequently $R_{\min}$ is not circuit-bounded.
+\end{theorem}
+\begin{proof}
+We may suppose $m\ge1$; for $m=0$ there is at least one row. The input count $N=n(n+1)$ is even. First suppose each side contains at least $m$ of the $x$ variables. Choose distinct indices $i_1,\ldots,i_m$ for $x$ on $A$ and $j_1,\ldots,j_m$ for $x$ on $B$. Fix $Z_{i_t j_t}=1$ for each $t$ and every other entry to zero. This restriction is an inner product between the chosen $x$ bits. Fix the other $x$ variables to zero. The restricted communication matrix has $2^m$ distinct rows by Theorem~\ref{thm:ip}. A restriction can only delete rows or identify formerly distinct rows through deleting columns, so the unrestricted count is at least as large.
+
+Suppose instead one side, call it $S$, contains at most $m-1$ of the $x$ variables. The other side is $T$. Since $|S|=N/2$, there are at least $N/2-(m-1)$ variables $Z_{ij}$ on $S$. Discard entries whose row variable $x_i$ is on $S$ (at most $n(m-1)$ entries) and diagonal entries $i=j$ (at most $n$). At least
+\[
+N/2-(m-1)-nm \ge nm
+\]
+remain: subtracting the last $nm$ gives $(n^2+n)/2-2nm-m+1>0$ using $n=4m+4$. Partition the remaining entries by their column index $j$. By pigeonhole there exists $j$ with at least $m$ different row indices $i_t\ne j$, each $x_{i_t}$ on $T$ and $Z_{i_t j}$ on $S$. Fix $x_j=1$, all other coefficient bits to zero, and unused $x$ bits to zero. Each surviving monomial is $Z_{i_t j}x_{i_t}$, and no selected row equals the anchor. This restriction is again an inner product of $m$ bits on each side of the original partition. It has $2^m$ distinct rows regardless of which side indexes rows. This proves the bound in all cases.
+
+For the size claim, start with a false accumulator and process all ordered pairs $(i,j)$. Read the three inputs $Z_{ij},x_i,x_j$, compute their conjunction using two AND registers, and compute the new XOR accumulator in four registers as above. Induction over the $n^2$ pairs proves the output expression and count $9n^2+1$. Polynomial circuit-boundedness would imply $2^m\le p(N+9n^2+1)$ for all $m$; the argument of $p$ is quadratic in $m$, another contradiction.
+\end{proof}
+The last example defeats this partition-independent counting measure even on easy functions. It does not give a lower bound against unrestricted Boolean circuits; the register constructions show why.
+
+\section{Effective zero sets and admissibility}
+An admissible family consists of finite CNFs $F_n(x,y)$ with $n$ designated input variables, polynomially many variables overall, and polynomially many clauses (all literal indices lie within the variable bound). Its effective zero language has slice
+\[
+L_F\cap\{0,1\}^n=\{x:\exists y,\ F_n(x,y)=1\}.
+\]
+Equivalently a nonnegative unsatisfied-clause count has minimum zero over $y$. The formal source defines membership by appending the unit clauses fixing $x$.
+
+\begin{proposition}\label{prop:tseitin}
+Every $\mathrm P/\mathrm{poly}$ language has such an admissible family. Moreover the effective-zero-set construction ranges over an $\mathrm{NP}/\mathrm{poly}$-type predicate (the formulas may depend nonuniformly on length). In particular every uniform NP language has an admissible family.
+\end{proposition}
+\begin{proof}
+Take a circuit per input length. Introduce variables for register outputs and clauses enforcing each equality. A constant needs one unit clause, equality to a designated input two implications, NOT two clauses, and a two-input AND or OR three clauses. For instance $v=a\land b$ is equivalent to $(\neg v\lor a)\land(\neg v\lor b)\land(v\lor\neg a\lor\neg b)$. Force the final output true by a unit clause. An evaluation gives a satisfying extension exactly on accepting inputs: the reverse direction is induction in register order. Reindex the first $n$ variables to be the inputs and add an unused variable if necessary to ensure the total exceeds $n$. Variables and clauses are polynomial in $n+s$. For uniform NP use the standard polynomial-size circuit for the polynomial-time verifier with polynomially many witness inputs \cite{arora}, then allow witness and register bits existentially. The same size bounds apply. This argument uses only the verifier-to-circuit simulation and standard Tseitin encoding; the source supplies register-level implementations.
+\end{proof}
+
+For the three counterexamples choose the easy languages with the displayed functions at input lengths $2m$, $n$, and $n+n^2$ respectively, and false on unused lengths. The circuit constructions give polynomial bounds at every length. Proposition~\ref{prop:tseitin} realizes them by admissible families. Their invariants are superpolynomial on the exhibited lengths, since these lengths are polynomial in the respective parameter. Thus each regression produces a counterexample within effective zero sets, not merely an isolated truth table.
+
+\begin{theorem}\label{thm:equiv}
+There is an admissible $F$ with $L_F\notin\mathrm P/\mathrm{poly}$ if and only if the dense SAT language is outside $\mathrm P/\mathrm{poly}$.
+\end{theorem}
+\begin{proof}
+If dense SAT has polynomial-size circuits, then for each $n$ hardwire the polynomial-size CNF $F_n$, append the $n$ input-dependent unit clauses, and apply the dense SAT circuit to the encoding. For fixed $n$, the dense encoding of the hardwired clauses and the $n$ unit clauses has a common polynomial length determined by the variable bound and clause count. Its bits are constants or input bits (and possibly their negations), so encoding and fixing input literals have polynomial circuit cost. Thus $L_F$ has polynomial-size circuits. Conversely, dense SAT is in NP and by Proposition~\ref{prop:tseitin} is itself the effective zero set of an admissible family. If it is outside $\mathrm P/\mathrm{poly}$, this family witnesses the other side.
+\end{proof}
+Together with Theorem~\ref{thm:sound}, this proves that a circuit-bounded invariant exhibiting superpolynomial growth on an admissible family would establish nonuniform SAT hardness. The repository also proves a conditional transfer to its discrete WCC classes via the established discrete simulation theorems. For circuit complexity itself, the existence of such a family is equivalent to the nonuniform SAT lower-bound goal. The construction does not produce such a hard family. In particular the three counterexamples disprove circuit-boundedness of the candidate invariants and do not prove classical P versus NP or a physical separation. 
+
+
+\appendix
+\section{Formal statement correspondence and reproducibility}
+The source snapshot is \cite{source}. Lean and Mathlib versions are v4.23.0.
+The list below names the exported theorem declarations supporting the
+numbered statements. Supplementary observations and human-readable
+rearrangements are distinguished in the text. The formal result
+is the precise Lean statement with its premises.
+
+The maintained Lean workflow succeeded at an earlier revision with identical Lean source files, toolchain and Lean workflow files. This is evidence for the unchanged source; a fresh build is pending.
+Successful run: \url{https://github.com/rickyjreyes/PVNP/actions/runs/48685048068}. Source: \url{https://github.com/rickyjreyes/PVNP/tree/962fadebfe5a969f2a6344e4f820da20fa9a63f3}. A fresh root-specific axiom audit on the manuscript branch is pending at drafting time.
+
+\paragraph{Module} \url{PVNP.InvariantRegression}.
+\begin{itemize}
+\item \url{PVNP.InvariantRegression.not_Ppoly_of_invariant}: statement~\ref{thm:sound}. Soundness.
+\item \url{PVNP.InvariantRegression.circuitComplexity_bounded}: statement~\ref{thm:sound}. Complexity itself meets the circuit bound; text after theorem.
+\item \url{PVNP.InvariantRegression.exists_hasSize}: statement~\ref{thm:sound}. Existence of circuits for all truth tables; text after theorem.
+\item \url{PVNP.InvariantRegression.superpoly_circuitComplexity_iff}: statement~\ref{thm:sound}. Equivalence for the exact circuit invariant; text after theorem.
+\item \url{PVNP.InvariantRegression.resid_le_two_pow_card}: statement~\ref{thm:ip}. General counting upper bound.
+\item \url{PVNP.InvariantRegression.halfResid_ip}: statement~\ref{thm:ip}. Lower bound; equality uses the preceding upper bound.
+\item \url{PVNP.InvariantRegression.ip_hasSize}: statement~\ref{thm:ip}. Exact register count.
+\item \url{PVNP.InvariantRegression.halfResid_not_bounded}: statement~\ref{thm:ip}. Failure of circuit-boundedness.
+\item \url{PVNP.InvariantRegression.mobSupp_or}: statement~\ref{thm:or}. Support count.
+\item \url{PVNP.InvariantRegression.or_hasSize}: statement~\ref{thm:or}. Register count.
+\item \url{PVNP.InvariantRegression.mobSupp_not_bounded}: statement~\ref{thm:or}. Failure of circuit-boundedness.
+\item \url{PVNP.InvariantRegression.resid_qf_ge}: statement~\ref{thm:quad}. Every balanced partition.
+\item \url{PVNP.InvariantRegression.minResid_qf}: statement~\ref{thm:quad}. Minimum over all balanced partitions.
+\item \url{PVNP.InvariantRegression.qf_hasSize}: statement~\ref{thm:quad}. Register count.
+\item \url{PVNP.InvariantRegression.minResid_not_bounded}: statement~\ref{thm:quad}. Failure of circuit-boundedness.
+\item \url{PVNP.InvariantRegression.effZero_of_Ppoly}: statement~\ref{prop:tseitin}. Admissible family of polynomial circuit language.
+\item \url{PVNP.InvariantRegression.effZero_of_NP_TM}: statement~\ref{prop:tseitin}. Uniform NP verifier simulation and constraint representation.
+\item \url{PVNP.InvariantRegression.halfResid_fails}: statement~\ref{prop:tseitin}. Admissible regression following proposition.
+\item \url{PVNP.InvariantRegression.mobSupp_fails}: statement~\ref{prop:tseitin}. Admissible regression following proposition.
+\item \url{PVNP.InvariantRegression.minResid_fails}: statement~\ref{prop:tseitin}. Admissible regression following proposition.
+\item \url{PVNP.InvariantRegression.exists_admissible_not_Ppoly_iff}: statement~\ref{thm:equiv}. Equivalence with nonuniform dense SAT lower bound.
+\item \url{PVNP.InvariantRegression.circuitComplexity_program_iff}: statement~\ref{thm:equiv}. Equivalent program for the exact circuit invariant.
+\item \url{PVNP.InvariantRegression.program_transfer_admissible}: statement~\ref{thm:equiv}. Conditional WCC and lower-bound transfer, using existing discrete equivalences.
+\end{itemize}
+
+\paragraph{Verification commands.}
+From the repository root, using the pinned toolchain (the cache download
+requires network access):
+\begin{verbatim}
+cd lean
+lake update
+lake exe cache get
+lake build
+lake env lean \
+  ../pvnp/papers/semantic-invariant-circuit-regressions/verify.lean
+\end{verbatim}
+Inspect all reported transitive axiom sets. Standard permitted dependencies
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+unresolved or extra axioms must be reported. Verify the root-specific CI
+receipt before labeling this manuscript fully verified.
+
+\paragraph{Attribution and review.}
+The mathematical results originate in the cited repository and are attributed
+to Richard J. Reyes. OpenAI ChatGPT (GPT-6.2) assisted with the present
+manuscript exposition, source comparison and typesetting. Earlier research
+model provenance is not asserted without additional records. This draft is
+prepared for author review and has not undergone independent peer review.
+\begin{thebibliography}{1}
+
+\bibitem{arora}
+Sanjeev Arora and Boaz Barak.
+\newblock {\em Computational Complexity: A Modern Approach}.
+\newblock Cambridge University Press, 2009.
+\newblock \url{https://doi.org/10.1017/CBO9780511804090}.
+
+\bibitem{kn}
+Eyal Kushilevitz and Noam Nisan.
+\newblock {\em Communication Complexity}.
+\newblock Cambridge University Press, 1997.
+\newblock ISBN 9780521029834.
+
+\bibitem{odonnell}
+Ryan O'Donnell.
+\newblock {\em Analysis of Boolean Functions}.
+\newblock Cambridge University Press, 2014.
+\newblock
+  \url{https://www.cambridge.org/core/books/analysis-of-boolean-functions/B05A66E4DCC778E02B84C16376F4D1FD}.
+
+\bibitem{source}
+Richard~J. Reyes.
+\newblock Pvnp: Lean source repository.
+\newblock
+  \url{https://github.com/rickyjreyes/PVNP/tree/962fadebfe5a969f2a6344e4f820da20fa9a63f3},
+  2026.
+\newblock Pinned source revision.
+
+\end{thebibliography}
+\end{document}
