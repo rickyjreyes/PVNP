@@ -1,0 +1,1062 @@
+[
+  {
+    "file": "lean/PVNP.lean",
+    "blob_sha": "1d95c4fa768fa20b36214807eb302a5acda22613",
+    "imports": [
+      "PVNP.PartI",
+      "PVNP.PartII",
+      "PVNP.PartIII",
+      "PVNP.PartIExtended",
+      "PVNP.PartIIExtended",
+      "PVNP.PartIIIExtended",
+      "PVNP.CurvatureBarrier",
+      "PVNP.Communication",
+      "PVNP.Tseitin",
+      "PVNP.PhysicalBounds",
+      "PVNP.CurvatureCommunication",
+      "PVNP.HamiltonianTransport",
+      "PVNP.PhaseObservability",
+      "PVNP.FixedMassNodal",
+      "PVNP.ExpandingDomain",
+      "PVNP.SplitSATCapacity",
+      "PVNP.CrossingCapacity",
+      "PVNP.CrossingTrace",
+      "PVNP.CrossingSplice",
+      "PVNP.CrossingDiagonal",
+      "PVNP.CrossingHennie",
+      "PVNP.CrossingSAT",
+      "PVNP.CrossingSATSets",
+      "PVNP.TMCellCompiler",
+      "PVNP.ReplayCost",
+      "PVNP.LocalityLowerBound",
+      "PVNP.RadiusCausality",
+      "PVNP.MultiStageCausality",
+      "PVNP.TMGlobal",
+      "PVNP.TMStayTrace",
+      "PVNP.MachineCode",
+      "PVNP.MachineDecoder",
+      "PVNP.MachineTableDecoder",
+      "PVNP.MachineDecoderSound",
+      "PVNP.FiniteWCCCode",
+      "PVNP.OracleObstruction",
+      "PVNP.TMHeadMotion",
+      "PVNP.TMHeadSupport",
+      "PVNP.TMHeadUniqueRight",
+      "PVNP.TMHeadUniqueLeft",
+      "PVNP.TMHeadStep",
+      "PVNP.TMMovingTrace",
+      "PVNP.DiscreteMachines",
+      "PVNP.TMtoWCC",
+      "PVNP.WCCtoTM",
+      "PVNP.ComplexityEquivalence",
+      "PVNP.MachineSerialization",
+      "PVNP.BandlimitedNoisyPacking",
+      "PVNP.FourierReceiverProjection",
+      "PVNP.DecisionVsEncodingCounterexample",
+      "PVNP.PartIIIAnalytic",
+      "PVNP.DiscreteCurvatureRail",
+      "PVNP.PhysicalComplexityClasses",
+      "PVNP.WitnessSizeUniformity",
+      "PVNP.FourierTorusReceiver",
+      "PVNP.PSubsetNP",
+      "PVNP.CircleSpectralGap",
+      "PVNP.WCTPlaneWave",
+      "PVNP.TMScan",
+      "PVNP.TMStackScan",
+      "PVNP.SATVerifier",
+      "PVNP.PartIIIHighFreq3D",
+      "PVNP.TransportCalculus",
+      "PVNP.ContinuumFlux",
+      "PVNP.ContinuumFluxBudget",
+      "PVNP.AnalogSplitSATCapacity",
+      "PVNP.R03_CurvatureComplexity",
+      "PVNP.R12_DiscreteEquivalence",
+      "PVNP.R13_PhysicalComplexity",
+      "PVNP.PhysicalModelAudit",
+      "PVNP.WCCRadius",
+      "PVNP.WCCGenerality",
+      "PVNP.WCCDFiniteSupport",
+      "PVNP.WCCDFiniteSnapshot",
+      "PVNP.WCCDFiniteWork",
+      "PVNP.SweepTM",
+      "PVNP.WCCDCyclic",
+      "PVNP.WCCDSweep",
+      "PVNP.WCCDSweepSteps",
+      "PVNP.WCCDSweepLoops",
+      "PVNP.WCCDSweepRound",
+      "PVNP.WCCDSweepBuild",
+      "PVNP.WCCDSweepMain",
+      "PVNP.PartIPsiSat",
+      "PVNP.PartISeparation",
+      "PVNP.WCTDependencyClosure",
+      "PVNP.PartILocality",
+      "PVNP.PartIDimLock",
+      "PVNP.PartIIManuscript",
+      "PVNP.ManuscriptRemarks",
+      "PVNP.PartIITuringModel",
+      "PVNP.PartIITwoPhase",
+      "PVNP.PartIIUniform",
+      "PVNP.UniformSimLib",
+      "PVNP.UniformSimProg",
+      "PVNP.UniformSimSem",
+      "PVNP.UniformSimMath",
+      "PVNP.UniformSimPre",
+      "PVNP.UniformSimGrow",
+      "PVNP.UniformSimLoad",
+      "PVNP.UniformSimInit",
+      "PVNP.UniformSimPack",
+      "PVNP.UniformSimRot",
+      "PVNP.UniformSimApply",
+      "PVNP.UniformSimRound",
+      "PVNP.UniformSimMain",
+      "PVNP.PartIIUniformEquiv",
+      "PVNP.WCTLattice",
+      "PVNP.WCTLatticeGlobalBounds",
+      "PVNP.WCTMeshScaling",
+      "PVNP.DecoderUniformity",
+      "PVNP.WCTLatticeGlobal",
+      "PVNP.TorusWellPosed",
+      "PVNP.TorusFlux",
+      "PVNP.PhysicalReadoutCapacity",
+      "PVNP.SATTarget",
+      "PVNP.TseitinSAT",
+      "PVNP.VerifierCrossing",
+      "PVNP.TMBooleanTableau",
+      "PVNP.SATProjection",
+      "PVNP.CrossingSATMatrix",
+      "PVNP.CookLevinTableau",
+      "PVNP.CookLevinKit",
+      "PVNP.CookLevinHorner",
+      "PVNP.CookLevinBits",
+      "PVNP.CookLevinMain",
+      "PVNP.CookLevinLabels",
+      "PVNP.CookLevinGen",
+      "PVNP.CookLevinDecide",
+      "PVNP.CookLevinUniform",
+      "PVNP.FiniteModification",
+      "PVNP.ConditionalNPSafety",
+      "PVNP.PhysicalDiagonal",
+      "PVNP.PhaseXIQuadratic",
+      "PVNP.ToroidalDiagonal",
+      "PVNP.PhaseLockScope",
+      "PVNP.CircuitCookLevin",
+      "PVNP.TwoPhaseDecoder",
+      "PVNP.TwoPhaseUniform",
+      "PVNP.TwoPhaseRadius",
+      "PVNP.PhasePenaltyMargin",
+      "PVNP.SeparatorPrice",
+      "PVNP.FiniteHorizonSAT",
+      "PVNP.QuadraticHorizon",
+      "PVNP.PhasePenaltyGap",
+      "PVNP.TwoPhaseWindowShape",
+      "PVNP.TwoPhaseWindowWord",
+      "PVNP.TwoPhaseConstantWindow",
+      "PVNP.TwoPhaseFixedWord",
+      "PVNP.TwoPhasePolynomialWriter",
+      "PVNP.TwoPhasePrefixWriter",
+      "PVNP.TwoPhasePolynomialFP",
+      "PVNP.ToroidalCNFLock",
+      "PVNP.SeparatorAmplitude",
+      "PVNP.ToroidalFiniteRows",
+      "PVNP.SeparatorNormalizedRay",
+      "PVNP.TwoPhasePolynomialExec",
+      "PVNP.TwoPhasePolynomialState",
+      "PVNP.TwoPhasePolynomialProgram",
+      "PVNP.TwoPhasePolynomialOutputs",
+      "PVNP.SeparatorFrozen",
+      "PVNP.ExpanderInterfaceBarrier",
+      "PVNP.TorusNoLocking",
+      "PVNP.DepthBarrier",
+      "PVNP.PhysicalSATReadout",
+      "PVNP.InterwovenSAT",
+      "PVNP.WCTSATDevice",
+      "PVNP.WCTSATScaling",
+      "PVNP.WCTSATBlind",
+      "PVNP.WCTLocalSATEnergy",
+      "PVNP.WCTDistributedSAT",
+      "PVNP.SATFalseWell",
+      "PVNP.TorusSpectralTail",
+      "PVNP.WCTRegularizedCeiling",
+      "PVNP.SpatialToroidalLocking",
+      "PVNP.SATDynamicsObstruction",
+      "PVNP.NonconstructibleFamily",
+      "PVNP.ContinuumPrecision",
+      "PVNP.SATForcedBarrier",
+      "PVNP.TorusGalerkinCertificate",
+      "PVNP.SATForcedEscape",
+      "PVNP.TorusGalerkinTrajectory",
+      "PVNP.FiniteNonlinearResidual",
+      "PVNP.CertifiedIntegrator",
+      "PVNP.WeakNormApproximation",
+      "PVNP.GalerkinConservation",
+      "PVNP.WeakGlobalComparison",
+      "PVNP.UniformGalerkinRadius",
+      "PVNP.RoundedStepBudget",
+      "PVNP.FiniteDetector",
+      "PVNP.RestrictedResourceBudget",
+      "PVNP.SidebandAmplification",
+      "PVNP.ExpTaylorAmplification",
+      "PVNP.ExpTaylorBits",
+      "PVNP.TaylorMajorant",
+      "PVNP.GalerkinTaylorNorm",
+      "PVNP.GalerkinTaylorSeries",
+      "PVNP.TaylorIntegrator",
+      "PVNP.SpatialModeCount",
+      "PVNP.AnalyticNorm",
+      "PVNP.AnalyticPropagation",
+      "PVNP.AnalyticSimulation",
+      "PVNP.SweepArith",
+      "PVNP.SweepMul",
+      "PVNP.FrozenResonance",
+      "PVNP.SweepDiv",
+      "PVNP.DetectorQuadratic",
+      "PVNP.DualResidual",
+      "PVNP.DetectorDynamic",
+      "PVNP.DetectorPDE",
+      "PVNP.SweepCompose",
+      "PVNP.SweepLens",
+      "PVNP.SweepFixMul",
+      "PVNP.AnalyticAlmostConservation",
+      "PVNP.SweepComplex",
+      "PVNP.SweepLoop",
+      "PVNP.SweepLayout",
+      "PVNP.SweepSDiv",
+      "PVNP.SweepGcd",
+      "PVNP.SweepRat",
+      "PVNP.SweepAccess",
+      "PVNP.SweepPoly",
+      "PVNP.SweepConv",
+      "PVNP.SweepPi",
+      "PVNP.SweepReg",
+      "PVNP.SweepRegLib",
+      "PVNP.EvalKron",
+      "PVNP.EvalTaylor",
+      "PVNP.EvalWords",
+      "PVNP.EvalLevel",
+      "PVNP.EvalRec",
+      "PVNP.EvalSpec",
+      "PVNP.EvalMode",
+      "PVNP.EvalOrder",
+      "PVNP.EvalStep",
+      "PVNP.EvalInteg",
+      "PVNP.EvalReadout",
+      "PVNP.EvalDevice",
+      "PVNP.EvalBudget",
+      "PVNP.EvalBounds",
+      "PVNP.EvalParams",
+      "PVNP.EvalSetup",
+      "PVNP.EvalStages",
+      "PVNP.EvalLoad",
+      "PVNP.EvalBoot",
+      "PVNP.EvalProg",
+      "PVNP.EvalRun",
+      "PVNP.EvalLink",
+      "PVNP.EvalMain",
+      "PVNP.EvalSize",
+      "PVNP.EvalChoose",
+      "PVNP.EvalSeparation",
+      "PVNP.EvalGauge",
+      "PVNP.PhysicalTMEmbedding",
+      "PVNP.ControlledSATRealization",
+      "PVNP.WCCDepthLowerBound",
+      "PVNP.InterfaceComplexity",
+      "PVNP.ActivityTradeoff",
+      "PVNP.DegreeFrontier",
+      "PVNP.LandscapeAccess",
+      "PVNP.RecursiveElimination",
+      "PVNP.ConservationCompatibility",
+      "PVNP.RelativizationBarrier",
+      "PVNP.NaturalProofsBarrier",
+      "PVNP.AlgebrizationBarrier",
+      "PVNP.LowerBoundFramework",
+      "PVNP.InterfaceScope",
+      "PVNP.MTMCompose",
+      "PVNP.LockedExpanderScope",
+      "PVNP.StationaryWitness",
+      "PVNP.MTMSubroutine",
+      "PVNP.SATSelfReduction",
+      "PVNP.SATSearchNative",
+      "PVNP.PublishedWCCDepth",
+      "PVNP.SATDecideNative",
+      "PVNP.MultiTape",
+      "PVNP.InvariantRegression",
+      "PVNP.WellPosedness",
+      "PVNP.InterferenceOrder",
+      "PVNP.CubeInterface",
+      "PVNP.ObligationCore",
+      "PVNP.LocalityBarrier",
+      "PVNP.RepresentationInvariance",
+      "PVNP.GeometricConfinement",
+      "PVNP.ResourceTransfer",
+      "PVNP.ObstructionGraph"
+    ],
+    "lexical_declarations": 0,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ActivityTradeoff.lean",
+    "blob_sha": "e2b041cb3f3c6e0fde138d9d9203601cdf2b1b22",
+    "imports": [
+      "PVNP.InterfaceComplexity"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/AlgebrizationBarrier.lean",
+    "blob_sha": "386dbabd557096d9f34340d3e0e656fd7f853240",
+    "imports": [
+      "PVNP.LandscapeAccess",
+      "Mathlib.Algebra.MvPolynomial.CommRing",
+      "Mathlib.Algebra.MvPolynomial.Degrees",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "Mathlib.Data.Fintype.Powerset"
+    ],
+    "lexical_declarations": 24,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/AnalogSplitSATCapacity.lean",
+    "blob_sha": "673ba3109c4fa6848d5511a279c75a7a69468401",
+    "imports": [
+      "PVNP.BandlimitedNoisyPacking",
+      "PVNP.SplitSATCapacity"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/AnalyticAlmostConservation.lean",
+    "blob_sha": "cfec41f714efaf35aff4fff30d024a1595d964da",
+    "imports": [
+      "PVNP.AnalyticSimulation",
+      "PVNP.UniformGalerkinRadius",
+      "PVNP.GalerkinConservation",
+      "PVNP.DetectorPDE"
+    ],
+    "lexical_declarations": 59,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/AnalyticNorm.lean",
+    "blob_sha": "56fef013c84dd26bb63ccad061e6e4f237f640fa",
+    "imports": [
+      "PVNP.GalerkinTaylorSeries"
+    ],
+    "lexical_declarations": 43,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/AnalyticPropagation.lean",
+    "blob_sha": "485dfd551b701512868b4cb6d586e2a6bf37085d",
+    "imports": [
+      "PVNP.AnalyticNorm"
+    ],
+    "lexical_declarations": 13,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/AnalyticSimulation.lean",
+    "blob_sha": "c1f3506cd89cc3b65f09ed0182c5f2aa90588e76",
+    "imports": [
+      "PVNP.AnalyticPropagation",
+      "PVNP.SpatialModeCount",
+      "PVNP.TaylorIntegrator"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/BandlimitedNoisyPacking.lean",
+    "blob_sha": "6466ce14ce9d3623d607d313729158df7fb13394",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/BooleanNetwork.lean",
+    "blob_sha": "f66e230b436647415e08579fb8e36b9bf438759e",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 16,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CertifiedIntegrator.lean",
+    "blob_sha": "66ce1c05a3b5918079b7a530d11564e58b4f8392",
+    "imports": [
+      "PVNP.FiniteNonlinearResidual"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CircleSpectralGap.lean",
+    "blob_sha": "7c379fed2c77eab9a7aa1718bb7ad2ee0ef29220",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CircuitCNF.lean",
+    "blob_sha": "9c60bb89a6cd0e3d680c21486b64807e94934a75",
+    "imports": [
+      "PVNP.BooleanNetwork",
+      "PVNP.CrossingSAT"
+    ],
+    "lexical_declarations": 21,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CircuitCookLevin.lean",
+    "blob_sha": "0b76843153e2c5d81da91ea89d429360026112bb",
+    "imports": [
+      "PVNP.TMCircuit"
+    ],
+    "lexical_declarations": 69,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/Circuits.lean",
+    "blob_sha": "4befd83f93050247ffd61d594348be346b384126",
+    "imports": [
+      "PVNP.SATTarget"
+    ],
+    "lexical_declarations": 23,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/Communication.lean",
+    "blob_sha": "fe736b92f10a3021a5d865a76abc8818f0c2dc89",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ComplexityEquivalence.lean",
+    "blob_sha": "392ddea662115489ead57387ef66076bcd83141b",
+    "imports": [
+      "PVNP.TMtoWCC",
+      "PVNP.WCCtoTM"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ConditionalNPSafety.lean",
+    "blob_sha": "5f56ac595e179ef42850c216f887c98f10086f5a",
+    "imports": [
+      "PVNP.FiniteModification",
+      "PVNP.CookLevinUniform",
+      "PVNP.PartIIManuscript",
+      "PVNP.PartIIUniformEquiv"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ConservationCompatibility.lean",
+    "blob_sha": "4e48f98b60f829ac11438b32003bdc6c2f8fdb64",
+    "imports": [
+      "PVNP.RecursiveElimination",
+      "PVNP.WCTLattice",
+      "PVNP.PhysicalTMEmbedding"
+    ],
+    "lexical_declarations": 20,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ContinuumFlux.lean",
+    "blob_sha": "530e5d841b90b2afccfb48823440a2df224c34bf",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 84,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ContinuumFluxBudget.lean",
+    "blob_sha": "52832768edf20d355faf9354fcc7e03b2cbcd85b",
+    "imports": [
+      "PVNP.TransportCalculus"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ContinuumPrecision.lean",
+    "blob_sha": "5bec516ca50c29b297736328e3f928cd3df22d8b",
+    "imports": [
+      "PVNP.TorusFlux",
+      "PVNP.WCTSATScaling"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/ControlledSATRealization.lean",
+    "blob_sha": "470f442121ddaf7a4161e2608f45799b2bb2d8cc",
+    "imports": [
+      "PVNP.SweepRegLib",
+      "PVNP.SATVerifier",
+      "PVNP.TMtoWCC",
+      "PVNP.PhysicalTMEmbedding"
+    ],
+    "lexical_declarations": 88,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinBits.lean",
+    "blob_sha": "5a1bb61a1e9ca0b3ea97bf300a9e900b3cab775f",
+    "imports": [
+      "PVNP.CookLevinKit"
+    ],
+    "lexical_declarations": 33,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinDecide.lean",
+    "blob_sha": "38043c8f741274496f26dd222eab93f8ed4411bb",
+    "imports": [
+      "PVNP.CookLevinGen",
+      "PVNP.UniformSimPre"
+    ],
+    "lexical_declarations": 27,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinGen.lean",
+    "blob_sha": "d340d8eba47f65d56bfa8cee8cd80e1ae93387af",
+    "imports": [
+      "PVNP.CookLevinLabels",
+      "PVNP.CookLevinHorner"
+    ],
+    "lexical_declarations": 23,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinHorner.lean",
+    "blob_sha": "0000a5dfec708acd5d7ccd8af22c2b5cfd163a1f",
+    "imports": [
+      "PVNP.CookLevinKit"
+    ],
+    "lexical_declarations": 36,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinKit.lean",
+    "blob_sha": "6c05ec7c2f0803575e12b01e8cc63bccafd2bf8c",
+    "imports": [
+      "PVNP.CookLevinTableau",
+      "PVNP.UniformSimLib"
+    ],
+    "lexical_declarations": 106,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinLabels.lean",
+    "blob_sha": "659d0476eb2b2f65933282d8b83455a5d44c6429",
+    "imports": [
+      "PVNP.CookLevinMain"
+    ],
+    "lexical_declarations": 44,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinMain.lean",
+    "blob_sha": "9a181364c246a038e534b79fdc96658ee53d89e5",
+    "imports": [
+      "PVNP.CookLevinBits"
+    ],
+    "lexical_declarations": 86,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinTableau.lean",
+    "blob_sha": "c2da0ba7b5dec2e0a83e4629290222528938515d",
+    "imports": [
+      "PVNP.TMtoWCC",
+      "PVNP.SATVerifier"
+    ],
+    "lexical_declarations": 114,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CookLevinUniform.lean",
+    "blob_sha": "2d95ecedf2643025a0bde9590836494c3dfd91b0",
+    "imports": [
+      "PVNP.CookLevinDecide",
+      "PVNP.CrossingSAT",
+      "PVNP.PSubsetNP"
+    ],
+    "lexical_declarations": 14,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingCapacity.lean",
+    "blob_sha": "9791ffe30eece7f728036f696dbe6964bbff6f1c",
+    "imports": [
+      "PVNP.SplitSATCapacity",
+      "PVNP.DiscreteMachines"
+    ],
+    "lexical_declarations": 6,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingDiagonal.lean",
+    "blob_sha": "a29498d3d4ff3d9919e94fc4700743d4b4029f36",
+    "imports": [
+      "PVNP.CrossingSplice"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingHennie.lean",
+    "blob_sha": "e2ab9ba9275a9e0f61bd9526082d4a9cfdc4fd88",
+    "imports": [
+      "PVNP.CrossingDiagonal"
+    ],
+    "lexical_declarations": 22,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "blob_sha": "3c25428e9ecf966c012b7d09e25b1a8f7a990444",
+    "imports": [
+      "PVNP.CrossingHennie",
+      "PVNP.SATVerifier"
+    ],
+    "lexical_declarations": 57,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "blob_sha": "76ee279d1e1332bcc66a1559f8d22ca9f9e998ce",
+    "imports": [
+      "PVNP.CrossingSATSets",
+      "PVNP.BooleanNetwork"
+    ],
+    "lexical_declarations": 37,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "blob_sha": "aedacffafefdc8f82dbab384f03c693bbbfcacc2",
+    "imports": [
+      "PVNP.CrossingSAT"
+    ],
+    "lexical_declarations": 31,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingSplice.lean",
+    "blob_sha": "810aeb4c39a58b5bed55067b8c192d48043caae3",
+    "imports": [
+      "PVNP.CrossingTrace"
+    ],
+    "lexical_declarations": 11,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CrossingTrace.lean",
+    "blob_sha": "4bad8e4a402f61839e45d52f4cade0266c28213d",
+    "imports": [
+      "PVNP.CrossingCapacity"
+    ],
+    "lexical_declarations": 15,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CubeInterface.lean",
+    "blob_sha": "e19f94534e981194bd1cecb5a64f8834021b4925",
+    "imports": [
+      "PVNP.InterferenceOrder",
+      "PVNP.NaturalProofsBarrier",
+      "PVNP.SweepRegLib",
+      "PVNP.PartIIIExtended"
+    ],
+    "lexical_declarations": 43,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CurvatureBarrier.lean",
+    "blob_sha": "0b5623942f98f355219b11b5a7846b1f9c3273f2",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 15,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/CurvatureCommunication.lean",
+    "blob_sha": "6d0e7a89d22832112cd70c065e43cf10a84d5e1c",
+    "imports": [
+      "PVNP.Communication",
+      "Mathlib"
+    ],
+    "lexical_declarations": 13,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DecisionVsEncodingCounterexample.lean",
+    "blob_sha": "c9eecb6bcc44b01ea81994805024bd2083c694be",
+    "imports": [
+      "PVNP.BandlimitedNoisyPacking"
+    ],
+    "lexical_declarations": 14,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DecoderUniformity.lean",
+    "blob_sha": "268dbf100d03d5b1bb9f99512e4d3a66ec7f9f54",
+    "imports": [
+      "PVNP.DecisionVsEncodingCounterexample"
+    ],
+    "lexical_declarations": 8,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DegreeFrontier.lean",
+    "blob_sha": "1f24feeb340eae8cb7ed7118c480e6d8151b1584",
+    "imports": [
+      "PVNP.CrossingSATMatrix",
+      "PVNP.VerifierCrossing"
+    ],
+    "lexical_declarations": 2,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DepthBarrier.lean",
+    "blob_sha": "6ab977172d4b28b96e9859b230c281f904fadad9",
+    "imports": [
+      "PVNP.PartISeparation",
+      "PVNP.PartIIUniformEquiv",
+      "PVNP.CookLevinUniform",
+      "PVNP.TwoPhaseFixedWord"
+    ],
+    "lexical_declarations": 7,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DetectorDynamic.lean",
+    "blob_sha": "98a5c418795942570e30c04dfa4512390439041d",
+    "imports": [
+      "PVNP.DualResidual",
+      "PVNP.AnalyticPropagation",
+      "PVNP.SpatialModeCount"
+    ],
+    "lexical_declarations": 44,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DetectorPDE.lean",
+    "blob_sha": "2260fa3a7492f6e3c7b90c15ca78900d37ee7a03",
+    "imports": [
+      "PVNP.DetectorDynamic",
+      "PVNP.AnalyticSimulation",
+      "PVNP.UniformGalerkinRadius"
+    ],
+    "lexical_declarations": 5,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DetectorQuadratic.lean",
+    "blob_sha": "dc26cf08d2d88b2fd34dc58275fd0518e5b41273",
+    "imports": [
+      "PVNP.AnalyticNorm",
+      "PVNP.WeakNormApproximation",
+      "PVNP.WCTSATDevice"
+    ],
+    "lexical_declarations": 18,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DiscreteCurvatureRail.lean",
+    "blob_sha": "6fdcf6e2a9b984ebe3aaa08cb2e7d6a29505822d",
+    "imports": [
+      "PVNP.ComplexityEquivalence"
+    ],
+    "lexical_declarations": 16,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "blob_sha": "bea9f98660c82009c7a225b783f094747207469e",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 32,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/DualResidual.lean",
+    "blob_sha": "80e2fc8c70f708271b2f14d00316f8dad49acd15",
+    "imports": [
+      "PVNP.DetectorQuadratic"
+    ],
+    "lexical_declarations": 17,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalBoot.lean",
+    "blob_sha": "b84f6c2f77134fe4ca38867a73aa2284da7955a4",
+    "imports": [
+      "PVNP.EvalLoad"
+    ],
+    "lexical_declarations": 15,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalBounds.lean",
+    "blob_sha": "24b7365fd8f0a2418fdd3784e0da14f0230a2739",
+    "imports": [
+      "PVNP.EvalBudget"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalBudget.lean",
+    "blob_sha": "a5753173435bce271781207d34b36f202f1fcc2b",
+    "imports": [
+      "PVNP.EvalDevice"
+    ],
+    "lexical_declarations": 59,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalChoose.lean",
+    "blob_sha": "94588f1ba359dd55d9b9d5bc14b3e7e527e94283",
+    "imports": [
+      "PVNP.EvalMain",
+      "PVNP.EvalSize"
+    ],
+    "lexical_declarations": 41,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalDevice.lean",
+    "blob_sha": "1d31056280147b3231b0829a3c35dfaabb9b0b0d",
+    "imports": [
+      "PVNP.EvalReadout",
+      "PVNP.AnalyticAlmostConservation",
+      "PVNP.AnalyticSimulation",
+      "PVNP.ContinuumPrecision",
+      "PVNP.UniformGalerkinRadius",
+      "PVNP.TorusWellPosed"
+    ],
+    "lexical_declarations": 20,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalGauge.lean",
+    "blob_sha": "b5d03472554d3c7437dfdb80e01f375ca0e346bd",
+    "imports": [
+      "PVNP.EvalChoose"
+    ],
+    "lexical_declarations": 26,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalInteg.lean",
+    "blob_sha": "9730b56c849dbeb8e1302ea16beeda7bdadb5837",
+    "imports": [
+      "PVNP.EvalStep"
+    ],
+    "lexical_declarations": 32,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalKron.lean",
+    "blob_sha": "a271d4658867c626885c92d94eee8270799281c6",
+    "imports": [
+      "Mathlib"
+    ],
+    "lexical_declarations": 24,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalLevel.lean",
+    "blob_sha": "d159efc9ac700dba065cce8c6e116db3d69ec89c",
+    "imports": [
+      "PVNP.EvalTaylor"
+    ],
+    "lexical_declarations": 14,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalLink.lean",
+    "blob_sha": "1207f9fc51f2d9decc0a14df47aa720a87128ad5",
+    "imports": [
+      "PVNP.EvalRun"
+    ],
+    "lexical_declarations": 28,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalLoad.lean",
+    "blob_sha": "09d595c036e161db89fcd8b5f48d66424fa69c33",
+    "imports": [
+      "PVNP.EvalStages"
+    ],
+    "lexical_declarations": 12,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalMain.lean",
+    "blob_sha": "cf0972c9948373c415bac8712d43959c183b79c4",
+    "imports": [
+      "PVNP.EvalLink"
+    ],
+    "lexical_declarations": 9,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalMode.lean",
+    "blob_sha": "e3f06d5552cb2fa5add3c96e6da28f1ef42d14fe",
+    "imports": [
+      "PVNP.EvalSpec",
+      "PVNP.EvalLevel"
+    ],
+    "lexical_declarations": 64,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalOrder.lean",
+    "blob_sha": "bdcbdada110cf5f6406cbd174d4fe1698410a381",
+    "imports": [
+      "PVNP.EvalMode"
+    ],
+    "lexical_declarations": 40,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalParams.lean",
+    "blob_sha": "f8ae55410b1cf0e7acda296d173c922700cdd5d9",
+    "imports": [
+      "PVNP.EvalBounds"
+    ],
+    "lexical_declarations": 78,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalProg.lean",
+    "blob_sha": "b0ca60184598f690c8fcb3f13e1fd7498266105b",
+    "imports": [
+      "PVNP.EvalBoot"
+    ],
+    "lexical_declarations": 63,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalReadout.lean",
+    "blob_sha": "3fa18574164442f3a5cce38e08d67cde581981e5",
+    "imports": [
+      "PVNP.EvalInteg"
+    ],
+    "lexical_declarations": 15,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalRec.lean",
+    "blob_sha": "86036993eb99ea181da6fde6959f94ce37afa7ea",
+    "imports": [
+      "PVNP.EvalWords"
+    ],
+    "lexical_declarations": 68,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalRun.lean",
+    "blob_sha": "0285d95e59fd444346df1a2ce84f0d6030309b01",
+    "imports": [
+      "PVNP.EvalProg"
+    ],
+    "lexical_declarations": 31,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalSeparation.lean",
+    "blob_sha": "a4ee58c6ee74c7bb21473a857db1ab3551886e04",
+    "imports": [
+      "PVNP.EvalChoose",
+      "PVNP.CookLevinUniform"
+    ],
+    "lexical_declarations": 4,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalSetup.lean",
+    "blob_sha": "44b1bfb30bf7c445e42d9d2f2b4a8e8bcbf60a89",
+    "imports": [
+      "PVNP.EvalParams"
+    ],
+    "lexical_declarations": 40,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalSize.lean",
+    "blob_sha": "52899b45de1c135cbc2ce440b932e6dcd8e5d48b",
+    "imports": [
+      "PVNP.EvalLink"
+    ],
+    "lexical_declarations": 30,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalSpec.lean",
+    "blob_sha": "ed4cbbc6c1e4cdde3a0eb8d605e40615202b5ecb",
+    "imports": [
+      "PVNP.EvalRec"
+    ],
+    "lexical_declarations": 48,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalStages.lean",
+    "blob_sha": "5d58bc727a7adb56e867cd427eaf5a4b2bca5e8d",
+    "imports": [
+      "PVNP.EvalSetup"
+    ],
+    "lexical_declarations": 75,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalStep.lean",
+    "blob_sha": "6f371ba4e0628896796d07daa8ac4e204bd45e11",
+    "imports": [
+      "PVNP.EvalOrder"
+    ],
+    "lexical_declarations": 41,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalTaylor.lean",
+    "blob_sha": "f02c13677dd19a57c1ca05df1e99b7f686337824",
+    "imports": [
+      "PVNP.GalerkinTaylorSeries",
+      "PVNP.EvalKron"
+    ],
+    "lexical_declarations": 42,
+    "lexical_proof_markers": []
+  },
+  {
+    "file": "lean/PVNP/EvalWords.lean",
+    "blob_sha": "1a99aa17007d94b3050941aa65e5d65d0e82fb42",
+    "imports": [
+      "PVNP.SweepRegLib",
+      "PVNP.EvalKron"
+    ],
+    "lexical_declarations": 29,
+    "lexical_proof_markers": []
+  }
+]
