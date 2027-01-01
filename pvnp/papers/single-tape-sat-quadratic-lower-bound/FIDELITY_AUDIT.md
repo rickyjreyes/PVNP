@@ -762,3 +762,7 @@ or removed and all constants (3ng+1, 3n(2n+g), 384, 3456, 1+4n2^n, 6n+1, 13n+1, 
 The manuscript's main theorem is the strongest verified statement (`quadratic_arbitrarily_large`,
 `quadratic_every_budget`), stronger than the set-family summary quoted in the repository README.
 `SATLowerBound` remains Open; the conditional implication is stated as such.
+
+## Consolidation follow-up
+
+The parallel manuscript draft (PVNP PR #154, OpenAI ChatGPT) contributes the CSLib Frontier comparison now included in the manuscript and bibliography. The prior-work note is scoped to CSLib’s own encoding and decision conventions. This does not change any theorem statement or verification receipt quoted above.

@@ -14,10 +14,10 @@ Richard J. Reyes · ORCID 0009-0005-5975-8718 · Independent Researcher · 2027-
 
 **Scope.** Fixed-polynomial single-tape lower bounds. The same family has linear-size promise circuits, and the verifier language `V_SAT ∈ P_TM` satisfies a quadratic crossing bound of the same form, so the method cannot separate `P_TM` from `NP_TM`. `SAT_dense ∉ P_TM` (which would give `P_TM ≠ NP_TM`) is not proved.
 
-**Novelty classification (A–E).** D: the technique (Hennie crossing sequences and fooling sets across a padding block) is classical. The statement for this CNF encoding, its explicit constants and the machine-checked proof are the formalization and application. No prior published quadratic single-tape bound for a CNF-SAT encoding was located, and no priority is claimed. A comparison with other formal libraries was not performed.
+**Novelty classification (A–E).** D: the technique (Hennie crossing sequences and fooling sets across a padding block) is classical. The statement for this CNF encoding, its explicit constants and the machine-checked proof are the formalization and application. No prior published quadratic single-tape bound for a CNF-SAT encoding was located, and no priority is claimed. CSLib Frontier formalizes a quadratic-over-logarithmic SAT lower bound under its own encoding and decision convention; direct equivalence to the dense encoding and first-answer model has not been established. See the manuscript bibliography.
 
 **Review status.** Exposition and PDF prepared; author review and external review pending. No external submission is authorized; the repository is private.
 
-**AI provenance.** Manuscript prepared on 1 January 2027 with Anthropic Claude, used through Claude Code: translation of the formal proofs into prose, LaTeX, literature comparison, fidelity audit. No new mathematics. The formalization commits carry their own authorship and co-author trailers.
+**AI provenance.** Manuscript prepared on 1 January 2027 with Anthropic Claude, used through Claude Code: translation of the formal proofs into prose, LaTeX, literature comparison, fidelity audit. OpenAI ChatGPT contributed the CSLib comparison and consolidated the overlapping manuscript drafts. No new mathematics. The formalization commits carry their own authorship and co-author trailers.
 
 Compile with `pdflatex main.tex` twice in this directory.
