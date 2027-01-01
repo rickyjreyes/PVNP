@@ -1,0 +1,488 @@
+[
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.TM",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.TM.step",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.TM.next",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.TM.init",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.TM.ans",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.TM.out",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.TM.Decides",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.FirstAnswer",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.DiscreteMachines",
+    "name": "PVNP.Discrete.DecidesAt",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/DiscreteMachines.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingTrace",
+    "name": "PVNP.CrossingTrace.CrossRight",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/CrossingTrace.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingTrace",
+    "name": "PVNP.CrossingTrace.CrossLeft",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/CrossingTrace.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingTrace",
+    "name": "PVNP.CrossingTrace.event",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/CrossingTrace.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingTrace",
+    "name": "PVNP.CrossingTrace.trace",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/CrossingTrace.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.ftime",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.dtrace",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATVerifier",
+    "name": "PVNP.Discrete.SATV.SAT_dense",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/SATVerifier.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATVerifier",
+    "name": "PVNP.Discrete.SATV.encDense_mem_SAT_iff",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/SATVerifier.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATTarget",
+    "name": "PVNP.SATTarget.Correct",
+    "label": "app:lean",
+    "scope": "Machine model, decision, traces, dense encoding.",
+    "file": "lean/PVNP/SATTarget.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingHennie",
+    "name": "PVNP.CrossingHennie.hennie",
+    "label": "thm:hennie",
+    "scope": "Hennie splicing in first-answer form; acceptance and rejection splicing.",
+    "file": "lean/PVNP/CrossingHennie.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingHennie",
+    "name": "PVNP.CrossingHennie.splice_mem",
+    "label": "thm:hennie",
+    "scope": "Hennie splicing in first-answer form; acceptance and rejection splicing.",
+    "file": "lean/PVNP/CrossingHennie.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.splice_nmem",
+    "label": "thm:hennie",
+    "scope": "Hennie splicing in first-answer form; acceptance and rejection splicing.",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.decides_false",
+    "label": "thm:hennie",
+    "scope": "Hennie splicing in first-answer form; acceptance and rejection splicing.",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.sum_trace_length_le",
+    "label": "lem:count",
+    "scope": "Sum of trace lengths over distinct cuts is at most the number of steps.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.fooling_time_bound",
+    "label": "thm:fooling",
+    "scope": "Injective decision traces at G cuts on F inputs force G·ℓ ≤ 2·T_b.",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.encSplit_mem_iff",
+    "label": "thm:split",
+    "scope": "Split family bound and its n^{3/2} and non-linear-time corollaries.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.dtrace_injective",
+    "label": "thm:split",
+    "scope": "Split family bound and its n^{3/2} and non-linear-time corollaries.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.sat_time_lower_bound",
+    "label": "thm:split",
+    "scope": "Split family bound and its n^{3/2} and non-linear-time corollaries.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.sat_time_lower_bound_sq",
+    "label": "thm:split",
+    "scope": "Split family bound and its n^{3/2} and non-linear-time corollaries.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.sat_not_linear_time",
+    "label": "thm:split",
+    "scope": "Split family bound and its n^{3/2} and non-linear-time corollaries.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.encSet_mem_iff",
+    "label": "thm:sets",
+    "scope": "Set family bound; near-quadratic corollary.",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.dtraceSet_injective",
+    "label": "thm:sets",
+    "scope": "Set family bound; near-quadratic corollary.",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.sat_time_lower_bound_sets",
+    "label": "thm:sets",
+    "scope": "Set family bound; near-quadratic corollary.",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.sat_time_lower_bound_near_sq",
+    "label": "thm:sets",
+    "scope": "Set family bound; near-quadratic corollary.",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.instanceWord_mem",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.A",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.G",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.N",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.word_length",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.matrix_time",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.symbolBits",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.quadratic_diagonal",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.quadratic_arbitrarily_large",
+    "label": "thm:matrix",
+    "scope": "Matrix family: (G+1)ℓ ≤ 2T(N); N² ≤ 384 L ftime; arbitrarily long rejected inputs with |x|² ≤ 384 L ftime(x).",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.QuadraticHorizon",
+    "name": "PVNP.CrossingSATMatrix.quadratic_every_budget",
+    "label": "thm:budget",
+    "scope": "For every budget H above an explicit threshold, a rejected word of length in (H/3, H] with first-answer time ≥ H²/(3456 L_M).",
+    "file": "lean/PVNP/QuadraticHorizon.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.matrix_promise_circuit",
+    "label": "thm:circuit",
+    "scope": "Linear-size promise circuit for the matrix family.",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATVerifier",
+    "name": "PVNP.Discrete.SATV.V_SAT",
+    "label": "thm:vsat",
+    "scope": "V_SAT ∈ P_TM satisfies the same quadratic crossing bound.",
+    "file": "lean/PVNP/SATVerifier.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATVerifier",
+    "name": "PVNP.Discrete.SATV.satTM_decides",
+    "label": "thm:vsat",
+    "scope": "V_SAT ∈ P_TM satisfies the same quadratic crossing bound.",
+    "file": "lean/PVNP/SATVerifier.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATVerifier",
+    "name": "PVNP.Discrete.SATV.V_SAT_mem_P_TM",
+    "label": "thm:vsat",
+    "scope": "V_SAT ∈ P_TM satisfies the same quadratic crossing bound.",
+    "file": "lean/PVNP/SATVerifier.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.VerifierCrossing",
+    "name": "PVNP.VerifierCrossing.vsat_time_lower_bound_sq",
+    "label": "thm:vsat",
+    "scope": "V_SAT ∈ P_TM satisfies the same quadratic crossing bound.",
+    "file": "lean/PVNP/VerifierCrossing.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LowerBoundFramework",
+    "name": "PVNP.LowerBoundFramework.Separating",
+    "label": "thm:vsat",
+    "scope": "V_SAT ∈ P_TM satisfies the same quadratic crossing bound.",
+    "file": "lean/PVNP/LowerBoundFramework.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LowerBoundFramework",
+    "name": "PVNP.LowerBoundFramework.QuadraticCrossing",
+    "label": "thm:vsat",
+    "scope": "V_SAT ∈ P_TM satisfies the same quadratic crossing bound.",
+    "file": "lean/PVNP/LowerBoundFramework.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LowerBoundFramework",
+    "name": "PVNP.LowerBoundFramework.crossing_not_separating",
+    "label": "thm:vsat",
+    "scope": "V_SAT ∈ P_TM satisfies the same quadratic crossing bound.",
+    "file": "lean/PVNP/LowerBoundFramework.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.SATLowerBound",
+    "label": "prop:cond",
+    "scope": "SAT_dense ∉ P_TM implies P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.P_ne_NP_of_satLowerBound",
+    "label": "prop:cond",
+    "scope": "SAT_dense ∉ P_TM implies P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATVerifier",
+    "name": "PVNP.Discrete.SATV.SAT_dense_mem_NP_TM",
+    "label": "prop:cond",
+    "scope": "SAT_dense ∉ P_TM implies P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/SATVerifier.lean",
+    "manuscript": "pvnp/papers/single-tape-sat-quadratic-lower-bound/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  }
+]

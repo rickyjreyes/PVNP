@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sat}{\mathrm{SAT}_{\mathrm{dense}}}
+\newcommand{\PTM}{\mathrm{P}_{\mathrm{TM}}}
+\newcommand{\NPTM}{\mathrm{NP}_{\mathrm{TM}}}
+\title{Exact Readout Degree for Coherent Clause-Superposition Devices\\on Tseitin Chain Formulas}
+\author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conventional mathematical presentation of a Lean~4--verified analysis of coherent clause-superposition devices for Boolean satisfiability. A device of this class adds an arbitrary complex field vector for each clause of a CNF formula, applies an arbitrary linear map, and compares an arbitrary real polynomial of the real and imaginary parts of the resulting modes with a threshold. We prove that every such device whose readout polynomial has total degree $d$ misclassifies a Tseitin chain formula over $m+1$ variables whenever $d<m$; hence no device of the class decides satisfiability of all finite CNF formulas, and devices of degree at most two (intensity, interference and phase-gradient readouts) already fail on four variables. The bound is exact: for every $m$ an explicit device of readout degree $m$ decides every chain formula over $m+1$ variables. After $r$ rounds of polynomial updates of degree at most $q$ and a readout of degree $d$, a chain formula is misclassified once $q^{r}d<m$. At the bit level, the slice of the dense CNF language $\Sat$ at length $N=6(m+1)^{2}$ is not a threshold of any real function of interaction order below $m$, so its threshold degree is at least $\sqrt{N/6}-1$. All statements are unconditional. The mechanism is the orthogonality of functions of interaction order below $n$ to the parity character, which is the Fourier form of the Minsky--Papert parity theorem; the device theorems are its exact application to this device class. The results bound a restricted resource (readout degree) and give no lower bound on time: the parity language, whose slices have maximal threshold degree, is decided in polynomial time by a single-tape Turing machine.
+\end{abstract}
+\noindent\textbf{Keywords:} threshold degree, polynomial threshold functions, parity, Tseitin formulas, interference, satisfiability, Lean 4.\\
+\textbf{MSC 2020:} 68Q17, 68Q06, 06E30, 68V15.
+
+\section{Introduction}
+The first part of the author's wave-computation programme \cite{partI} proposed, as obligation I-2, to decide satisfiability from a coherent superposition $\psi=\sum_i\psi_i$ of clause fields through constructive or destructive interference and a phase-gradient or local-intensity test. The formal development in the repository \cite{source} (Phase XXXIV, module \lean{PVNP.InterferenceOrder}) fixed a precise device class that realizes this proposal and determined exactly what readout degree it needs. This paper converts that formal development into a standalone mathematical exposition. No statement, hypothesis or constant has been changed; the correspondence with the Lean declarations is listed in Appendix~\ref{app:lean} and audited hypothesis by hypothesis in the accompanying theorem-fidelity audit.
+
+\paragraph{Contribution.} The proved statements are the following. Let $m\ge 0$.
+\begin{enumerate}
+\item \emph{Phase orthogonality and the parity threshold} (Lemma~\ref{lem:orth}, Theorem~\ref{thm:nothreshold}). Every real function of interaction order $k<n$ on $\{0,1\}^n$ is orthogonal to the parity character $\sgn$; consequently no such function is even a weak sign representation of parity unless it vanishes identically, and no threshold of such a function separates even from odd parity.
+\item \emph{Chain formulas} (Lemma~\ref{lem:chain}, Theorem~\ref{thm:chain}). The Tseitin chain $\mathrm{chain}(m,x)$, a CNF with $2m+2$ clauses of at most two literals over variables $0,\dots,m$, is satisfiable iff $x$ has even parity; every real functional $R$ for which $x\mapsto R(\mathrm{chain}(m,x))$ has order $k<m$ misclassifies some chain formula under every threshold.
+\item \emph{Linear devices} (Theorem~\ref{thm:wave}). Every coherent clause-superposition device of readout degree $d<m$ misclassifies a chain formula over $m+1$ variables. No such device decides satisfiability, and degree-two readouts fail at $m=3$.
+\item \emph{Exactness} (Theorem~\ref{thm:tight}). For every $m$ a device of readout degree at most $m$ decides every chain formula over $m+1$ variables.
+\item \emph{Nonlinear rounds} (Theorem~\ref{thm:nonlinear}). A device with $r$ rounds of polynomial updates of degree at most $q$ and a readout of degree $d$ misclassifies a chain formula once $q^{r}d<m$.
+\item \emph{Bit-level language} (Theorem~\ref{thm:dense}). For every $k<m$, no real function of order $k$ in the $6(m+1)^2$ input bits is a threshold for membership in $\Sat$ at that length.
+\item \emph{Scope} (Theorem~\ref{thm:parityP}). A language in $\PTM$, namely $\mathrm{PARITY}$, has maximal threshold degree $n$ at every length $n$; interaction order is therefore not a time lower bound.
+\end{enumerate}
+The repository classifies items 1--3 and 5--7 as \emph{unconditional}, item 2's chain semantics as \emph{exact}, and item 4 as \emph{tightness} \cite{phase34}. These classifications are preserved here.
+
+\paragraph{Relation to obligation I-2.} Obligation I-2 itself remains \emph{Open} in the repository register \cite{inventory}; the theorems above refute the coherent clause-superposition \emph{mechanism} at every bounded readout degree, with the degree bound exact. They do not bear on whether $\PTM\neq\NPTM$.
+
+\section{Prior work and the exact relation to it}\label{sec:prior}
+\paragraph{Minsky--Papert order.} Minsky and Papert \cite{mp} define a predicate $\psi$ on a finite retina $R$ to be of order at most $k$ if $\psi(x)=[\sum_{\varphi}\alpha_\varphi\varphi(x)>\theta]$ for partial predicates $\varphi$ each depending on at most $k$ points, and they prove (Chapter~3, the parity predicate) that parity has order $|R|$. Our order notion (Definition~\ref{def:order}) allows arbitrary real functions of at most $k$ coordinates rather than $\{0,1\}$-valued predicates. The two notions define the same class of real combinations: a $\{0,1\}$-valued predicate on at most $k$ coordinates is a real function on at most $k$ coordinates, and conversely a real function $h$ depending only on $J$, $|J|\le k$, equals $\sum_{a\in\{0,1\}^J}h(a)\,[x|_J=a]$, a real combination of predicates of support $J$. Hence Theorem~\ref{thm:nothreshold} with $\iota=R$ is equivalent to the Minsky--Papert parity theorem for the predicate ``even parity'' (the complement of their $\psi_{\mathrm{PARITY}}$; on a finite retina the complement of a predicate of order $k$ has order $k$, by negating the coefficients and perturbing the threshold). The formal statement \lean{not_weak_sign_rep} is formally stronger than strict threshold order: it concludes $\sgn\cdot f\equiv 0$, hence $f\equiv 0$, under the weak hypothesis $\sgn\cdot f\ge 0$.
+
+\paragraph{Real degree and Fourier analysis.} A real function on $\{0,1\}^n$ has order at most $k$ in our sense iff its unique multilinear representation has degree at most $k$: a function of the coordinates in $J$ is its own multilinear interpolation over $J$, of degree at most $|J|$; conversely every monomial of degree at most $k$ depends on at most $k$ coordinates. Thus ``order'' coincides with real (multilinear) degree, and the threshold statements are statements about \emph{threshold degree} in the sense of \cite{abfr,beigel}. Lemma~\ref{lem:orth} is the statement that the Fourier coefficient $\hat g([n])$ vanishes for $\deg g<n$, i.e.\ the orthogonality of the top character $\chi_{[n]}=\sgn$ to all lower-degree characters \cite[Ch.~1]{odonnell}. The proof given here is the single-flip involution proof used in the Lean development.
+
+\paragraph{Polynomial method and query complexity.} Nisan and Szegedy \cite{ns} and Beals et al.\ \cite{bbcmw} relate query algorithms to polynomial degree; in the quantum case an algorithm with $T$ queries has acceptance probability a polynomial of degree at most $2T$. The clause-superposition device of Section~\ref{sec:devices} has the same structure with one ``query'': the field is an order-one function of the chain bits (Lemma~\ref{lem:quad}), and the readout is a polynomial of it. What the present paper adds relative to these works is not a new degree bound but (i) the precise device class, (ii) the reduction through Tseitin chain formulas that turns the parity bound into a satisfiability bound with exact constant $m$, (iii) exactness by an explicit device, (iv) the composition bound for nonlinear rounds, and (v) the transfer to the bit-level language $\Sat$ by an order-preserving projection. We do not know of a prior source that states items (i)--(v) for this device class; we do not claim that any of them requires techniques beyond those cited.
+
+\paragraph{Tseitin formulas.} Tseitin \cite{tseitin} introduced parity constraints on graphs; Urquhart \cite{urquhart} used them for resolution lower bounds. The chain formula is a Tseitin-type formula on a path with the charges carried by the clause polarities; we use only its satisfiability criterion (Lemma~\ref{lem:chain}), not any proof-complexity property.
+
+\paragraph{Bounded error.} Approximate degree and bounded-error readouts are not treated in the formal development and are not claimed here.
+
+\section{Framework}
+\begin{definition}[Interaction order]\label{def:order}
+Let $\iota$ be a finite set. A function $g:\{0,1\}^\iota\to\mathbb R$ \emph{depends on} $J\subseteq\iota$ if $g(x)=g(y)$ whenever $x|_J=y|_J$. It has \emph{order at most $k$}, written $\mathrm{Ord}(g)\le k$, if $g=\sum_{p=1}^{P}h_p$ for finitely many functions $h_p$, each depending on a set $J_p$ with $|J_p|\le k$.
+\end{definition}
+The \emph{parity character} is $\sgn(x)=\prod_{i\in\iota}(-1)^{x_i}$, and $\mathrm{flip}_i(x)$ is $x$ with coordinate $i$ negated.
+
+\begin{lemma}[Closure]\label{lem:closure}
+Let $\mathrm{Ord}(g)\le k$ and $\mathrm{Ord}(h)\le l$.
+\begin{enumerate}
+\item Constants have order at most $k$ for every $k$; $\mathrm{Ord}(g)\le k\le k'$ implies $\mathrm{Ord}(g)\le k'$.
+\item If also $\mathrm{Ord}(g')\le k$, then $g+g'$, $cg$ \textup{(}$c\in\mathbb R$\textup{)}, $-g$ and $g-g'$ have order at most $k$; finite sums of functions of order at most $k$ have order at most $k$.
+\item $\mathrm{Ord}(gh)\le k+l$; $\mathrm{Ord}(g^n)\le nk$; $\mathrm{Ord}(\prod_{b\in s}f_b)\le\sum_{b\in s}d_b$ if $\mathrm{Ord}(f_b)\le d_b$.
+\item If $\varphi:\{0,1\}^{\iota'}\to\{0,1\}^\iota$ has each output coordinate $\varphi(\cdot)_i$ depending on at most one input coordinate, then $\mathrm{Ord}(g\circ\varphi)\le k$.
+\item If $P$ is a real multivariate polynomial of total degree $D$ and $\mathrm{Ord}(v_s)\le a$ for every variable $s$, then $x\mapsto P((v_s(x))_s)$ has order at most $aD$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1)--(2): concatenate decompositions; a constant is a function of the empty set; scalar multiples and negation act termwise. (3): if $g=\sum_p h_p$ and $h=\sum_q h'_q$ with supports $J_p$, $J'_q$, then $gh=\sum_{p,q}h_ph'_q$ and $h_ph'_q$ depends on $J_p\cup J'_q$, of size at most $k+l$; powers and finite products follow by induction. (4): if $h_p$ depends on $J_p$, then $h_p\circ\varphi$ depends on $\bigcup_{i\in J_p}\mathrm{dep}(i)$, of size at most $|J_p|$. (5): by (2) and (3) each monomial of degree $e\le D$ in the $v_s$ has order at most $ae\le aD$, and $P$ is a finite real combination of monomials.
+\end{proof}
+
+\section{Phase orthogonality and the parity threshold}
+\begin{lemma}[Phase orthogonality]\label{lem:orth}
+If $k<|\iota|$ and $\mathrm{Ord}(g)\le k$, then $\sum_{x\in\{0,1\}^\iota}\sgn(x)\,g(x)=0$.
+\end{lemma}
+\begin{proof}
+First let $h$ depend on $J$ with $|J|<|\iota|$. Choose $i\notin J$. Then $h\circ\mathrm{flip}_i=h$ and $\sgn\circ\mathrm{flip}_i=-\sgn$. Since $\mathrm{flip}_i$ is a bijection of $\{0,1\}^\iota$,
+\[\textstyle\sum_x\sgn(x)h(x)=\sum_x\sgn(\mathrm{flip}_i x)h(\mathrm{flip}_i x)=-\sum_x\sgn(x)h(x),\]
+so the sum is $0$. For general $g=\sum_p h_p$ with $|J_p|\le k<|\iota|$, sum the identities.
+\end{proof}
+
+\begin{theorem}[No weak sign representation; no threshold]\label{thm:nothreshold}
+Let $k<|\iota|$ and $\mathrm{Ord}(f)\le k$, $\mathrm{Ord}(g)\le k$, $\theta\in\mathbb R$.
+\begin{enumerate}
+\item If $\sgn(x)f(x)\ge 0$ for all $x$, then $\sgn(x)f(x)=0$ for all $x$ \textup{(}equivalently $f\equiv 0$\textup{)}.
+\item It is not the case that for all $x$: $\sgn(x)=1\iff\theta<g(x)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The terms $\sgn(x)f(x)$ are nonnegative and sum to $0$ by Lemma~\ref{lem:orth}; hence each vanishes, and $\sgn(x)\in\{\pm1\}$.
+(2) Suppose the equivalence holds. Put $f=g-\theta$, of order at most $k$ by Lemma~\ref{lem:closure}. If $\sgn(x)=1$ then $g(x)>\theta$, so $\sgn(x)f(x)>0$; if $\sgn(x)=-1$ then $g(x)\le\theta$, so $\sgn(x)f(x)\ge0$. By (1), $\sgn(x)f(x)=0$ for all $x$. At $x=0$ we have $\sgn(0)=1$, so $g(0)>\theta$ and $\sgn(0)f(0)>0$, a contradiction.
+\end{proof}
+
+\section{Tseitin chain formulas}
+A literal is a pair $(v,s)\in\mathbb N\times\{0,1\}$, true under $a:\mathbb N\to\{0,1\}$ iff $a(v)=s$; a clause is a finite list of literals (the empty clause is false); a formula is a finite list of clauses; a formula is satisfiable if some $a$ makes every clause true. For $i\in\mathbb N$ and $b\in\{0,1\}$ let
+\[A_i(b)=[(i,b),(i+1,1)],\qquad B_i(b)=[(i,\lnot b),(i+1,0)].\]
+\begin{definition}[Chain formula]
+For $x\in\{0,1\}^m$ let $\mathrm{chain}(m,x)$ be the formula with clauses, at positions $p=0,\dots,2m+1$: $[(0,0)]$ at $p=0$; $[(m,0)]$ at $p=1$; $A_i(x_i)$ at $p=2+2i$ and $B_i(x_i)$ at $p=3+2i$ for $i<m$.
+\end{definition}
+\begin{lemma}[Chain semantics]\label{lem:chain}
+\begin{enumerate}
+\item $A_i(b)$ and $B_i(b)$ are both true under $a$ iff $a(i+1)=a(i)\oplus b$.
+\item $\mathrm{chain}(m,x)$ has $2m+2$ clauses, every variable is at most $m$, and the clause at each position $p$ depends on at most one coordinate of $x$ (none for $p\in\{0,1\}$, $x_i$ for $p\in\{2+2i,3+2i\}$).
+\item $\mathrm{chain}(m,x)$ is satisfiable iff $\sgn(x)=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) For $b=0$ the clauses say $a(i)=0\lor a(i+1)=1$ and $a(i)=1\lor a(i+1)=0$, i.e.\ $a(i+1)=a(i)$. For $b=1$ they say $a(i)=1\lor a(i+1)=1$ and $a(i)=0\lor a(i+1)=0$, i.e.\ $a(i+1)=\lnot a(i)$. (2) is read off the definition. (3) By (1), $a$ satisfies the chain iff $a(0)=0$, $a(m)=0$ and $a(i+1)=a(i)\oplus x_i$ for $i<m$. Such $a$ is forced on $0,\dots,m$: $a(j)=x_0\oplus\cdots\oplus x_{j-1}$. So the chain is satisfiable iff $x_0\oplus\cdots\oplus x_{m-1}=0$, iff $\sgn(x)=1$.
+\end{proof}
+
+\begin{theorem}[Chain formulas defeat low-order thresholds]\label{thm:chain}
+Let $k<m$, let $R$ map formulas to $\mathbb R$, and suppose $x\mapsto R(\mathrm{chain}(m,x))$ has order at most $k$ on $\{0,1\}^m$. Then for every $\theta$ there is $x\in\{0,1\}^m$ with $\lnot\big(\mathrm{chain}(m,x)\text{ satisfiable}\iff\theta<R(\mathrm{chain}(m,x))\big)$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:chain}(3) the equivalence for all $x$ is the equivalence $\sgn(x)=1\iff\theta<R(\mathrm{chain}(m,x))$ for all $x$, excluded by Theorem~\ref{thm:nothreshold}(2) with $|\iota|=m>k$.
+\end{proof}
+\begin{lemma}[Clausewise functionals have order one]\label{lem:clausewise}
+For every $h:\mathbb N\times\mathrm{Clause}\to\mathbb R$, the function $x\mapsto\sum_{p<2m+2}h(p,\mathrm{chain}(m,x)_p)$ has order at most $1$ on $\{0,1\}^m$.
+\end{lemma}
+\begin{proof}
+Each summand depends on at most one coordinate (Lemma~\ref{lem:chain}(2)).
+\end{proof}
+
+\section{Coherent clause-superposition devices}\label{sec:devices}
+\begin{definition}[Wave device]
+A \emph{wave device} $D=(M,\mathrm{prep},U,P,\theta)$ consists of $M\in\mathbb N$ modes, a clause field $\mathrm{prep}:\mathbb N\times\mathrm{Clause}\to\mathbb C^M$ (the field contributed by clause $C$ at position $p$), a matrix $U\in\mathbb C^{M\times M}$, a real polynomial $P$ in $2M$ variables indexed by $\{\mathrm{re},\mathrm{im}\}\times\{1,\dots,M\}$, and $\theta\in\mathbb R$. For a formula $F$ with clauses $F_0,\dots,F_{|F|-1}$, set
+\begin{gather*}\mathrm{field}(F)=\sum_{p<|F|}\mathrm{prep}(p,F_p),\qquad \mathrm{evolved}(F)=U\,\mathrm{field}(F),\\ \mathrm{readout}(F)=P\big(\mathrm{Re}\,\mathrm{evolved}(F),\,\mathrm{Im}\,\mathrm{evolved}(F)\big).\end{gather*}
+$D$ \emph{decides satisfiability} if for every finite formula $F$: $F$ is satisfiable iff $\theta<\mathrm{readout}(F)$.
+\end{definition}
+Intensities $|\psi_j|^2$, interference terms $\mathrm{Re}(\bar\psi_i\psi_j)$ and phase-gradient numerators $\mathrm{Im}(\bar\psi_j\psi_{j+1})$ are polynomials of degree two in the quadratures.
+
+\begin{lemma}[Quadrature and readout order]\label{lem:quad}
+For every device and every $m$, each quadrature $x\mapsto\mathrm{Re}\,\mathrm{evolved}(\mathrm{chain}(m,x))_j$ or $\mathrm{Im}\,\mathrm{evolved}(\mathrm{chain}(m,x))_j$ has order at most $1$, and $x\mapsto\mathrm{readout}(\mathrm{chain}(m,x))$ has order at most $\deg P$.
+\end{lemma}
+\begin{proof}
+$\mathrm{evolved}(F)_i=\sum_{p<|F|}\sum_jU_{ij}\,\mathrm{prep}(p,F_p)_j$. For $F=\mathrm{chain}(m,x)$ the length is $2m+2$, independent of $x$, and the $p$-th summand depends on at most one coordinate of $x$ (Lemma~\ref{lem:chain}(2)); real and imaginary parts preserve this. The readout claim follows from Lemma~\ref{lem:closure}(5) with $a=1$.
+\end{proof}
+
+\begin{theorem}[Bounded readout degree fails]\label{thm:wave}
+Let $D$ be a wave device.
+\begin{enumerate}
+\item If $\deg P<m$, there is $x\in\{0,1\}^m$ such that $\lnot(\mathrm{chain}(m,x)\text{ satisfiable}\iff\theta<\mathrm{readout}(\mathrm{chain}(m,x)))$.
+\item $D$ does not decide satisfiability.
+\item If $\deg P\le 2$, the conclusion of \textup{(1)} holds with $m=3$, i.e.\ on a chain formula over four variables.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Lemma~\ref{lem:quad} and Theorem~\ref{thm:chain}. (2) Apply (1) with $m=\deg P+1$. (3) Apply (1) with $m=3>2$.
+\end{proof}
+
+\begin{theorem}[Exactness]\label{thm:tight}
+For every $m$ the device $D_m$ with $M=m$ modes, $\mathrm{prep}(p,C)_j=-1$ if $p=2+2j$ and $C=A_j(1)$, $=1$ if $p=2+2j$ and $C\ne A_j(1)$, and $=0$ if $p\neq 2+2j$; $U=I$; $P=\prod_{j<m}X_{\mathrm{re},j}$; $\theta=0$, satisfies $\deg P\le m$ and, for every $x\in\{0,1\}^m$, $\mathrm{chain}(m,x)$ is satisfiable iff $0<\mathrm{readout}(\mathrm{chain}(m,x))$.
+\end{theorem}
+\begin{proof}
+Only position $2+2j$ contributes to mode $j$, where the clause is $A_j(x_j)$, and $A_j(x_j)=A_j(1)$ iff $x_j=1$. So $\mathrm{field}(\mathrm{chain}(m,x))_j=(-1)^{x_j}$, a real number, and $\mathrm{readout}=\prod_j(-1)^{x_j}=\sgn(x)\in\{\pm1\}$. Thus $0<\mathrm{readout}$ iff $\sgn(x)=1$ iff the chain is satisfiable (Lemma~\ref{lem:chain}(3)). The product of $m$ distinct variables has total degree $m$.
+\end{proof}
+Theorems~\ref{thm:wave}(1) and \ref{thm:tight} together state that, on chain formulas over $m+1$ variables, readout degree $m$ is necessary and sufficient for the class of wave devices.
+
+\begin{definition}[Nonlinear device]
+A \emph{nonlinear device} consists of $M$, $\mathrm{prep}$ as above, a number of rounds $r$, a degree bound $q$, update polynomials $\mathrm{step}(t,s)$ in the $2M$ quadrature variables with $\deg\mathrm{step}(t,s)\le q$ for all $t,s$, a readout polynomial $P$ and a threshold $\theta$. Its state is $\mathrm{state}(F,0)=$ the quadratures of $\mathrm{field}(F)$ and $\mathrm{state}(F,t+1)_s=\mathrm{step}(t,s)(\mathrm{state}(F,t))$; its readout is $P(\mathrm{state}(F,r))$.
+\end{definition}
+\begin{theorem}[Nonlinear rounds]\label{thm:nonlinear}
+For every nonlinear device and every $m$, each coordinate of $x\mapsto\mathrm{state}(\mathrm{chain}(m,x),t)$ has order at most $q^t$, the readout has order at most $q^r\deg P$, and if $q^r\deg P<m$ there is $x\in\{0,1\}^m$ on which the device misclassifies $\mathrm{chain}(m,x)$.
+\end{theorem}
+\begin{proof}
+Induction on $t$: $t=0$ is Lemma~\ref{lem:quad} (with $U=I$); the step is Lemma~\ref{lem:closure}(5) with $a=q^t$ and $D\le q$, followed by monotonicity. The readout bound is Lemma~\ref{lem:closure}(5) once more; the misclassification follows from Theorem~\ref{thm:chain}.
+\end{proof}
+\begin{remark}
+The module documentation observes that one explicit Euler step of the equation $i\psi_t=(\Delta+\kappa)^2\psi-\beta|\psi|^2\psi+\gamma|\psi|^4\psi$ is an update of this form with $q=5$, so that deciding all chain formulas then requires $5^{r}\deg P\ge m$. This observation is documentation; it is not a separate Lean theorem.
+\end{remark}
+
+\section{The bit-level language}
+The repository's language $\Sat$ consists of bit strings $x$ for which some witness $w$ with $|w|\le|x|$ passes the verified checker; for $n\ge1$ and formulas with all variables below $n$, the dense encoding $\mathrm{enc}_n(F)$, which writes for each clause and each variable $j<n$ the three bits $[(j,1)\in c]$, $[(j,0)\in c]$, $[j+1=n]$, satisfies $\mathrm{enc}_n(F)\in\Sat\iff F$ satisfiable \cite{source} (\lean{encDense_mem_SAT_iff}).
+\begin{theorem}[Threshold degree of $\Sat$]\label{thm:dense}
+Let $N=6(m+1)^2$ and $k<m$. For every $g:\{0,1\}^{N}\to\mathbb R$ of order at most $k$ and every $\theta$, it is not the case that for all $z\in\{0,1\}^N$: $z\in\Sat\iff\theta<g(z)$. Consequently the threshold degree of the length-$N$ slice of $\Sat$ is at least $m=\sqrt{N/6}-1$.
+\end{theorem}
+\begin{proof}
+$\mathrm{enc}_{m+1}(\mathrm{chain}(m,x))$ has length $3(m+1)(2m+2)=N$. Let $\mathrm{bits}(x)\in\{0,1\}^N$ be this word. Bit $t$ lies in the clause at position $\lfloor t/(3(m+1))\rfloor$, so it depends on at most one coordinate of $x$ (Lemma~\ref{lem:chain}(2)). By Lemma~\ref{lem:closure}(4), $x\mapsto g(\mathrm{bits}(x))$ has order at most $k$. If the threshold property held for all $z$, then in particular $\mathrm{bits}(x)\in\Sat\iff\theta<g(\mathrm{bits}(x))$; since variables of the chain are at most $m<m+1$, $\mathrm{bits}(x)\in\Sat$ iff $\mathrm{chain}(m,x)$ is satisfiable iff $\sgn(x)=1$, contradicting Theorem~\ref{thm:nothreshold}(2).
+\end{proof}
+
+\section{Scope: interaction order is attained in polynomial time}
+Let $\mathrm{PARITY}=\{x\in\{0,1\}^*:x\text{ has an odd number of ones}\}$.
+\begin{theorem}[\cite{source}, module \lean{CubeInterface}]\label{thm:parityP}
+$\mathrm{PARITY}\in\PTM$, and for every $n$, every $k<n$, every $g$ of order at most $k$ on $\{0,1\}^n$ and every $\theta$, it is not the case that for all $z$: $z\in\mathrm{PARITY}\iff\theta<g(z)$. Hence some language of $\PTM$ has maximal threshold degree at every length.
+\end{theorem}
+\begin{proof}
+Membership in $\PTM$ is proved in the repository by a four-register loop program compiled to a single-tape Turing machine (\lean{PARITY_mem_P_TM}); we do not reproduce the compilation. For the threshold statement apply Theorem~\ref{thm:nothreshold}(1) to $f=\theta-g$: on odd $z$ ($\sgn z=-1$) we have $g(z)>\theta$, on even $z$ we have $g(z)\le\theta$, so $\sgn\cdot f\ge0$ everywhere, hence $\sgn\cdot f\equiv0$; but at $z_0=\mathrm{flip}_0(0)$, which is odd, $f(z_0)<0$ and $\sgn(z_0)f(z_0)>0$.
+\end{proof}
+Theorem~\ref{thm:parityP} places the preceding results precisely: they say where the computation must occur (in a process of unbounded interaction order), not how long it takes. The usefulness of threshold degree as a property against $\mathrm{P}/\mathrm{poly}$ is treated in the companion manuscript on representation-invariant obstructions.
+
+\section{Limitations and nonclaims}
+\begin{itemize}
+\item No time lower bound is asserted. $\mathrm{PARITY}\in\PTM$ has maximal threshold degree (Theorem~\ref{thm:parityP}).
+\item The device theorems concern a fixed device and all formulas, or a fixed device and the chain family; families of devices whose readout degree grows with the input are not excluded, and Theorem~\ref{thm:tight} shows that degree $m$ suffices on chains.
+\item Bounded-error and approximate readouts are not treated.
+\item Nothing here bears on $\PTM\neq\NPTM$; obligation I-2 remains Open.
+\end{itemize}
+
+\appendix
+\section{Formal verification}\label{app:lean}
+All declarations are in \lean{lean/PVNP/InterferenceOrder.lean} (namespace \lean{PVNP.InterferenceOrder}) unless noted. The module was added in commit \lean{b8ee5ffc5819c1d21404fa7a2187847233de9bad} (10 December 2026, Phase XXXIV, merged through repository pull request 147) and is unchanged at the source commit \lean{962fadebfe5a969f2a6344e4f820da20fa9a63f3} used for this manuscript.
+\begin{center}\small
+\begin{longtable}{p{0.22\textwidth}p{0.70\textwidth}}
+\toprule
+Manuscript & Lean declaration(s)\\
+\midrule
+Lemma \ref{lem:closure} & \lean{OrderLE.const}, \lean{OrderLE.mono}, \lean{OrderLE.add}, \lean{OrderLE.smul}, \lean{OrderLE.neg}, \lean{OrderLE.sub}, \lean{OrderLE.sum}, \lean{OrderLE.mul}, \lean{OrderLE.pow}, \lean{OrderLE.prod}, \lean{OrderLE.comp}, \lean{OrderLE.eval_mvPolynomial}\\
+Lemma \ref{lem:orth} & \lean{sum_sgn_mul_eq_zero_of_dependsOn}, \lean{sum_sgn_mul_eq_zero}\\
+Theorem \ref{thm:nothreshold} & \lean{not_weak_sign_rep}, \lean{not_threshold}\\
+Lemma \ref{lem:chain} & \lean{eval_link}, \lean{evalFormula_chain}, \lean{chain_length}, \lean{chain_vars_lt}, \lean{chainDep_card}, \lean{chain_getD_congr}, \lean{sat_chain_iff_sgn}\\
+Theorem \ref{thm:chain} & \lean{chain_no_threshold}\\
+Lemma \ref{lem:clausewise} & \lean{order_one_of_clausewise}\\
+Lemma \ref{lem:quad} & \lean{WaveDevice.quad_order}, \lean{WaveDevice.readout_order}\\
+Theorem \ref{thm:wave} & \lean{WaveDevice.fails}, \lean{WaveDevice.not_decides}, \lean{WaveDevice.quadratic_fails}\\
+Theorem \ref{thm:tight} & \lean{chainDevice}, \lean{chainDevice_readout}, \lean{chainDevice_degree}, \lean{chainDevice_decides}\\
+Theorem \ref{thm:nonlinear} & \lean{NonlinearDevice.state_order}, \lean{NonlinearDevice.readout_order}, \lean{NonlinearDevice.fails}\\
+Theorem \ref{thm:dense} & \lean{encDense_chain_length}, \lean{denseBits_congr}, \lean{SAT_dense_no_threshold}; \lean{SATV.encDense_mem_SAT_iff} (\lean{SATVerifier.lean})\\
+Theorem \ref{thm:parityP} & \lean{CubeInterface.PARITY_mem_P_TM}, \lean{CubeInterface.PARITY_no_threshold}, \lean{CubeInterface.order_lower_bound_in_P} (\lean{CubeInterface.lean})\\
+\bottomrule
+\end{longtable}
+\end{center}
+\paragraph{Verification record.} Toolchain Lean 4 v4.23.0 with Mathlib v4.23.0. The repository workflow ``PVNP Lean supporting theorems'' succeeded in run 48685048068 (11 December 2026) at commit \lean{6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5}; the Lean source trees of \lean{6e90865} and the source commit \lean{962fade} are identical (\lean{git diff 6e90865 962fade -- lean/} is empty), so that receipt covers the declarations cited here. The workflow builds the library and runs the repository axiom audit (\lean{lean/audit/AxiomAudit.lean}, \lean{lean/audit/check_axioms.py}). No Lean file was changed and no Lean build was rerun for this manuscript. The file \lean{verify.lean} beside this source prints the axioms of every cited declaration.
+\paragraph{Reproduction.} From the repository root: \lean{cd lean && lake exe cache get && lake build PVNP && lake env lean ../pvnp/papers/readout-degree-coherent-sat-devices/verify.lean}.
+
+\section{Provenance and AI-use declaration}
+\emph{Original research.} The coherent superposition proposal (obligation I-2) is from Part~I of the author's programme, originally released 7 May 2025 \cite{partI}. \emph{Formalization.} The module \lean{InterferenceOrder} was written on 10 December 2026 (Phase XXXIV). Its commit records the repository owner's Claude Code session and carries a co-author trailer naming Anthropic Claude; the commit history is the authoritative record of that assistance. \emph{This manuscript.} Prepared 1 January 2027 from the unchanged Lean source with Anthropic Claude, used through Claude Code, which translated the formal proofs into prose, typeset the manuscript, drafted the literature comparison and checked statement fidelity against the Lean declarations. It introduced no new mathematical result. The author is responsible for the content; external review is pending.
+
+\begin{thebibliography}{99}
+\bibitem{abfr} J.~Aspnes, R.~Beigel, M.~Furst and S.~Rudich, The expressive power of voting polynomials, \emph{Combinatorica} 14 (1994), 135--148.
+\bibitem{bbcmw} R.~Beals, H.~Buhrman, R.~Cleve, M.~Mosca and R.~de~Wolf, Quantum lower bounds by polynomials, \emph{J. ACM} 48 (2001), 778--797.
+\bibitem{beigel} R.~Beigel, The polynomial method in circuit complexity, in \emph{Proc. 8th Annual Structure in Complexity Theory Conference}, IEEE, 1993, 82--95.
+\bibitem{mp} M.~Minsky and S.~Papert, \emph{Perceptrons: An Introduction to Computational Geometry}, MIT Press, 1969; expanded edition 1988.
+\bibitem{ns} N.~Nisan and M.~Szegedy, On the degree of Boolean functions as real polynomials, \emph{Comput. Complexity} 4 (1994), 301--313.
+\bibitem{odonnell} R.~O'Donnell, \emph{Analysis of Boolean Functions}, Cambridge University Press, 2014.
+\bibitem{tseitin} G.~S.~Tseitin, On the complexity of derivation in propositional calculus, in \emph{Studies in Constructive Mathematics and Mathematical Logic, Part II}, 1968, 115--125; reprinted in \emph{Automation of Reasoning 2}, Springer, 1983, 466--483.
+\bibitem{urquhart} A.~Urquhart, Hard examples for resolution, \emph{J. ACM} 34 (1987), 209--219.
+\bibitem{partI} R.~J.~Reyes, Part I: curvature-bounded wave computation, original release 7 May 2025, doi:10.5281/zenodo.17743607.
+\bibitem{source} R.~J.~Reyes, PVNP Lean development, private repository \texttt{rickyjreyes/PVNP}, commit \lean{962fadebfe5a969f2a6344e4f820da20fa9a63f3}.
+\bibitem{phase34} R.~J.~Reyes, Phase XXXIV: I-2, I-16 and I-32 --- exact statements, \lean{pvnp/proofs/phase-xxxiv-final-obligations.md}, in \cite{source}.
+\bibitem{inventory} R.~J.~Reyes, Manuscript--Lean inventory, \lean{pvnp/proofs/manuscript-lean-inventory.md}, in \cite{source}.
+\end{thebibliography}
+\end{document}

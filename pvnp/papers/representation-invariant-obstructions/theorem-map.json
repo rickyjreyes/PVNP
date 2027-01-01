@@ -1,0 +1,1109 @@
+[
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.ManyOne",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.PEquiv",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.Nontrivial",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.Invariant",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.FP_decide",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.mem_P_TM_of_FP_decide",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.mem_P_TM_iff_FP_decide",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.FP_select",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.mem_P_TM_of_manyOne",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.manyOne_of_mem_P_TM",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.pequiv_of_mem_P_TM",
+    "label": "thm:reductions",
+    "scope": "FP characterization of P_TM; closure under reductions; all nontrivial P_TM languages equivalent.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.invariant_const_on_P",
+    "label": "thm:invsep",
+    "scope": "Invariant separating properties exist iff P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.notMem_P_TM_invariant",
+    "label": "thm:invsep",
+    "scope": "Invariant separating properties exist iff P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.P_ne_NP_of_invariant",
+    "label": "thm:invsep",
+    "scope": "Invariant separating properties exist iff P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.separating_invariant_iff",
+    "label": "thm:invsep",
+    "scope": "Invariant separating properties exist iff P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.SAT_dense_nontrivial",
+    "label": "thm:invsep",
+    "scope": "Invariant separating properties exist iff P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.PARITY_nontrivial",
+    "label": "thm:invsep",
+    "scope": "Invariant separating properties exist iff P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CookLevinUniform",
+    "name": "PVNP.CookLevin.Gen.SAT_mem_P_TM_iff",
+    "label": "thm:invsep",
+    "scope": "Invariant separating properties exist iff P_TM ≠ NP_TM.",
+    "file": "lean/PVNP/CookLevinUniform.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.CubeExcess",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.HasThreshold",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.OrderExcess",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.parity_equiv_firstBit",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.firstBit_interface",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.cubeExcess_PARITY",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.not_cubeExcess_firstBit",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.cubeExcess_not_invariant",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.firstBit_threshold",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.orderExcess_PARITY",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.RepresentationInvariance",
+    "name": "PVNP.RepresentationInvariance.orderExcess_not_invariant",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/RepresentationInvariance.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.PARITY_interface",
+    "label": "thm:noninv",
+    "scope": "CubeExcess and OrderExcess are not invariant.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.Poly",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.Sound",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.Complete",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.LowerBound",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.lowerBound_iff",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.transfer_iff",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.transfer_to_TM_iff",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.transfer_to_TM_iff_at",
+    "label": "thm:transfer",
+    "scope": "Transfer of lower bounds between representations.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.confinement_dichotomy",
+    "label": "thm:dichotomy",
+    "scope": "Sound representations: complete with SAT bound ⇔ P≠NP, or a lower bound for a P_TM language.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.Rep.separating_lowerBound_iff",
+    "label": "thm:dichotomy",
+    "scope": "Sound representations: complete with SAT bound ⇔ P≠NP, or a lower bound for a P_TM language.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.tmRep",
+    "label": "thm:branches",
+    "scope": "Turing representation complete; restricted C8 representation sound with a lower bound for firstBit.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.tmRep_poly",
+    "label": "thm:branches",
+    "scope": "Turing representation complete; restricted C8 representation sound with a lower bound for firstBit.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.rdevRep",
+    "label": "thm:branches",
+    "scope": "Turing representation complete; restricted C8 representation sound with a lower bound for firstBit.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.rdevRep_sound",
+    "label": "thm:branches",
+    "scope": "Turing representation complete; restricted C8 representation sound with a lower bound for firstBit.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.rdevRep_lowerBound",
+    "label": "thm:branches",
+    "scope": "Turing representation complete; restricted C8 representation sound with a lower bound for firstBit.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.P_ne_NP_of_complete_lowerBound",
+    "label": "thm:four",
+    "scope": "Complete representation with SAT lower bound ⇔ P≠NP; optimal cost.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.four_properties_iff",
+    "label": "thm:four",
+    "scope": "Complete representation with SAT lower bound ⇔ P≠NP; optimal cost.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.optimal_class",
+    "label": "thm:four",
+    "scope": "Complete representation with SAT lower bound ⇔ P≠NP; optimal cost.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.optimal_lowerBound_iff",
+    "label": "thm:four",
+    "scope": "Complete representation with SAT lower bound ⇔ P≠NP; optimal cost.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.OneBitDecider",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.mem_P_TM_iff_oneBit",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.lattice_zero_infinity",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.P_stat",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.P_stat_eq_P_disc",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.P_stat_eq_P_TM",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.dimension_invariance",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ResourceTransfer",
+    "name": "PVNP.ResourceTransfer.SAT_not_mem_WCCD_iff",
+    "label": "thm:lattice",
+    "scope": "One-bit characterization of P_TM; stationary = dynamic; dimension invariance.",
+    "file": "lean/PVNP/ResourceTransfer.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.sat_not_mem_iff_of_eq",
+    "label": "thm:classes",
+    "scope": "Class dichotomy; eight complete classes; restricted class; uncharged encoder.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.class_dichotomy",
+    "label": "thm:classes",
+    "scope": "Class dichotomy; eight complete classes; restricted class; uncharged encoder.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.edge_complete_classes",
+    "label": "thm:classes",
+    "scope": "Class dichotomy; eight complete classes; restricted class; uncharged encoder.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.edge_restricted",
+    "label": "thm:classes",
+    "scope": "Class dichotomy; eight complete classes; restricted class; uncharged encoder.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.uncharged_encoder_unsound",
+    "label": "thm:classes",
+    "scope": "Class dichotomy; eight complete classes; restricted class; uncharged encoder.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ExpanderInterfaceBarrier",
+    "name": "PVNP.ExpanderInterface.sep",
+    "label": "thm:mesh",
+    "scope": "Interface of a cell-constant field is at most 2(⌊L/h⌋+1)L.",
+    "file": "lean/PVNP/ExpanderInterfaceBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ExpanderInterfaceBarrier",
+    "name": "PVNP.ExpanderInterface.ExpanderGrowth",
+    "label": "thm:mesh",
+    "scope": "Interface of a cell-constant field is at most 2(⌊L/h⌋+1)L.",
+    "file": "lean/PVNP/ExpanderInterfaceBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.CellConst",
+    "label": "thm:mesh",
+    "scope": "Interface of a cell-constant field is at most 2(⌊L/h⌋+1)L.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.frontier_subset_grid",
+    "label": "thm:mesh",
+    "scope": "Interface of a cell-constant field is at most 2(⌊L/h⌋+1)L.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.sep_le_mesh",
+    "label": "thm:mesh",
+    "scope": "Interface of a cell-constant field is at most 2(⌊L/h⌋+1)L.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.sep_le_mesh_real",
+    "label": "thm:mesh",
+    "scope": "Interface of a cell-constant field is at most 2(⌊L/h⌋+1)L.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.growth_iff_of_poly_bound",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.ExpanderGrowthReal",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.expanderGrowth_toReal",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.growthReal_iff_of_poly_bound",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.mesh_bound_arith",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.mesh_poly_bound",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.meshGrowth_iff",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.meshGrowthReal_iff",
+    "label": "thm:vacuity",
+    "scope": "Polynomially bounded interfaces make I-32 equivalent to the absence of deciders.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ExpanderInterfaceBarrier",
+    "name": "PVNP.ExpanderInterface.ConstDecides",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/ExpanderInterfaceBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ExpanderInterfaceBarrier",
+    "name": "PVNP.ExpanderInterface.constTraj",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/ExpanderInterfaceBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.cellConst_constTraj",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.expanderGrowth_const_iff_vacuity",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.expanderGrowthT_iff_vacuity",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.expanderGrowth_SAT_exhaustive_false_vacuity",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.GeometricConfinement",
+    "name": "PVNP.GeometricConfinement.mesh_class_decides_PARITY",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/GeometricConfinement.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.edge_interface",
+    "label": "thm:meshedges",
+    "scope": "Constant-class and temporally charged edges; exhaustive refutation; PARITY non-vacuity.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.PARITY",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.PARITY_mem_P_TM",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.PARITY_mem_Ppoly",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.PARITY_no_threshold",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.directed_add_twist",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.BigInterface",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.bigInterface_large",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.bigInterface_not_useful",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.OrderAtLeast",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.orderAtLeast_not_useful",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.order_lower_bound_in_P",
+    "label": "thm:cube",
+    "scope": "PARITY maximizes both measures; duality; largeness; non-usefulness.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.CubeGrowth",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.wordOf",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.wordOf_mem",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.not_mem_empty_clause",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.SAT_dense_directional",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.cubeGrowth_SAT_dense",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.cubeGrowth_PARITY",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.cubeGrowth_not_separating",
+    "label": "thm:cubegrowth",
+    "scope": "CubeGrowth holds for SAT_dense (c0 = 1/2, γ = 1/3) and for PARITY.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.CheckSystem",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.CheckSystem.energy",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.CheckSystem.IsCodeword",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.energy_hybrid_le",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.barrier_path",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.grid_slab_card",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.grid_barrier",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.grid_slab_pow",
+    "label": "thm:sweep",
+    "scope": "Local check systems: single-flip paths with energy ≤ (r+1)wq; grid form (r+1)qL^D.",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.completeCode",
+    "label": "thm:complete",
+    "scope": "Complete repetition code has barrier ⌊n/2⌋(n − ⌊n/2⌋).",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.complete_barrier",
+    "label": "thm:complete",
+    "scope": "Complete repetition code has barrier ⌊n/2⌋(n − ⌊n/2⌋).",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.completeCode_spread",
+    "label": "thm:complete",
+    "scope": "Complete repetition code has barrier ⌊n/2⌋(n − ⌊n/2⌋).",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.LocalityBarrier",
+    "name": "PVNP.LocalityBarrier.completeCode_witness",
+    "label": "thm:complete",
+    "scope": "Complete repetition code has barrier ⌊n/2⌋(n − ⌊n/2⌋).",
+    "file": "lean/PVNP/LocalityBarrier.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObligationCore",
+    "name": "PVNP.ObligationCore.I2",
+    "label": "thm:core",
+    "scope": "I-2 ↔ I-16 ↔ P≠NP ↔ I-32; I-32NU ↔ SAT ∉ P/poly; I-32NU → I-16; Π2 form.",
+    "file": "lean/PVNP/ObligationCore.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObligationCore",
+    "name": "PVNP.ObligationCore.I16",
+    "label": "thm:core",
+    "scope": "I-2 ↔ I-16 ↔ P≠NP ↔ I-32; I-32NU ↔ SAT ∉ P/poly; I-32NU → I-16; Π2 form.",
+    "file": "lean/PVNP/ObligationCore.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObligationCore",
+    "name": "PVNP.ObligationCore.I32",
+    "label": "thm:core",
+    "scope": "I-2 ↔ I-16 ↔ P≠NP ↔ I-32; I-32NU ↔ SAT ∉ P/poly; I-32NU → I-16; Π2 form.",
+    "file": "lean/PVNP/ObligationCore.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObligationCore",
+    "name": "PVNP.ObligationCore.I32NU",
+    "label": "thm:core",
+    "scope": "I-2 ↔ I-16 ↔ P≠NP ↔ I-32; I-32NU ↔ SAT ∉ P/poly; I-32NU → I-16; Π2 form.",
+    "file": "lean/PVNP/ObligationCore.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObligationCore",
+    "name": "PVNP.ObligationCore.obligations_core",
+    "label": "thm:core",
+    "scope": "I-2 ↔ I-16 ↔ P≠NP ↔ I-32; I-32NU ↔ SAT ∉ P/poly; I-32NU → I-16; Π2 form.",
+    "file": "lean/PVNP/ObligationCore.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.edge_not_invariant",
+    "label": "thm:graph",
+    "scope": "Collected statement.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.ObstructionGraph",
+    "name": "PVNP.ObstructionGraph.obstruction_graph",
+    "label": "thm:graph",
+    "scope": "Collected statement.",
+    "file": "lean/PVNP/ObstructionGraph.lean",
+    "manuscript": "pvnp/papers/representation-invariant-obstructions/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  }
+]

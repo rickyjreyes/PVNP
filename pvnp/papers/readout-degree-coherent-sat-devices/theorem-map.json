@@ -1,0 +1,488 @@
+[
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.const",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.mono",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.add",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.smul",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.neg",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.sub",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.mul",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.sum",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.pow",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.prod",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.comp",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.OrderLE.eval_mvPolynomial",
+    "label": "lem:closure",
+    "scope": "Closure of interaction order under sums, scalars, products, powers, composition with 1-local maps, polynomial substitution.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.sum_sgn_mul_eq_zero_of_dependsOn",
+    "label": "lem:orth",
+    "scope": "Functions of order below the dimension are orthogonal to the parity character.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.sum_sgn_mul_eq_zero",
+    "label": "lem:orth",
+    "scope": "Functions of order below the dimension are orthogonal to the parity character.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.not_weak_sign_rep",
+    "label": "thm:nothreshold",
+    "scope": "Parity has no weak sign representation and no threshold representation of order below the dimension.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.not_threshold",
+    "label": "thm:nothreshold",
+    "scope": "Parity has no weak sign representation and no threshold representation of order below the dimension.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.eval_link",
+    "label": "lem:chain",
+    "scope": "Tseitin chain formula: size, variables, one-bit dependence per clause, satisfiable iff even parity.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.evalFormula_chain",
+    "label": "lem:chain",
+    "scope": "Tseitin chain formula: size, variables, one-bit dependence per clause, satisfiable iff even parity.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chain_length",
+    "label": "lem:chain",
+    "scope": "Tseitin chain formula: size, variables, one-bit dependence per clause, satisfiable iff even parity.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chain_vars_lt",
+    "label": "lem:chain",
+    "scope": "Tseitin chain formula: size, variables, one-bit dependence per clause, satisfiable iff even parity.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chainDep_card",
+    "label": "lem:chain",
+    "scope": "Tseitin chain formula: size, variables, one-bit dependence per clause, satisfiable iff even parity.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chain_getD_congr",
+    "label": "lem:chain",
+    "scope": "Tseitin chain formula: size, variables, one-bit dependence per clause, satisfiable iff even parity.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.sat_chain_iff_sgn",
+    "label": "lem:chain",
+    "scope": "Tseitin chain formula: size, variables, one-bit dependence per clause, satisfiable iff even parity.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chain_no_threshold",
+    "label": "thm:chain",
+    "scope": "Any functional of order < m on chain formulas misclassifies some chain formula under every threshold.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.order_one_of_clausewise",
+    "label": "lem:clausewise",
+    "scope": "Sums of clause-by-clause functionals on chains have order one.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.field",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.evolved",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.quad",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.readout",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.Decides",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.quad_order",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.readout_order",
+    "label": "lem:quad",
+    "scope": "Quadratures have order ≤ 1 on chains; readout has order ≤ deg P.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.fails",
+    "label": "thm:wave",
+    "scope": "Every wave device of readout degree < m misclassifies a chain formula over m+1 variables; no wave device decides SAT; degree ≤ 2 fails at m = 3.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.not_decides",
+    "label": "thm:wave",
+    "scope": "Every wave device of readout degree < m misclassifies a chain formula over m+1 variables; no wave device decides SAT; degree ≤ 2 fails at m = 3.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.WaveDevice.quadratic_fails",
+    "label": "thm:wave",
+    "scope": "Every wave device of readout degree < m misclassifies a chain formula over m+1 variables; no wave device decides SAT; degree ≤ 2 fails at m = 3.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chainDevice",
+    "label": "thm:tight",
+    "scope": "Degree-m device decides all chain formulas over m+1 variables.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chainDevice_readout",
+    "label": "thm:tight",
+    "scope": "Degree-m device decides all chain formulas over m+1 variables.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chainDevice_degree",
+    "label": "thm:tight",
+    "scope": "Degree-m device decides all chain formulas over m+1 variables.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.chainDevice_decides",
+    "label": "thm:tight",
+    "scope": "Degree-m device decides all chain formulas over m+1 variables.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.NonlinearDevice",
+    "label": "thm:nonlinear",
+    "scope": "r rounds of degree-q polynomial updates and degree-d readout: misclassification once q^r d < m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.NonlinearDevice.state",
+    "label": "thm:nonlinear",
+    "scope": "r rounds of degree-q polynomial updates and degree-d readout: misclassification once q^r d < m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.NonlinearDevice.readout",
+    "label": "thm:nonlinear",
+    "scope": "r rounds of degree-q polynomial updates and degree-d readout: misclassification once q^r d < m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.NonlinearDevice.state_order",
+    "label": "thm:nonlinear",
+    "scope": "r rounds of degree-q polynomial updates and degree-d readout: misclassification once q^r d < m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.NonlinearDevice.readout_order",
+    "label": "thm:nonlinear",
+    "scope": "r rounds of degree-q polynomial updates and degree-d readout: misclassification once q^r d < m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.NonlinearDevice.fails",
+    "label": "thm:nonlinear",
+    "scope": "r rounds of degree-q polynomial updates and degree-d readout: misclassification once q^r d < m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.denseLen",
+    "label": "thm:dense",
+    "scope": "Slice of SAT_dense at length 6(m+1)^2 has threshold degree ≥ m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.encDense_chain_length",
+    "label": "thm:dense",
+    "scope": "Slice of SAT_dense at length 6(m+1)^2 has threshold degree ≥ m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.denseBits_congr",
+    "label": "thm:dense",
+    "scope": "Slice of SAT_dense at length 6(m+1)^2 has threshold degree ≥ m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.InterferenceOrder",
+    "name": "PVNP.InterferenceOrder.SAT_dense_no_threshold",
+    "label": "thm:dense",
+    "scope": "Slice of SAT_dense at length 6(m+1)^2 has threshold degree ≥ m.",
+    "file": "lean/PVNP/InterferenceOrder.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.SATVerifier",
+    "name": "PVNP.Discrete.SATV.encDense_mem_SAT_iff",
+    "label": "thm:dense",
+    "scope": "Slice of SAT_dense at length 6(m+1)^2 has threshold degree ≥ m.",
+    "file": "lean/PVNP/SATVerifier.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.PARITY_mem_P_TM",
+    "label": "thm:parityP",
+    "scope": "A polynomial-time language has maximal threshold degree at every length.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.PARITY_no_threshold",
+    "label": "thm:parityP",
+    "scope": "A polynomial-time language has maximal threshold degree at every length.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  },
+  {
+    "module": "PVNP.CubeInterface",
+    "name": "PVNP.CubeInterface.order_lower_bound_in_P",
+    "label": "thm:parityP",
+    "scope": "A polynomial-time language has maximal threshold degree at every length.",
+    "file": "lean/PVNP/CubeInterface.lean",
+    "manuscript": "pvnp/papers/readout-degree-coherent-sat-devices/main.tex",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3"
+  }
+]
