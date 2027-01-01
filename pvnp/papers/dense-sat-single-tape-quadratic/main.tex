@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SAT}{\mathrm{SAT}_{\rm dense}}
+\newcommand{\Ptm}{\mathrm{P}_{\rm TM}}
+\newcommand{\NPtm}{\mathrm{NP}_{\rm TM}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\ft}{\operatorname{ftime}}
+\author{Richard J. Reyes\\Independent Researcher\\\small ORCID: 0009-0005-5975-8718}
+\date{December 31, 2026\\\small Author-review draft; not independently peer-reviewed}
+\title{Quadratic Single-Tape Decision-Time Lower Bounds for Dense CNF Satisfiability}
+\begin{document}
+\maketitle
+\begin{abstract}
+We document an existing Lean 4 proof of a quadratic lower bound for deterministic single-tape decision of a specified dense CNF encoding. A row-address and column-selector construction encodes arbitrary subsets of $\{0,1\}^n\times\{0,\ldots,n-1\}$ in two separated blocks. A word is satisfiable exactly when the left set has an element outside the right set. Crossing-sequence splicing and counting imply that for every correct fixed machine and every sufficiently large family parameter there is a rejected input $x$ with $|x|^2\le384 b_M t_M(x)$, where $b_M$ depends only on the finite crossing alphabet and $t_M$ is first-answer time. The result holds at arbitrarily large encoded lengths, with explicit constants. A linear-size Boolean network decides the matrix promise family, distinguishing the one-tape obstruction from circuit hardness. The construction strengthens earlier bounds in the same repository for this dense encoding.
+\end{abstract}
+\section{Model and statement}
+Let $M$ be a deterministic single-tape machine of the repository's type \texttt{Discrete.TM} on binary input words. In its \texttt{Decides} predicate assume $M$ decides $\SAT$ within a length-dependent bound $T$. The tape is the input and work tape, with a head moving between neighboring cells or staying at its current cell. Let $t_M(x)=\ft(M,x)$ denote the first-answer time, rather than a later arbitrary clock at which the answer is available. The decision trace at a cut is the list of crossing events up to this time, each recording a control state and direction. Let $c_M=|\Lambda_M\times\mathrm{Dir}|$ be the cardinality used for symbols of this list, and define
+\[
+b_M=1+\lfloor\log_2(c_M+1)\rfloor.
+\]
+Here $\Lambda_M$ is the state type of the native machine; the natural-number logarithm is the Lean \texttt{Nat.log 2}.
+\begin{theorem}\label{thm:main}
+Assume $M$ decides $\SAT$ within $T$. For every $N_0\in\N$, there exists a binary word $x$ such that
+\[
+|x|\ge N_0,\qquad x\notin\SAT,\qquad
+|x|^2\le384b_M t_M(x).
+\]
+In particular this fixed machine has quadratic worst-case first-answer time along an unbounded sequence of input lengths, for this exact encoding.
+\end{theorem}
+The language is the image of satisfiable CNFs under the dense encoding defined in \texttt{SATVerifier}. For a formula in $v\ge1$ variables each clause is encoded by $v$ triples of bits indicating positive occurrence, negative occurrence and the final slot of the clause. The length is exactly $3v$ times the number of clauses. There is no claim here about an arbitrary alternative encoding.
+\section{Splicing and counting}
+The classical crossing-sequence method goes back to Hennie \cite{hennie}. The formalization supplies the cut-and-paste theorem directly for the native machine.
+\begin{lemma}\label{lem:splice}
+Let two runs start on the same side of a fixed cut, with equal chronological crossing traces on windows of lengths $t_a,t_p$, and no answer before the ends of those windows. Start the mixed run with the active run's head and control state and its tape on the starting side, and with the passive run's tape on the opposite side. There exists $t_z\le t_a+t_p$ with no earlier answer; the answer at $t_z$ equals the final answer of the active run when the common trace length is even, and of the passive run when it is odd.
+\end{lemma}
+\begin{proof}
+Compare transitions until the first crossing. The active side has exactly the original cells and control, so determinism preserves all transitions on that side. At the crossing the equal recorded post-transition state and direction allow the mixed run to continue on the passive side. Repeat by induction on the remaining common trace, swapping active and passive sides at each crossing. With no remaining crossings, the remainder equals the appropriate same-side run, including its answer. The used side segments are bounded in total length by $t_a+t_p$. This is the argument of \texttt{CrossingHennie.splice\_core}.
+\end{proof}
+In particular, two rejected words with the same decision trace at corresponding cuts inside a common buffer can be spliced to produce another rejected word. The formal rejection splicing specialization is \texttt{CrossingSATSets.splice\_nmem}. It does not require the machine to halt immediately once it answers.
+\begin{lemma}\label{lem:count}
+Let $x_i$ be a finite family indexed by a set of size $F$. Suppose each first-answer time is at most $u$, and at each of $G$ distinct cuts the map from indices to decision traces is injective. If
+\[
+2(c_M+1)^\ell\le F,
+\]
+then $G\ell\le2u$.
+\end{lemma}
+\begin{proof}
+Encode every trace shorter than $\ell$ by padding it with a distinguished end symbol to a word of length $\ell$. There are at most $(c_M+1)^\ell$ such words. Injectivity implies at least half the $F$ traces at each cut have length at least $\ell$. Sum lengths over all family members and cuts. Every individual transition crosses at most one cut, so the total is at most $Fu$. Comparing to the lower bound $FG\ell/2$ proves the claim. This is the finite double-counting argument of \texttt{fooling\_time\_bound}.
+\end{proof}
+\section{Two earlier families}
+The repository first uses a split width-three CNF: $a,b\in\{0,1\}^n$ determine positive and negative unit constraints (written with duplicate literals), separated by $g$ tautological clauses. Its dense input length is $3n(2n+g)$; satisfiability means $a\cap b=\varnothing$. The diagonal $(a,\neg a)$ is accepted, and equality of decision traces permits both mixed words. The two mixed disjointness relations imply equality of the indices. At $3ng+1$ middle cuts the accepted fooling family has size $2^n$.
+\begin{proposition}\label{prop:split}
+For $n\ge1$ and $2(c_M+1)^\ell\le2^n$,
+\[
+(3ng+1)\ell\le2T(3n(2n+g)).
+\]
+Taking $g=n$ yields a $N^{3/2}$-scale lower bound at $N=9n^2$ for fixed $M$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:count} with the diagonal words and the cuts described above.
+\end{proof}
+For the second family, take subsets $S,U$ of the $2^n$ Boolean assignments. The first block forbids every assignment outside $S$ and the last block forbids each assignment in $U$, replacing unused row clauses by tautologies so that the layout is fixed. Satisfiability means $S\setminus U\ne\varnothing$. The diagonal is rejected; rejection splicing in both directions implies trace injectivity.
+\begin{proposition}\label{prop:sets}
+If $n\ge1$ and $2(c_M+1)^\ell\le2^{2^n}$, then
+\[
+(3ng+1)\ell\le2T\bigl(3n(2\cdot2^n+g)\bigr).
+\]
+In particular,
+\[
+(3n2^n+1)\left\lfloor\frac{2^n-1}{b_M}\right\rfloor
+\le2T(9n2^n).
+\]
+\end{proposition}
+\begin{proof}
+The index set contains $2^{2^n}$ subsets. Apply Lemma~\ref{lem:count}, and for the second inequality take $g=2^n$ and the indicated integer $\ell$.
+\end{proof}
+These expressions give a quadratic-over-logarithmic rate in the encoded length on the latter family.
+\section{The matrix family: removing the logarithmic loss}
+Fix $n\ge1$. Let $E=\{0,1\}^n\times\{0,\ldots,n-1\}$ and $S,U\subseteq E$. Use $2n$ Boolean variables: an $n$-bit row address $z$ and $n$ column flags $w_j$. For each possible row $p$, let $D_p(z)$ be the disjunction expressing $z\ne p$. The left and right row clauses are respectively
+\[
+D_p(z)\lor\bigvee_{j:(p,j)\in S}w_j,\qquad
+D_p(z)\lor\bigvee_{j:(p,j)\notin U}w_j.
+\]
+The fixed middle block enforces at most one true column flag via all ordered pairs of flags (equal pairs yield tautologies), then includes $2^n$ tautologies. Let $X_n(S,U)$ be the resulting dense word, with the two row blocks on either side of the middle block.
+\begin{lemma}\label{lem:matrix}
+$X_n(S,U)\in\SAT$ if and only if $S\setminus U\ne\varnothing$. Each outer block has $A_n=6n2^n$ bits, and the middle block has $G_n=6n(n^2+2^n)$ bits, giving length $N_n=2A_n+G_n$.
+\end{lemma}
+\begin{proof}
+For any assignment, the chosen address $p$ makes exactly its two row disjuncts $D_p$ false. Both remaining disjunctions must be true, and the at-most-one constraint forces the same flag $j$ to witness both. Thus $(p,j)\in S\setminus U$. Conversely choose such a pair, set the address to $p$, and set only flag $j$ true. All clauses hold. Every row block has $2^n$ clauses, each of $6n$ bits; the middle block has $n^2+2^n$ clauses.
+\end{proof}
+\begin{theorem}\label{thm:finite}
+If $n\ge1$ and $2(c_M+1)^\ell\le 2^{n2^n}$, then
+\[
+(G_n+1)\ell\le 2T(N_n).
+\]
+For $n\ge4$ with $b_M<n2^n$, there exists $S\subseteq E$ such that
+\[
+N_n^2\le384b_M t_M\bigl(X_n(S,S)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Every diagonal is rejected. At each of the $G_n+1$ boundary cuts through the middle block, equality of traces for $X_n(S,S)$ and $X_n(U,U)$ implies mixed rejection, hence $S\subseteq U$, and by reversing the roles $U\subseteq S$. The traces are injective on the $2^{n2^n}$ diagonal indices. Lemma~\ref{lem:count} gives the first inequality.
+
+For the second use $B=n2^n$, $b=b_M$, and $\ell=\lfloor(B-1)/b\rfloor$. Then $\ell\ge1$, $b\ell\ge B/2$, and $2(c_M+1)^\ell\le2^B$. Choose a diagonal maximizing actual first-answer time $u$ over the finite family. Lemma~\ref{lem:count} bounds $(G_n+1)\ell\le2u$. Since $n^2\le2^n$ at $n\ge4$, we have $N_n\le24B$ and $G_n+1\ge6B$. Hence $u\ge3B\ell$, and
+\[
+ N_n^2\le576B^2\le384bu .
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose the family parameter $n=N_0+b_M+4$. It meets the hypotheses of Theorem~\ref{thm:finite} and $N_n\ge N_0$. The diagonal word supplied by that theorem is rejected by Lemma~\ref{lem:matrix}.
+\end{proof}
+\begin{proposition}\label{prop:circuit}
+For every $n\ge1$ there is a Boolean network on the $N_n$ encoded bits of size at most $1+4n2^n$ that decides SAT correctly on the words $X_n(S,U)$.
+\end{proposition}
+\begin{proof}
+The dense layout has a designated left port for each entry $e$, equal to its membership in $S$, and the corresponding right port equals nonmembership in $U$. The OR of the conjunctions of the paired ports decides $S\setminus U\ne\varnothing$. The formal network construction and size bound appear in \texttt{matrix\_promise\_circuit}. No claim is made about non-promise inputs.
+\end{proof}
+\section{Prior work, formal status and scope}
+Hennie's classical crossing-sequence method and existing Lean work in CSLib Frontier \cite{cslib} give closely related one-tape lower bounds. In particular CSLib proves a quadratic-over-logarithmic lower bound for SAT under its own \texttt{encCNF} encoding and decision convention. The present matrix construction proves a quadratic bound under the specified dense representation and native machine. A direct model/encoding equivalence has not been established here; the result is not presented as an unconditional improvement for CSLib's encoding. Priority relative to the complete lower-bound literature is unassessed.
+
+Formal source: \texttt{CrossingHennie}, \texttt{CrossingSAT}, \texttt{CrossingSATSets}, and \texttt{CrossingSATMatrix}, public commit \texttt{962fadebfe5a969f2a6344e4f820da20fa9a63f3}. The successful Lean workflow \href{https://github.com/rickyjreyes/PVNP/actions/runs/48685048068}{48685048068} at \texttt{6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5} covered a blob-identical 312-file Lean subtree. The companion map contains the exact source declarations. No new kernel run or independent peer review is claimed.
+
+These are fixed-polynomial lower bounds for a fixed deterministic single-tape machine, at specified lengths or arbitrarily large lengths. They are not superpolynomial bounds, do not exclude efficient multitape computation or circuits, and do not resolve $\Ptm$ versus $\NPtm$ or the random-SAT threshold problem.
+\paragraph{AI provenance.} OpenAI ChatGPT assisted in writing the exposition from the existing public Lean sources. No new proof source was added or altered. The earlier set-family commit \texttt{f6a42d0e16df} explicitly credits Claude Opus 5.5; the matrix-family commit \texttt{03aa90d1029f} is authored by Richard J. Reyes with no AI co-author trailer. The latter fact does not establish absence of AI involvement. Exact original roles require author confirmation. No archive release or licence change is authorized by this review draft.
+\begin{thebibliography}{9}
+\bibitem{hennie} F. C. Hennie, One-tape, off-line Turing machine computations, \emph{Information and Control} 8 (1965), 553--578. \href{https://doi.org/10.1016/S0019-9958(65)90399-2}{doi:10.1016/S0019-9958(65)90399-2}.
+\bibitem{cslib} CSLib Frontier, \emph{Computability.Complexity.Problems.SAT.SingleTape}, online Lean documentation, theorem \texttt{singleTape\_sat\_quadratic\_log\_lower}. \url{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Complexity/Problems/SAT/SingleTape.html}.
+\bibitem{source} Richard J. Reyes, \emph{PVNP}, public Lean repository. \url{https://github.com/rickyjreyes/PVNP}.
+\end{thebibliography}
+\end{document}

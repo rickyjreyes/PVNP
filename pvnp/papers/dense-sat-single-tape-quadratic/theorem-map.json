@@ -1,0 +1,211 @@
+[
+  {
+    "module": "PVNP.CrossingHennie",
+    "name": "PVNP.CrossingHennie.splice_core",
+    "manuscript_label": "lem:splice",
+    "file": "lean/PVNP/CrossingHennie.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 226,
+    "end_line": 233,
+    "statement": "theorem splice_core : ∀ (rest : List (M.Λ × Dir)) (s : Bool) (A P : M.Cfg) (ta tp : ℕ),\n    OnSide κ s A.head → OnSide κ s P.head →\n    trace M κ A ta = rest → trace M κ P tp = rest →\n    (∀ r < ta, M.ans (M.run A r) = none) → (∀ r < tp, M.ans (M.run P r) = none) →\n    ∃ tz ≤ ta + tp,\n      (∀ r < tz, M.ans (M.run {A with tape := mixS κ s A.tape P.tape} r) = none) ∧\n      M.ans (M.run {A with tape := mixS κ s A.tape P.tape} tz) =\n        (if Even rest.length then M.ans (M.run A ta) else M.ans (M.run P tp))",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingHennie",
+    "name": "PVNP.CrossingHennie.splice_mem",
+    "manuscript_label": "lem:splice",
+    "file": "lean/PVNP/CrossingHennie.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 391,
+    "end_line": 398,
+    "statement": "theorem splice_mem {L : Set (List Bool)} {T : ℕ → ℕ} (hM : M.Decides L T)\n    (u v u' v' : List Bool) (hu0 : 0 < u.length) (hu : u'.length = u.length)\n    {sx sy : ℕ}\n    (hx : M.out (u ++ v) sx = some true) (hx0 : ∀ r < sx, M.out (u ++ v) r = none)\n    (hy : M.out (u' ++ v') sy = some true) (hy0 : ∀ r < sy, M.out (u' ++ v') r = none)\n    (htr : trace M (u.length : ℤ) (M.init (u ++ v)) sx =\n      trace M (u.length : ℤ) (M.init (u' ++ v')) sy) :\n    u ++ v' ∈ L",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.splice_nmem",
+    "manuscript_label": "lem:splice",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 107,
+    "end_line": 114,
+    "statement": "theorem splice_nmem (M : TM) {L : Set (List Bool)} {T : ℕ → ℕ} (hM : M.Decides L T)\n    (u v u' v' : List Bool) (hu0 : 0 < u.length) (hu : u'.length = u.length)\n    {sx sy : ℕ}\n    (hx : M.out (u ++ v) sx = some false) (hx0 : ∀ r < sx, M.out (u ++ v) r = none)\n    (hy : M.out (u' ++ v') sy = some false) (hy0 : ∀ r < sy, M.out (u' ++ v') r = none)\n    (htr : trace M (u.length : ℤ) (M.init (u ++ v)) sx =\n      trace M (u.length : ℤ) (M.init (u' ++ v')) sy) :\n    u ++ v' ∉ L",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.fooling_time_bound",
+    "manuscript_label": "lem:count",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 45,
+    "end_line": 50,
+    "statement": "theorem fooling_time_bound {M : TM} {ι : Type*} [Fintype ι] (x : ι → List Bool)\n    (cut : ℕ → ℤ) (hcut : Function.Injective cut) {G Tb ℓ : ℕ}\n    (htime : ∀ i, ftime M (x i) ≤ Tb)\n    (hinj : ∀ j < G, Function.Injective fun i => dtrace M (cut j) (x i))\n    (hℓ : 2 * (Fintype.card (M.Λ × Dir) + 1) ^ ℓ ≤ Fintype.card ι) :\n    G * ℓ ≤ 2 * Tb",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.encSplit_mem_iff",
+    "manuscript_label": "prop:split",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 140,
+    "end_line": 141,
+    "statement": "theorem encSplit_mem_iff (n g : ℕ) (hn : 1 ≤ n) (a b : Bits n) :\n    encSplit n g a b ∈ SAT_dense ↔ ∃ z : Bits n, splitThreeSat a b z",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.dtrace_injective",
+    "manuscript_label": "prop:split",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 277,
+    "end_line": 280,
+    "statement": "theorem dtrace_injective {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) {n g j : ℕ}\n    (hn : 1 ≤ n) (hj : j ≤ 3 * n * g) :\n    Function.Injective fun a : Bits n =>\n      dtrace M (cutAt n j) (encSplit n g a (fun i => !a i))",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.sat_time_lower_bound",
+    "manuscript_label": "prop:split",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 447,
+    "end_line": 449,
+    "statement": "theorem sat_time_lower_bound {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) {n g ℓ : ℕ}\n    (hn : 1 ≤ n) (hℓ : 2 * (Fintype.card (M.Λ × Dir) + 1) ^ ℓ ≤ 2 ^ n) :\n    (3 * n * g + 1) * ℓ ≤ 2 * T (3 * n * (2 * n + g))",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.sat_time_lower_bound_sq",
+    "manuscript_label": "prop:split",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 517,
+    "end_line": 520,
+    "statement": "theorem sat_time_lower_bound_sq {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) {n : ℕ}\n    (hn : 1 ≤ n) :\n    (3 * n * n + 1) * ((n - 1) / (Nat.log 2 (Fintype.card (M.Λ × Dir) + 1) + 1)) ≤\n      2 * T (9 * n * n)",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSAT",
+    "name": "PVNP.CrossingSAT.sat_not_linear_time",
+    "manuscript_label": "prop:split",
+    "file": "lean/PVNP/CrossingSAT.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 540,
+    "end_line": 541,
+    "statement": "theorem sat_not_linear_time {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) (C : ℕ) :\n    ∃ N, C * N < T N",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.encSet_mem_iff",
+    "manuscript_label": "prop:sets",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 242,
+    "end_line": 243,
+    "statement": "theorem encSet_mem_iff (n g : ℕ) (hn : 1 ≤ n) (S S' : Finset (Pt n)) :\n    encSet n g S S' ∈ SAT_dense ↔ ∃ z, z ∈ S ∧ z ∉ S'",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.dtraceSet_injective",
+    "manuscript_label": "prop:sets",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 319,
+    "end_line": 321,
+    "statement": "theorem dtraceSet_injective {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) {n g j : ℕ}\n    (hn : 1 ≤ n) (hj : j ≤ 3 * n * g) :\n    Function.Injective fun S : Finset (Pt n) => dtrace M (cutSet n j) (encSet n g S S)",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.sat_time_lower_bound_sets",
+    "manuscript_label": "prop:sets",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 331,
+    "end_line": 333,
+    "statement": "theorem sat_time_lower_bound_sets {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T)\n    {n g ℓ : ℕ} (hn : 1 ≤ n) (hℓ : 2 * (Fintype.card (M.Λ × Dir) + 1) ^ ℓ ≤ 2 ^ 2 ^ n) :\n    (3 * n * g + 1) * ℓ ≤ 2 * T (3 * n * (2 * 2 ^ n + g))",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATSets",
+    "name": "PVNP.CrossingSATSets.sat_time_lower_bound_near_sq",
+    "manuscript_label": "prop:sets",
+    "file": "lean/PVNP/CrossingSATSets.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 343,
+    "end_line": 346,
+    "statement": "theorem sat_time_lower_bound_near_sq {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T)\n    {n : ℕ} (hn : 1 ≤ n) :\n    (3 * n * 2 ^ n + 1) * ((2 ^ n - 1) / (Nat.log 2 (Fintype.card (M.Λ × Dir) + 1) + 1)) ≤\n      2 * T (9 * n * 2 ^ n)",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.instanceWord_mem",
+    "manuscript_label": "lem:matrix",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 103,
+    "end_line": 104,
+    "statement": "theorem instanceWord_mem (hn : 1 ≤ n) (S U : Matrix n) :\n    instanceWord S U ∈ SAT_dense ↔ ∃ e ∈ S, e ∉ U",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.word_length",
+    "manuscript_label": "lem:matrix",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 125,
+    "end_line": 125,
+    "statement": "theorem word_length (S U : Matrix n) : (instanceWord S U).length = N n",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.matrix_time",
+    "manuscript_label": "thm:finite",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 171,
+    "end_line": 173,
+    "statement": "theorem matrix_time {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) {n ℓ : ℕ}\n    (hn : 1 ≤ n) (hl : 2*(Fintype.card (M.Λ × Dir)+1)^ℓ ≤ 2^(n*2^n)) :\n    (G n+1)*ℓ ≤ 2*T (N n)",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.quadratic_diagonal",
+    "manuscript_label": "thm:finite",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 188,
+    "end_line": 190,
+    "statement": "theorem quadratic_diagonal {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) {n : ℕ}\n    (hn : 4 ≤ n) (hm : symbolBits M < n*2^n) :\n    ∃ S : Matrix n, (N n)^2 ≤ 384 * symbolBits M * ftime M (instanceWord S S)",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.quadratic_arbitrarily_large",
+    "manuscript_label": "thm:main",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 225,
+    "end_line": 226,
+    "statement": "theorem quadratic_arbitrarily_large {M : TM} {T : ℕ → ℕ} (hM : M.Decides SAT_dense T) (N₀ : ℕ) :\n    ∃ x : List Bool, N₀ ≤ x.length ∧ x ∉ SAT_dense ∧ x.length^2 ≤ 384*symbolBits M*ftime M x",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  },
+  {
+    "module": "PVNP.CrossingSATMatrix",
+    "name": "PVNP.CrossingSATMatrix.matrix_promise_circuit",
+    "manuscript_label": "prop:circuit",
+    "file": "lean/PVNP/CrossingSATMatrix.lean",
+    "source_commit": "962fadebfe5a969f2a6344e4f820da20fa9a63f3",
+    "start_line": 282,
+    "end_line": 285,
+    "statement": "theorem matrix_promise_circuit {n : ℕ} (hn : 1 ≤ n) :\n    ∃ C : BooleanNetwork.Net (Fin (N n)) Unit, C.size ≤ 1+4*(n*2^n) ∧\n      ∀ (S U : Matrix n) (x : Fin (N n) → Bool), List.ofFn x = instanceWord S U →\n        (C.eval x () = true ↔ List.ofFn x ∈ SAT_dense)",
+    "manuscript": "pvnp/papers/dense-sat-single-tape-quadratic/main.tex"
+  }
+]

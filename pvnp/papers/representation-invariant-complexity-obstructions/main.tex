@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SAT}{\mathrm{SAT}_{\rm dense}}
+\newcommand{\Ptm}{\mathrm{P}_{\rm TM}}
+\newcommand{\NPtm}{\mathrm{NP}_{\rm TM}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\ft}{\operatorname{ftime}}
+\author{Richard J. Reyes\\Independent Researcher\\\small ORCID: 0009-0005-5975-8718}
+\date{December 31, 2026\\\small Author-review draft; not independently peer-reviewed}
+\title{Representation-Invariant Complexity Obstructions and Exact Resource-Transfer Criteria}
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+\begin{abstract}
+We document a collection of existing Lean 4 theorems concerning when a model-specific superpolynomial resource bound transfers to classical Turing complexity. For arbitrary representations $R,S$, transfer of all lower bounds from $R$ to $S$ is equivalent to containment of their polynomial-cost language classes in the reverse direction. A sound representation is either complete, in which case a lower bound for dense SAT is equivalent to $\Ptm\ne\NPtm$, or excludes a polynomial-time language. An invariant property under polynomial-time many-one equivalence separates dense SAT from a nontrivial polynomial-time language if and only if $\Ptm\ne\NPtm$. Concrete counterexamples show that cube interface and interaction order are not invariants in this sense. For the uniform discrete wave-computation model, every polynomial-time language has a one-cell, one-bit, radius-zero decider at lattice time zero because encoder time is charged separately. Established geometric interface and local-check barrier theorems complete the obstruction analysis. These results give precise criteria for a valid transfer argument; no classical separation is asserted.
+\end{abstract}
+\section{Framework}
+Let $\mathcal L=\mathcal P(\{0,1\}^*)$ denote the collection of binary languages. The native classes $\Ptm$ and $\NPtm$, and the language $\SAT$, are those of the repository's formal development. The already verified uniform Cook--Levin characterization gives
+\[
+\SAT\in\Ptm\quad\Longleftrightarrow\quad\Ptm=\NPtm.
+\]
+We use this exact characterization, not an assumption that the separation holds.
+
+A representation $R$ consists of a device type, a decider relation $D\Vdash_R L$, and a cost $c_R(D,n)\in\N$ at input length $n$. Write
+\[
+\operatorname{Poly}(R)=
+\{L:\exists D\ (D\Vdash_R L)\ \land\ 
+\exists p\in\N[X]\ \forall n,\ c_R(D,n)\le p(n)\}.
+\]
+For clarity the existential polynomial in this display belongs to the same device as the decider. Define the lower-bound predicate
+\[
+B_R(L):\quad \forall D\ (D\Vdash_R L\ \Rightarrow \forall p\in\N[X]\ \exists n,\ c_R(D,n)>p(n)).
+\]
+This predicate is true also when no device in the representation decides the language. The definitions are exactly the logical form of \texttt{Rep.Poly} and \texttt{Rep.LowerBound}. Sound means $\operatorname{Poly}(R)\subseteq\Ptm$, complete means the reverse containment.
+\section{Exact transfer and confinement}
+\begin{theorem}\label{thm:transfer}
+For representations $R,S$ of the same device universe level,
+\[
+B_R(L)\iff L\notin\operatorname{Poly}(R),
+\]
+and
+\[
+(\forall L,\ B_R(L)\Rightarrow B_S(L))
+\iff\operatorname{Poly}(S)\subseteq\operatorname{Poly}(R).
+\]
+In particular transfer from $R$ to Turing polynomial time for all languages is equivalent to completeness:
+\[
+(\forall L,\ B_R(L)\Rightarrow L\notin\Ptm)
+\iff\Ptm\subseteq\operatorname{Poly}(R).
+\]
+For a single language the corresponding condition is
+\[
+(B_R(L)\Rightarrow L\notin\Ptm)
+\iff(L\in\Ptm\Rightarrow L\in\operatorname{Poly}(R)).
+\]
+\end{theorem}
+\begin{proof}
+The first equivalence follows by negating the existential device and polynomial quantifiers. Substitution into the desired universal transfer implication gives reverse inclusion of complements; contraposition produces the stated containment. The final two formulas are the same argument with $\Ptm$ in place of the target class.
+\end{proof}
+\begin{theorem}\label{thm:dichotomy}
+If $R$ is sound, then either
+\begin{enumerate}
+\item $\operatorname{Poly}(R)=\Ptm$ and $B_R(\SAT)\iff\Ptm\ne\NPtm$; or
+\item some $L_0\in\Ptm$ has $B_R(L_0)$.
+\end{enumerate}
+Moreover, under soundness,
+\[
+\begin{split}
+ & (\forall L\in\Ptm,\ \neg B_R(L))\ \land\ B_R(\SAT)\\
+ &\hspace{1em}\iff R\text{ is complete and }\Ptm\ne\NPtm .
+\end{split}
+\]
+\end{theorem}
+\begin{proof}
+Split on completeness. When complete, combine the two inclusions and use the Cook--Levin characterization. Otherwise take a witness to the failed reverse inclusion and apply Theorem~\ref{thm:transfer}. The additional equivalence follows because the absence of a polynomial-time witness is exactly completeness, and in the complete case $B_R(\SAT)$ is equivalent to separation.
+\end{proof}
+Both branches are instantiated: the native Turing representation has polynomial class $\Ptm$, whereas a particular restricted-device representation (registry C8) is sound but has a lower bound for the polynomial-time language \texttt{firstBit}. It cannot give a separating predicate by exclusion alone. An uncharged unrestricted encoder, in contrast, is unsound: its class contains a diagonal language outside $\Ptm$. These are the verified \texttt{tmRep\_poly}, \texttt{rdevRep\_lowerBound}, and \texttt{uncharged\_encoder\_unsound} instances.
+\section{Invariance under polynomial reductions}
+Write $L\le_p K$ when an existing native polynomial-time word map $f$ satisfies $x\in L\iff f(x)\in K$. Write $L\equiv_p K$ for reductions both ways. A language is nontrivial if both it and its complement contain a word. A property $\Phi$ is invariant if $L\equiv_p K$ implies $\Phi(L)\iff\Phi(K)$.
+\begin{lemma}\label{lem:equiv}
+Any two nontrivial languages in $\Ptm$ are polynomially equivalent.
+\end{lemma}
+\begin{proof}
+For $L\in\Ptm$ and nontrivial $K$, choose a yes-word $y_1\in K$ and a no-word $y_0\notin K$. On input $x$, decide $L$ and produce $y_1$ or $y_0$ accordingly. This is a polynomial-time reduction. The native formalization constructs the polynomial-time answer and fixed-word selector and composes them. Apply the argument in both directions.
+\end{proof}
+\begin{theorem}\label{thm:invariance}
+The following are equivalent:
+\begin{enumerate}
+\item There is an invariant property $\Phi$ with $\Phi(\SAT)$ and a nontrivial $L_0\in\Ptm$ for which $\neg\Phi(L_0)$.
+\item $\Ptm\ne\NPtm$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $\SAT\in\Ptm$, its nontriviality and Lemma~\ref{lem:equiv} make it polynomially equivalent to $L_0$, a contradiction. Apply the Cook--Levin characterization. Conversely if $\Ptm\ne\NPtm$, take $\Phi(L)$ to mean $L\notin\Ptm$; closure of $\Ptm$ under polynomial reductions makes this invariant. Dense SAT has the property, and a nontrivial polynomial-time language such as first-bit does not.
+\end{proof}
+The theorem is an existence equivalence for arbitrary properties. It does not construct a usable separation measure in the open case, and it does not say that every conceivable invariant must decide separation; only an invariant with the specified separating values does.
+\subsection{Explicit failures of geometric invariance}
+The polynomial-time languages PARITY and \texttt{firstBit} are nontrivial and hence polynomially equivalent. The directed Boolean-cube interface counts ordered adjacent pairs of inputs on opposite sides of a Boolean function. At length $n+1$, first-bit has $2^{n+1}$ such pairs; parity has $(n+1)2^{n+1}$. Thus the property that some slice has interface greater than $2^k$ at length $k$ separates parity from first-bit, even though both are in $\Ptm$. It is not invariant under $\equiv_p$.
+ 
+The first-bit language also has a threshold of interaction order at most one at every slice, whereas the two-bit parity slice does not. The source \texttt{orderExcess\_not\_invariant} therefore proves that the associated excess-order property is not invariant. These concrete counterexamples do not negate the utility of the measures inside the representations for which they were defined.
+\section{Uniform discrete computation and the encoder}
+For the repository's uniform discrete model write $P_{\mathrm{disc}}$ for its polynomial-time class; $P_{\mathrm{stat}}$ restricts to stationary decisions. A one-bit decider is a uniform machine $W$ with dimension $1$, radius $0$, bit width $1$, one cell at $0$ for each input length, and correct output at lattice time $0$ for every word. The polynomial encoder is part of the model.
+\begin{theorem}\label{thm:onebit}
+For every $L$,
+\[
+L\in\Ptm\iff\exists W\ (W\text{ is a one-bit decider for }L).
+\]
+In particular $P_{\mathrm{stat}}=P_{\mathrm{disc}}=\Ptm$. For the repository's $d$-dimensional classes $P_{\mathrm{WCCD}}(d)$,
+\[
+ P_{\mathrm{WCCD}}(d)=P_{\mathrm{WCCD}}(d'),\qquad
+ \SAT\notin P_{\mathrm{WCCD}}(d)\iff\Ptm\ne\NPtm
+\]
+for all natural $d,d'$.
+\end{theorem}
+\begin{proof}
+For $L\in\Ptm$, instantiate the uniform encoder with the polynomial-time answer writer. It writes a single characteristic bit into a one-cell initial configuration. The decoder reads that bit at time zero. In the reverse direction such a uniform machine belongs to the discrete polynomial model, whose already formalized uniform equivalence gives inclusion in $\Ptm$. Stationary decisions are a restriction of the discrete model, and the one-bit construction establishes inclusion of the entire polynomial class in the restriction. The dimension identities follow from the native $P_{\mathrm{WCCD}}(d)=\Ptm$ equivalence and Cook--Levin.
+\end{proof}
+So a resource functional of the lattice alone cannot distinguish the polynomial-time languages by an unavoidable positive lattice cost in this uniform model. This does not imply the encoder has zero cost: its computation occurs in the charged ordinary machine.
+
+The class dichotomy also applies to the existing full WCC, discrete, stationary, dimensional, positive-radius, controlled-physical, polynomial-encoder constant-device and curvature-rail classes at the parameters in \texttt{edge\_complete\_classes}. Each has already been identified with $\Ptm$ at the precise formal scope. The restricted C8 class illustrates the incomplete branch.
+\begin{corollary}\label{cor:four}
+There exists a complete representation of the universe level in \texttt{four\_properties\_iff} with $B_R(\SAT)$ if and only if $\Ptm\ne\NPtm$. For a family $(R_i)$ in which every member is sound and at least one is complete,
+\[
+\bigcup_i\operatorname{Poly}(R_i)=\Ptm,\qquad
+(\forall i, B_{R_i}(\SAT))\iff\Ptm\ne\NPtm .
+\]
+\end{corollary}
+\begin{proof}
+The forward implication uses completeness and Theorem~\ref{thm:transfer}; the reverse is witnessed by the native representation at the required universe level. For the family, soundness gives one inclusion and a complete member gives the other. Negate membership in the union and use Theorem~\ref{thm:transfer}.
+\end{proof}
+The family result is about a union of polynomial classes and a universal lower-bound predicate, not an interchange of pointwise infima and polynomial bounds.
+\section{Additional geometric obstructions}
+\paragraph{Interface growth.}
+The repository's \texttt{ExpanderGrowth} predicate requires an exponential lower bound on the separator at arbitrarily large lengths for every deciding device. The theorem \texttt{growth\_iff\_of\_poly\_bound} assumes that for each deciding device a natural polynomial bounds its separator for every word and time. Under that hypothesis the exponential-growth predicate is equivalent to the nonexistence of a deciding device. Indeed exponential eventually exceeds the bounding polynomial, so any decider contradicts growth; if there is no decider the universal predicate holds vacuously. This is an exact conditional statement, not a proof of the polynomial separator bound for every conceivable physical system.
+\begin{theorem}\label{thm:grid}
+Let a finite system of local Boolean checks on $[L]^{D+1}$ have support spread at most $r$ along the first axis and maximum variable incidence at most $q$. For any two codewords there exists a finite path connecting them, changing at most one variable at each step, along which at every step the number of violated checks is at most
+\[
+(r+1)qL^D.
+\]
+\end{theorem}
+\begin{proof}
+Sweep the grid from one end of the first axis to the other, replacing the coordinates of the first codeword by those of the second one at a time. Checks supported entirely on either completed or uncompleted regions evaluate as on one of the codewords and are satisfied. A violated check must meet the active slab of at most $r+1$ layers. Each layer has at most $L^D$ vertices, and any vertex is incident to at most $q$ checks. The bound follows by counting the slab incidences. The formal result \texttt{grid\_barrier} gives a path indexed by natural numbers with the bound at every index, including after the terminal step.
+\end{proof}
+For fixed $D,r,q$ and $L\to\infty$, this is sublinear in the number $L^{D+1}$ of variables. It is a violation-count bound under stated locality assumptions, not a general physical-energy barrier theorem.
+\section{Verification, contribution and limitations}
+The main statements are established in the following modules: \texttt{RepresentationInvariance},\allowbreak{} \texttt{ResourceTransfer},\allowbreak{} \texttt{ObstructionGraph},\allowbreak{} \texttt{GeometricConfinement}, and \texttt{LocalityBarrier}. The accompanying theorem map preserves the exact declaration statements, including the hypotheses of each instance and the conjunction in \texttt{obstruction\_graph}. Public source commit \texttt{962fadebfe5a} has a 312-file Lean subtree blob-identical to commit \texttt{6e90865be7aa} (full hashes in the companion map and README), whose Lean workflow \href{https://github.com/rickyjreyes/PVNP/actions/runs/48685048068}{48685048068} succeeded. This is historical verification evidence, not a fresh kernel run or independent review.
+ 
+The class reductions and set-theoretic transfer arguments are elementary complexity-theoretic reasoning, and no priority claim is made for these principles. The contribution here is a faithful standalone presentation of the formalized criteria and their specific model instances. Neither $\Ptm\ne\NPtm$ nor nondeterministic versus unambiguous logarithmic-space equivalence is proved. Separate validation is required before interpreting any formal model as a continuum physical realization.
+\paragraph{AI provenance.} OpenAI ChatGPT assisted with this exposition of existing public formal results. No theorem or code was added or modified; commit \texttt{521c8ea3b6e1} explicitly credits Claude Opus 5.5 as co-author of the implementing change. Original research instructions and roles are subject to author confirmation. No separate archive release or licence change is authorized by this draft.
+\begin{thebibliography}{9}
+\bibitem{source} Richard J. Reyes, \emph{PVNP}, public repository, cited modules. \url{https://github.com/rickyjreyes/PVNP}.
+\end{thebibliography}
+\end{document}

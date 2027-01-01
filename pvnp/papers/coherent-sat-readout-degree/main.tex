@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SAT}{\mathrm{SAT}_{\rm dense}}
+\newcommand{\Ptm}{\mathrm{P}_{\rm TM}}
+\newcommand{\NPtm}{\mathrm{NP}_{\rm TM}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\ft}{\operatorname{ftime}}
+\author{Richard J. Reyes\\Independent Researcher\\\small ORCID: 0009-0005-5975-8718}
+\date{December 31, 2026\\\small Author-review draft; not independently peer-reviewed}
+\title{Exact Readout-Degree Bounds for Coherent Clause-Superposition SAT Devices}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a device that prepares an arbitrary complex vector separately from each positioned clause of a CNF, sums these vectors, applies an arbitrary linear map, and thresholds a real polynomial in the output quadratures, we prove an exact required readout degree on a family of two-literal Tseitin chains. On chains with $m+1$ variables and $2m+2$ clauses, degree less than $m$ cannot decide satisfiability, while a degree-at-most-$m$ device decides the entire family. In particular no fixed device of this type decides all CNFs. Polynomial updates of degree at most $q$ for $r$ rounds followed by a degree-$d$ readout fail whenever $q^r d<m$. The same interaction-order argument yields a lower bound on dense-CNF SAT at length $6(m+1)^2$. The results and their sharpness construction are formalized in Lean 4. The bounds concern readout order, not unrestricted circuit size or Turing time.
+\end{abstract}
+\section{Introduction}
+We isolate the input locality and readout resource that make the bound independent of the number of modes, preparation coefficients, linear dynamics, or numerical thresholds. The argument uses the classical parity character on the Boolean cube; the specific contribution documented here is its exact realization in the formalized SAT-device model, together with its matching construction, polynomial update extension and dense-input consequence. This manuscript translates existing definitions and proofs, not a new proof of a classical complexity separation.
+\section{Interaction order and parity}
+Let $X=\{0,1\}^m$. A function $g:X\to\R$ has order at most $k$ (write $\ord(g)\le k$) when it is a finite sum of functions each depending on at most $k$ of the coordinates. Define $\chi(x)=\prod_{i=0}^{m-1}(-1)^{x_i}$.
+\begin{lemma}\label{lem:parity}
+If $k<m$ and $\ord(g)\le k$, then $\sum_{x\in X}\chi(x)g(x)=0$. If additionally $\chi(x)g(x)\ge0$ for every $x$, then $\chi(x)g(x)=0$ for every $x$. In particular no threshold $\theta\in\R$ satisfies $\chi(x)=1\iff\theta<g(x)$ for every $x$.
+\end{lemma}
+\begin{proof}
+For a single summand depending on a proper subset of coordinates, flip an omitted coordinate. This permutes the cube, preserves the summand, and negates $\chi$, hence the sum vanishes. Linearity gives the first assertion. Nonnegative terms with zero total are individually zero. Apply this to $g-\theta$, which also has order at most $k$. A correct strict threshold makes $\chi(x)(g(x)-\theta)\ge 0$ everywhere and strictly positive on the even inputs, a contradiction.
+\end{proof}
+\begin{lemma}\label{lem:algebra}
+Order is preserved by finite sums, scalar multiples, and bitwise substitution in which each output coordinate depends on at most one input coordinate. If $g$ and $h$ have orders at most $k$ and $l$, their product has order at most $k+l$. If every $v_j:X\to\R$ has order at most $a$ and a multivariate polynomial $P$ has total degree $d$, then $P(v_1,\ldots,v_s)$ has order at most $ad$.
+\end{lemma}
+\begin{proof}
+Expand the product of the sums defining order. Each new summand depends only on the union of the two supports. A substitution replaces each support by the union of its one-coordinate dependencies. For polynomial evaluation, apply the product bound to every monomial and sum the results; constants have order zero.
+\end{proof}
+\section{A clause-local parity family}
+For each $x\in X$, let $F_m(x)$ be the CNF enforcing
+\[
+y_0=0,\qquad y_m=0,\qquad y_{i+1}=y_i\oplus x_i\quad(0\le i<m).
+\]
+The endpoints give negative unit clauses. For $x_i=0$ the link consists of $(\neg y_i\lor y_{i+1})$ and $(y_i\lor\neg y_{i+1})$; for $x_i=1$ it consists of $(y_i\lor y_{i+1})$ and $(\neg y_i\lor\neg y_{i+1})$. The formal encoding puts the endpoints first, followed by positioned link clauses. The exact order of the two clauses in each link is fixed by the implementation.
+\begin{lemma}\label{lem:chain}
+$F_m(x)$ has $2m+2$ clauses of width at most two, using variables among $y_0,\ldots,y_m$, and
+\[
+F_m(x)\text{ is satisfiable}\iff\chi(x)=1.
+\]
+Every positioned clause is a function of at most one input bit.
+\end{lemma}
+\begin{proof}
+The first endpoint and all links force $y_i=x_0\oplus\cdots\oplus x_{i-1}$, so the last endpoint is satisfied precisely when parity is even. Conversely that forced assignment works when parity is even. Each link depends only on its own bit; the endpoints are constant.
+\end{proof}
+\section{The coherent device and exact bound}
+A device has a fixed finite number $s$ of complex modes, preparation $p(j,C)\in\C^s$ depending only on the clause $C$ and its position $j$, a fixed complex matrix $U$, and a real polynomial $P$ in $2s$ variables. Write
+\[
+a(F)=\sum_{j=0}^{\len(F)-1}p(j,C_j),\qquad z(F)=Ua(F),
+\]
+\[
+R(F)=P(\operatorname{Re}z(F),\operatorname{Im}z(F)).
+\]
+Acceptance means $\theta<R(F)$ for a fixed real threshold $\theta$. No locality or norm bound is imposed on the vectors or matrix. Preparation is clause-local, not a global formula-dependent preprocessing map.
+\begin{theorem}\label{thm:degree}
+For every such device of total readout degree $d$ and every natural $m>d$, there exists $x\in\{0,1\}^m$ for which the device misclassifies $F_m(x)$. No fixed device decides satisfiability of all finite CNFs. If $d\le2$, one may take $m=3$ (four variables).
+\end{theorem}
+\begin{proof}
+On $F_m(x)$ each evolved quadrature is a sum over positioned clauses, by linearity of $U$. Lemma~\ref{lem:chain} implies each summand depends on at most one coordinate, so every quadrature has order at most one. Lemma~\ref{lem:algebra} gives $\ord(R\circ F_m)\le d$. With $d<m$, Lemma~\ref{lem:parity} rules out the required threshold. For a fixed device take $m=d+1$; for degree at most two take $m=3$.
+\end{proof}
+\begin{theorem}\label{thm:sharp}
+For every $m$, there exists a device with readout degree at most $m$ that correctly decides every $F_m(x)$.
+\end{theorem}
+\begin{proof}
+Use $m$ complex modes. The preparation of the first positioned clause in link $i$ contributes to mode $i$ the real sign $(-1)^{x_i}$, recoverable from that clause; the other contributions are zero. Choose $U=I$. The readout is the product of the real quadratures, with threshold zero. Its value is $\chi(x)$ and its degree is at most $m$, including the empty product for $m=0$. The formal construction is \texttt{chainDevice}; together with Theorem~\ref{thm:degree} it gives exact minimum degree $m$ on this family.
+\end{proof}
+A quadratic intensity or other polynomial quadrature readout is therefore insufficient under this model. Non-polynomial phase extraction or globally input-dependent operations are outside the theorem.
+\section{Polynomial dynamics and dense inputs}
+\begin{theorem}\label{thm:dynamic}
+Start from the clause-superposition quadratures and perform $r$ rounds of polynomial updates, each coordinate update having total degree at most $q$. Suppose the final readout polynomial has degree $d$. If $q^r d<m$, then there is a misclassified $F_m(x)$.
+\end{theorem}
+\begin{proof}
+Initially order is at most one. By Lemma~\ref{lem:algebra}, a round multiplies the order bound by at most $q$, and induction gives order at most $q^r$. The final readout has order at most $q^r d$. Apply Lemma~\ref{lem:parity}.
+\end{proof}
+For the repository's dense CNF word encoding each clause occupies $3(m+1)$ bits: each variable has a positive, negative and end-of-clause indicator. The encoded family has length $N=6(m+1)^2$, and every bit of the encoding is a function of at most one of the $m$ input bits.
+\begin{theorem}\label{thm:dense}
+For any natural $m$, if $k<m$ and $g:\{0,1\}^{6(m+1)^2}\to\R$ has interaction order at most $k$, no threshold of $g$ decides $\SAT$ on that slice.
+\end{theorem}
+\begin{proof}
+Substitute the dense encoding of the chain family into $g$. The one-input-bit dependency of each encoding coordinate preserves order by Lemma~\ref{lem:algebra}. A correct dense-SAT threshold would then decide the parity family, contradicting Lemma~\ref{lem:parity}.
+\end{proof}
+Thus the required order at these lengths is at least $\sqrt{N/6}-1$. The statement is about these specific slices, not every length.
+\section{Verification and limitations}
+The formal source is \texttt{lean/PVNP/InterferenceOrder.lean}, together with its imports, at public repository commit \texttt{962fadebfe5a969f2a6344e4f820da20fa9a63f3}. See the accompanying theorem map for exact Lean declarations and source statements. The repository's successful Lean workflow \href{https://github.com/rickyjreyes/PVNP/actions/runs/48685048068}{48685048068} ran at \texttt{6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5}; the entire 312-file Lean subtree is blob-identical between the two commits. No new kernel build is asserted for this transcription. No formal source was modified.
+ 
+The parity threshold argument is classical (see the threshold-function background in \cite{minsky}); its implications cannot exclude polynomial-time parity algorithms or polynomial-size circuits computing parity. The lower bound does not imply a lower bound on arbitrary computation time, a solution to the random SAT threshold problem, or $\Ptm\ne\NPtm$. The sharpness device is only for the designated chain family. Novelty relative to all prior threshold-degree and optical-computing literature has not been independently established.
+
+\paragraph{AI provenance.} OpenAI ChatGPT assisted in preparing this manuscript from the existing public Lean source and its documentation. This is not a new theorem-discovery claim. The implementing commit \texttt{b8ee5ffc5819} explicitly credits Claude Opus 5.5 as co-author; the commit alone does not establish who devised each mathematical step. Original research instructions and roles require author confirmation. The manuscript is a review draft; no separate archive release or licence is authorized by it.
+\begin{thebibliography}{9}
+\bibitem{minsky} M. Minsky and S. Papert, \emph{Perceptrons}, MIT Press, 1969.
+\bibitem{source} Richard J. Reyes, \emph{PVNP}, module InterferenceOrder and SATVerifier. \url{https://github.com/rickyjreyes/PVNP}.
+\end{thebibliography}
+\end{document}
