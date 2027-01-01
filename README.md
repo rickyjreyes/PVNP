@@ -85,3 +85,13 @@ Run `bash scripts/build_pdfs.sh` with the required LaTeX packages. The build com
 For an actual conserved-mass WCT Hamiltonian field read through a complex D-mode projection with adversarial norm-eta noise, the [sphere-packing theorem](pvnp/proofs/bandlimited-noisy-wave-packing.md) shows `N <= (1 + sqrt(M)/eta)^(2D)` for N individually decodable field labels. This standard analytical proof requires receiver spectral-band limits and robust distinct readouts. It **does not** force SAT solvers to distinguish all assignments and is not Lean-certified as a continuum theorem.
 
 **Phase XXIII scope correction (14 November 2026):** I-37 is Restricted for the original ψ-electron claim. Its revised constant-component specification is proved, but its correspondence to the original structure is not. The earlier Phase XXII Exact classification is superseded. See `pvnp/proofs/phase-xxiii-progress.md`.
+
+## Licence
+
+**All rights reserved.** You may run this repository for non-commercial scientific review,
+verification and replication, and publish what you find, including criticism. Any other use,
+including commercial use and redistribution, needs the author's written permission, and no patent
+licence is granted. The [LICENSE](LICENSE) has the full terms. It is a custom licence that legal
+counsel has not yet reviewed.
+
+Third-party material and works published elsewhere keep their own licences.
