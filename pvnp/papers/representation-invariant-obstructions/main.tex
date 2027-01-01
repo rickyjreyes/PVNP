@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\Sat}{\mathrm{SAT}_{\mathrm{dense}}}
+\newcommand{\PTM}{\mathrm{P}_{\mathrm{TM}}}
+\newcommand{\NPTM}{\mathrm{NP}_{\mathrm{TM}}}
+\newcommand{\Ppoly}{\mathrm{P}/\mathrm{poly}}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\Poly}{\mathrm{Poly}}
+\newcommand{\PAR}{\mathrm{PARITY}}
+\newcommand{\FB}{\mathrm{firstBit}}
+\newcommand{\Bd}{B^{\to}}
+\newcommand{\tagU}{\textsf{[U]}}
+\newcommand{\tagE}{\textsf{[E]}}
+\newcommand{\tagR}{\textsf{[R]}}
+\newcommand{\tagC}{\textsf{[C]}}
+\title{Representation Invariance, Resource Transfer and Confinement:\\Equivalence Theorems and Unconditional Obstructions\\for Physical Lower-Bound Programmes}
+\author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conventional mathematical presentation of a Lean~4--verified analysis of when a lower bound proved in one representation of computation transfers to Turing-machine time. Four groups of results are proved. (i) \emph{Equivalence theorems.} A property of languages that is invariant under polynomial-time many-one equivalence and separates $\Sat$ from some nontrivial language of $\PTM$ exists if and only if $\PTM\ne\NPTM$; a complete representation with a superpolynomial lower bound for $\Sat$ exists if and only if $\PTM\ne\NPTM$; the same holds for lower bounds on the optimal cost over any family of sound representations containing a complete one, and for the exclusion of $\Sat$ from each of eight model classes proved equal to $\PTM$. (ii) \emph{Dichotomies.} Lower bounds in a representation exclude $\PTM$-membership for every language exactly when the representation is complete, and a sound representation either is complete, with its $\Sat$ lower bound equivalent to $\PTM\ne\NPTM$, or has a lower bound for a language of $\PTM$. (iii) \emph{Unconditional obstructions.} The cube-interface and interaction-order measures change under a polynomial-time re-encoding; the separator measure of a field that is constant on the cells of a mesh of spacing $h$ in a box of side $L$ is at most $2(\lfloor L/h\rfloor+1)L$, so an exponential-interface hypothesis for a class with polynomial box side and inverse spacing holds exactly when the class has no decider; both measures are maximal for $\PAR\in\PTM$ and are not useful against $\Ppoly$; single-flip paths between codewords of a local check system on the grid $[L]^{D+1}$ violate at most $(r+1)qL^{D}$ checks, while the complete repetition code has barrier $\lfloor n/2\rfloor\lceil n/2\rceil$; and every polynomial-time language is decided by a one-cell, one-bit, radius-$0$ uniform machine at lattice time $0$. (iv) \emph{Obligation core.} The three open obligations of the programme are each equivalent to $\PTM\ne\NPTM$ in their fixed readings, and the non-uniform reading is equivalent to $\Sat\notin\Ppoly$. Every statement is a theorem; none resolves P versus NP.
+\end{abstract}
+\noindent\textbf{Keywords:} lower bounds, representation invariance, many-one reductions, natural proofs, local codes, energy barrier, P versus NP, Lean 4.\\
+\textbf{MSC 2020:} 68Q15, 68Q17, 68Q10, 94B05, 68V15.
+
+\section{Introduction}
+The author's wave-computation programme \cite{partI,partII,partIII} proposed physical and geometric resources (interaction order, interface measure, confinement, dimension) as sources of computational hardness. The formal development \cite{source} (Phases XXXIV and XXXV, December 2026) asks, for each such resource, exactly what a lower bound on it would imply. This paper converts those formal results into conventional mathematical form without changing any statement; the Lean correspondence is in Appendix~\ref{app:lean} and the accompanying theorem-fidelity audit compares every hypothesis and conclusion.
+
+\paragraph{Types of statements.} Each theorem is tagged:
+\tagU{} an unconditional theorem (no open hypothesis);
+\tagE{} an equivalence theorem whose one side is $\PTM\ne\NPTM$ or $\Sat\notin\Ppoly$ (proved unconditionally as an equivalence; neither side is asserted);
+\tagR{} a theorem about a restricted model class;
+\tagC{} a conditional implication from an open hypothesis.
+The programme's obligations I-2, I-16 and I-32 keep the register status \emph{Open} \cite{inventory}.
+
+\paragraph{Contribution.} The proved statements are collected in Theorems~\ref{thm:reductions}--\ref{thm:graph}. Their mathematical content, in summary:
+\begin{itemize}
+\item Representation invariance (Section~\ref{sec:inv}): invariant separating properties are exactly as strong as $\PTM\ne\NPTM$ (Theorem~\ref{thm:invsep}); the two measures the programme proposes are not invariant (Theorem~\ref{thm:noninv}).
+\item Resource transfer (Section~\ref{sec:transfer}): transfer criterion, confinement dichotomy, both branches realized, four-property and optimal-cost equivalences, zero lattice cost and dimension invariance, the class dichotomy and its edges (Theorems~\ref{thm:transfer}--\ref{thm:classes}).
+\item Geometric confinement (Section~\ref{sec:mesh}): the mesh separator bound and the vacuity principle (Theorems~\ref{thm:mesh}--\ref{thm:meshedges}).
+\item Cube interface and natural proofs (Section~\ref{sec:cube}): maximality for $\PAR$, parity duality, largeness, non-usefulness, the decider-independent reading (Theorems~\ref{thm:cube}--\ref{thm:cubegrowth}).
+\item Locality (Section~\ref{sec:local}): sublinear barriers in fixed dimension and the quadratic non-local contrast (Theorems~\ref{thm:sweep}--\ref{thm:complete}).
+\item Obligation core and the obstruction graph (Section~\ref{sec:core}, Theorems~\ref{thm:core}, \ref{thm:graph}).
+\end{itemize}
+The companion manuscript in repository pull request 153 treats the related semantic-invariant programme (\lean{InvariantRegression}); it is not repeated here.
+
+\section{Prior work and the exact relation to it}\label{sec:prior}
+\paragraph{Barriers.} Relativization \cite{bgs}, natural proofs \cite{rr} and algebrization \cite{aw} identify classes of proof techniques that cannot separate $\mathrm P$ from $\mathrm{NP}$. The present theorems are of a different kind: they do not classify proof techniques but characterize, for a given \emph{representation} or \emph{measure}, exactly what a lower bound in it implies. Section~\ref{sec:cube} uses the Razborov--Rudich notion of usefulness: a property $P=(P_n)$ of Boolean functions is useful against $\Ppoly$ if for every $e$ there is $n_0$ such that no $f\in P_n$, $n\ge n_0$, has circuits of size $n^{e}$ \cite{rr}. The Lean definition \lean{UsefulPpoly} is this definition; the constructivity condition is not formalized and is not needed, because usefulness already fails.
+\paragraph{Reductions inside $\mathrm P$.} Complexity texts define $\mathrm P$-completeness under logarithmic-space reductions \cite{ab}, because under polynomial-time many-one reductions every nontrivial language of $\mathrm P$ reduces to every nontrivial language. Theorem~\ref{thm:reductions}(3) is that statement for the native single-tape machine model, proved by the same reduction $x\mapsto(y_1\text{ if }x\in L\text{ else }y_0)$; Theorem~\ref{thm:invsep} draws the consequence for invariant properties.
+\paragraph{Total influence.} For $f:\{0,1\}^n\to\{0,1\}$ the directed boundary count $\Bd(f)=\sum_i|\{x:f(x)\ne f(x\oplus e_i)\}|$ equals $2^{n}\,\mathrm{I}(f)$, where $\mathrm I(f)$ is the total influence \cite[Ch.~2]{odonnell}. Theorem~\ref{thm:cube}(2) is then the identity $\mathrm I(f\oplus\chi_{[n]})=n-\mathrm I(f)$, and $\Bd(\PAR_n)=n2^n$ is $\mathrm I(\chi_{[n]})=n$.
+\paragraph{Energy barriers of local codes.} Energy barriers of geometrically local codes have been studied in quantum error correction, e.g.\ \cite{bt}. Theorem~\ref{thm:sweep} is a classical sweep bound for arbitrary local check systems; we do not claim that it coincides with a published statement and make no priority claim.
+
+\section{Definitions}
+Languages are subsets of $\{0,1\}^*$. $\PTM$ is the set of languages decided by a single-tape Turing machine within a polynomial time bound (first-answer semantics); $\NPTM$ is the set of languages $L$ for which there are $V\in\PTM$ and a polynomial $q$ with $x\in L\iff\exists w\,(|w|\le q(|x|)\wedge\mathrm{pair}(x,w)\in V)$. $\Sat$ is the dense CNF-satisfiability language of the repository; the formalized Cook--Levin theorem gives $\Sat\in\PTM\iff\PTM=\NPTM$ (\lean{CookLevin.Gen.SAT_mem_P_TM_iff}). $\FP$ is the class of functions computed in polynomial time by the native multi-symbol machines of Part~II. $\PAR$ is the set of words with an odd number of ones; $\FB$ the set of words whose first bit is $1$.
+\begin{definition}[Reductions and invariance]
+$L\le K$ (many-one) if some $f\in\FP$ has $x\in L\iff f(x)\in K$ for all $x$; $L\equiv K$ if $L\le K$ and $K\le L$; $L$ is \emph{nontrivial} if it has a member and a non-member. A property $\Phi$ of languages is \emph{invariant} if $L\equiv K$ implies $\Phi(L)\iff\Phi(K)$.
+\end{definition}
+\begin{definition}[Representation]
+A representation $R=(\mathrm{Dev},\mathrm{Decides},\mathrm{cost})$ consists of a type of devices, a relation ``$D$ decides $L$'' and a cost $\mathrm{cost}(D,n)\in\mathbb N$. $\Poly(R)$ is the set of $L$ decided by some $D$ with $\mathrm{cost}(D,\cdot)$ bounded by a polynomial with natural coefficients. $R$ is \emph{sound} if $\Poly(R)\subseteq\PTM$ and \emph{complete} if $\PTM\subseteq\Poly(R)$. $R$ has a \emph{lower bound} for $L$ if for every $D$ deciding $L$ and every polynomial $p$ there is $n$ with $p(n)<\mathrm{cost}(D,n)$.
+\end{definition}
+\begin{definition}[Cube measures]
+For $f:\{0,1\}^n\to\{0,1\}$, $\Bd(f)=\sum_{i<n}|\{x:f(x)\ne f(\mathrm{flip}_i x)\}|$; the slice of $L$ at length $n$ is $L_n(x)=[x\in L]$. $\mathrm{CubeExcess}(L)$: some $n$ has $2^n<\Bd(L_n)$. $\mathrm{HasThreshold}(L,n,k)$: some $g$ of interaction order at most $k$ and $\theta$ satisfy $x\in L\iff\theta<g(x)$ on $\{0,1\}^n$. $\mathrm{OrderExcess}(L)$: some $n$ has no threshold representation of order $1$.
+\end{definition}
+
+\section{Representation invariance}\label{sec:inv}
+\begin{theorem}[Reductions on native machines]\tagU\label{thm:reductions}
+\begin{enumerate}
+\item $L\in\PTM$ iff $x\mapsto[1_L(x)]$ is in $\FP$; if $L\in\PTM$ then $x\mapsto(y_1\text{ if }x\in L\text{ else }y_0)$ is in $\FP$ for all fixed words $y_0,y_1$.
+\item If $L\le K$ and $K\in\PTM$, then $L\in\PTM$.
+\item If $L\in\PTM$ and $K$ is nontrivial, then $L\le K$. Hence all nontrivial languages of $\PTM$ are pairwise equivalent.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The repository's answer writer turns a polynomial-time decider into a machine writing the characteristic bit; conversely a one-cell uniform machine whose encoder writes that bit decides $L$ at lattice time $0$, and the uniform class is contained in $\PTM$. Selection composes the answer writer with a bounded-prefix writer. (2) Compose the reduction with the characteristic-bit function and apply (1). (3) Choose $y_1\in K$, $y_0\notin K$ and use the selection of (1).
+\end{proof}
+\begin{theorem}[Invariance--separation]\label{thm:invsep}
+\begin{enumerate}
+\item \tagU{} An invariant property is constant on the nontrivial languages of $\PTM$. Non-membership in $\PTM$ is an invariant property.
+\item \tagU{} If $\Phi$ is invariant, $\Phi(\Sat)$ holds, and $\Phi(L_0)$ fails for some nontrivial $L_0\in\PTM$, then $\PTM\ne\NPTM$.
+\item \tagE{} There is an invariant $\Phi$ with $\Phi(\Sat)$ and a nontrivial $L_0\in\PTM$ with $\lnot\Phi(L_0)$ if and only if $\PTM\ne\NPTM$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) By Theorem~\ref{thm:reductions}(3); invariance of non-membership is Theorem~\ref{thm:reductions}(2) in both directions. (2) If $\PTM=\NPTM$ then $\Sat\in\PTM$ by Cook--Levin; $\Sat$ is nontrivial, so $\Phi(\Sat)\iff\Phi(L_0)$ by (1), a contradiction. (3) Forward is (2). Backward: take $\Phi(L)=(L\notin\PTM)$ and $L_0=\PAR$.
+\end{proof}
+\begin{theorem}[The interface and order measures are not invariant]\tagU\label{thm:noninv}
+$\PAR\equiv\FB$. For every $n$, $\Bd(\FB_{n+1})=2^{n+1}$ and $\Bd(\PAR_n)=n2^n$; every slice of $\FB$ has a threshold representation of order $1$, and the slice of $\PAR$ at length $2$ has none. Consequently $\mathrm{CubeExcess}$ holds for $\PAR$ and fails for $\FB$, $\mathrm{OrderExcess}$ holds for $\PAR$ and fails for $\FB$, and neither property is invariant.
+\end{theorem}
+\begin{proof}
+Both languages are nontrivial and in $\PTM$ (Theorem~\ref{thm:reductions}(3)). For $\FB_{n+1}$ only the first direction changes the value, at every point. For $\PAR_n$ every direction changes the value at every point. $\FB_{n+1}(x)=[x_0=1]$ is the threshold $0<[x_0]$. The order-$2$ statement is the parity threshold theorem of the companion manuscript on readout degree ($\PAR$ has threshold degree $n$). $\mathrm{CubeExcess}(\PAR)$ is witnessed at $n=2$ ($8>4$); for $\FB$, $\Bd=2^{n}$ at every length $n\ge1$ and $0$ at length $0$.
+\end{proof}
+
+\section{Resource transfer}\label{sec:transfer}
+\begin{theorem}[Transfer criterion]\tagU\label{thm:transfer}
+For representations $R,S$ and every language $L$: $R$ has a lower bound for $L$ iff $L\notin\Poly(R)$. Lower bounds in $R$ imply lower bounds in $S$ for every language iff $\Poly(S)\subseteq\Poly(R)$. Lower bounds in $R$ imply $L\notin\PTM$ for every $L$ iff $R$ is complete. For a single $L$: ($R$ has a lower bound for $L\Rightarrow L\notin\PTM$) iff ($L\in\PTM\Rightarrow L\in\Poly(R)$).
+\end{theorem}
+\begin{proof}
+The first statement unfolds the definitions (negation of the existence of a polynomially bounded decider). The others follow by contraposition.
+\end{proof}
+\begin{theorem}[Confinement dichotomy]\label{thm:dichotomy}
+Let $R$ be sound.
+\begin{enumerate}
+\item \tagU{} Either $\Poly(R)=\PTM$ and ($R$ has a lower bound for $\Sat$ iff $\PTM\ne\NPTM$), or some $L_0\in\PTM$ has a lower bound in $R$.
+\item \tagE{} ($R$ has a lower bound for no language of $\PTM$, and has one for $\Sat$) iff ($R$ is complete and $\PTM\ne\NPTM$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $R$ is complete then $\Poly(R)=\PTM$ by soundness, and the lower bound for $\Sat$ is $\Sat\notin\PTM$, equivalent to $\PTM\ne\NPTM$ by Cook--Levin. Otherwise some $L_0\in\PTM\setminus\Poly(R)$ has a lower bound by Theorem~\ref{thm:transfer}. Part (2) combines (1) with Theorem~\ref{thm:transfer}.
+\end{proof}
+\begin{theorem}[Both branches occur]\tagU\label{thm:branches}
+The representation of single-tape machines with declared time bounds (cost $=$ the bound) has $\Poly=\PTM$. The representation of the restricted devices of registry C8 at zero cost is sound, $\FB\in\PTM$, and it has a lower bound for $\FB$ (no restricted device decides $\FB$).
+\end{theorem}
+\begin{theorem}[Four-property programme and optimal cost]\tagE\label{thm:four}
+A complete representation with a superpolynomial lower bound for $\Sat$ exists iff $\PTM\ne\NPTM$. If $(R_i)$ is a family of sound representations with at least one complete member, then \tagU{} $\bigcup_i\Poly(R_i)=\PTM$, and \tagE{} $\Sat$ has a lower bound in every $R_i$ iff $\PTM\ne\NPTM$.
+\end{theorem}
+\begin{proof}
+A complete representation with a lower bound for $\Sat$ gives $\Sat\notin\PTM$ (Theorem~\ref{thm:transfer}), hence $\PTM\ne\NPTM$; conversely the Turing representation of Theorem~\ref{thm:branches} witnesses it. For the family, soundness gives $\subseteq$ and the complete member gives $\supseteq$; the lower bound in every member is $\Sat\notin\bigcup_i\Poly(R_i)=\PTM$.
+\end{proof}
+\begin{theorem}[Zero lattice cost and dimension]\label{thm:lattice}
+\begin{enumerate}
+\item \tagU{} $L\in\PTM$ iff some uniform machine of Part~II with dimension $1$, radius $0$, one-bit state codes and lattice $\Lambda_n=\{0\}$ for all $n$ decides $L$ at lattice time $0$. For every $L$, either such a minimal machine decides $L$, or no uniform machine decides $L$ in polynomial lattice time.
+\item \tagU{} The class of languages decided by some uniform machine at lattice time $0$ equals $\PTM$.
+\item \tagU{} The polynomial class of the discrete $d$-dimensional model is the same for all $d$; \tagE{} for every $d$, $\Sat$ is outside it iff $\PTM\ne\NPTM$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Forward: the encoder of a one-cell machine writes the characteristic bit (Theorem~\ref{thm:reductions}(1)) and the decoder reads it. Backward, and the second sentence: the uniform polynomial class is contained in $\PTM$. (2) Lattice-time-$0$ decision is a special case of polynomial decision, and (1) gives the converse. (3) Both classes equal $\PTM$ by the discrete equivalence theorem of the repository; then apply Cook--Levin.
+\end{proof}
+\begin{theorem}[Class dichotomy and its edges]\label{thm:classes}
+\begin{enumerate}
+\item \tagU{} For every class $\mathcal C\subseteq\PTM$: either $\mathcal C=\PTM$ and ($\Sat\notin\mathcal C$ iff $\PTM\ne\NPTM$), or some $L_0\in\PTM$ is not in $\mathcal C$ and the statement ``$L\notin\mathcal C$'' does not separate (it holds for a language of $\PTM$).
+\item \tagE{} For all $d$, $r\ge1$ and real parameters $L,\kappa,\beta,\gamma,\tau$: $\Sat$ is outside the discrete WCC class, the uniform discrete class, the stationary class, the $d$-dimensional class, the radius-$r$ class, the controlled physical class, the charged constant class with polynomial encoders, and the curvature-rail class, each iff $\PTM\ne\NPTM$.
+\item \tagU{} The class of languages decided by restricted C8 devices misses $\FB\in\PTM$, so exclusion from it does not separate.
+\item \tagU{} With an unrestricted (uncharged) encoder the WCC class is not contained in $\PTM$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) If $\PTM\subseteq\mathcal C$ the classes are equal; otherwise pick $L_0\in\PTM\setminus\mathcal C$. (2) Each class is proved equal to $\PTM$ in the repository; apply (1). (3) Instance of (1) with Theorem~\ref{thm:branches}. (4) The unrestricted-encoder class contains every language, including the repository's diagonal language, which is not in $\PTM$.
+\end{proof}
+
+\section{Geometric confinement}\label{sec:mesh}
+For $\psi:\mathbb R^2\to\mathbb C$ let $\mathrm{region}(\psi)=\{x:\mathrm{Re}\,\psi(x)>0\}$, $\mathrm{box}(L)=[0,L)^2$, and $\mathrm{sep}(L,\psi)=\mathcal H^1(\partial\,\mathrm{region}(\psi)\cap\mathrm{box}(L))$, the one-dimensional Hausdorff measure of the decision interface. $\psi$ is \emph{cell-constant with spacing $h>0$} if its value is constant on each open cell $(ih,(i+1)h)\times(jh,(j+1)h)$. For a device class with decision relation, box side $\mathrm{side}(D,n)$ and field trajectory $\mathrm{traj}(D,x,t)$, the growth hypothesis I-32 is
+\begin{multline*}\mathrm{Growth}:\ \exists c_0>0\ \exists\gamma>0\ \forall D\text{ deciding }L\ \forall N\ \exists x,\ N\le|x|,\ \exists t:\\ c_02^{\gamma|x|}\le\mathrm{sep}(\mathrm{side}(D,|x|),\mathrm{traj}(D,x,t)),\end{multline*}
+with $\gamma\in\mathbb N$ in the frozen form and $\gamma\in\mathbb R$ in the published form.
+\begin{theorem}[Mesh separator bound]\tagU\label{thm:mesh}
+If $h>0$ and $\psi$ is cell-constant with spacing $h$, then $\mathrm{sep}(L,\psi)\le2(\lfloor L/h\rfloor+1)L$.
+\end{theorem}
+\begin{proof}
+A point off the grid lines lies in an open cell, on which $\psi$ is constant, so it is not a frontier point of the region; hence the frontier lies on the grid. Inside $\mathrm{box}(L)$ the grid consists of at most $\lfloor L/h\rfloor+1$ horizontal and as many vertical segments of length at most $L$, each of $\mathcal H^1$-measure at most $L$.
+\end{proof}
+\begin{theorem}[Vacuity principle]\tagU\label{thm:vacuity}
+If for every device $D$ deciding $L$ there is a polynomial $q$ with $\mathrm{sep}(\mathrm{side}(D,|x|),\mathrm{traj}(D,x,t))\le q(|x|)$ for all $x,t$, then Growth holds (in either form) iff no device of the class decides $L$. In particular, if every decider of $L$ has cell-constant fields with spacing $\mathrm{mesh}(D,n)>0$ and there is a polynomial $q$ with $\mathrm{side}(D,n)\le q(n)$ and $\mathrm{mesh}(D,n)^{-1}\le q(n)$, then Growth holds iff the class has no decider of $L$. The frozen form implies the published form.
+\end{theorem}
+\begin{proof}
+If a decider exists, a polynomial cannot dominate $c_02^{\gamma n}$ for large $n$, contradicting Growth. If none exists, Growth holds vacuously (take $c_0=\gamma=1$). The mesh case follows from Theorem~\ref{thm:mesh} and the estimate $2(\lfloor s/m\rfloor+1)s\le2(Q^2+1)Q$ when $s\le Q$ and $m^{-1}\le Q$.
+\end{proof}
+\begin{theorem}[Edges and non-vacuity]\tagR\label{thm:meshedges}
+For the charged constant device class with parameters $\kappa,\beta,\gamma$ (box side $1$), Growth for $L$ holds iff $L\notin\PTM$; with temporal charge $T$, Growth holds iff no single-tape machine decides $L$ within $T$; with the exponential charge $T_{\mathrm{sat}}$ of the exhaustive-search decider, Growth fails for $\Sat$. The constant class satisfies the mesh hypotheses with spacing $1$ and decides $\PAR$.
+\end{theorem}
+
+\section{Cube interface and natural proofs}\label{sec:cube}
+\begin{theorem}[Maximality, duality, largeness, non-usefulness]\tagU\label{thm:cube}
+\begin{enumerate}
+\item $\PAR\in\PTM$ and $\Bd(\PAR_n)=n2^n$; every slice of $\PAR$ has threshold degree $n$.
+\item For every $f$ on $n$ bits, $\Bd(f)+\Bd(f\oplus\PAR_n)=n2^n$.
+\item For $n\ge2$, at least half of all functions on $n$ bits satisfy $\Bd(f)\ge2^n$; in the form of the largeness condition, $2^{2^n}\le2^{n}\cdot|\{f:\Bd(f)\ge2^n\}|$.
+\item The property $\Bd(f)\ge2^n$ is not useful against $\Ppoly$; for every $d$ with $d(n)\le n$, the property ``threshold degree at least $d(n)$'' is not useful against $\Ppoly$; and some language of $\PTM$ has maximal threshold degree at every length.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Register program compiled to a single-tape machine; every direction flips parity at every point; threshold degree is the parity theorem. (2) In direction $i$, $f(x)\ne f(x^i)$ iff $(f\oplus\PAR)(x)=(f\oplus\PAR)(x^i)$, since $\PAR$ changes. (3) $f\mapsto f\oplus\PAR$ is an injection from the complement of the property into it, by (2) and $2\cdot2^n\le n2^n$. (4) A useful property contains, for large $n$, no function with polynomial-size circuits; but $\PAR\in\Ppoly$ and its slices lie in both properties at every length $n\ge1$.
+\end{proof}
+\begin{theorem}[Decider-independent reading of I-32]\tagU\label{thm:cubegrowth}
+Let $\mathrm{CubeGrowth}(L)$ mean: there are $c_0,\gamma>0$ such that for every $N$ some $n\ge N$ has $c_02^{\gamma n}\le\Bd(L_n)$. Then $\mathrm{CubeGrowth}(\Sat)$ holds with $c_0=1/2$, $\gamma=1/3$; $\mathrm{CubeGrowth}(\PAR)$ holds; hence CubeGrowth holds for a language of $\PTM$ and does not separate.
+\end{theorem}
+\begin{proof}
+At length $3(k+1)$ the words $(1,q_0,1)(1,q_1,1)\cdots$ preceded by $(1,0,1)$, for $q\in\{0,1\}^k$, encode satisfiable formulas, and flipping the first bit produces the empty first clause $(0,0,1)$, which is unsatisfiable; these $2^k$ points all contribute to the first direction. For $\PAR$ use (1) of Theorem~\ref{thm:cube}.
+\end{proof}
+
+\section{Locality}\label{sec:local}
+A check system on variables $V$ is a finite family of checks, each reading only the variables of its support; the energy of $x\in\{0,1\}^V$ is the number of violated checks, and a codeword violates none. A sweep coordinate is $\pi:V\to\mathbb N$.
+\begin{theorem}[Sweep theorem]\tagU\label{thm:sweep}
+Suppose every check has $\pi$-spread at most $r$, every variable lies in at most $q$ checks, and every slab $\{v:\pi(v)=s\}$ has at most $w$ variables. Then any two codewords $a,b$ are joined by a path of single-variable flips along which every configuration has energy at most $(r+1)wq$. On the grid $[L]^{D+1}$ with spread at most $r$ along the first axis and degree at most $q$, the bound is $(r+1)qL^{D}$, and $(L^D)^{D+1}=(L^{D+1})^D$, i.e.\ $L^D=n^{D/(D+1)}$ for $n=L^{D+1}$ variables.
+\end{theorem}
+\begin{proof}
+Sweep the variables in order of $\pi$, switching from $a$ to $b$ one variable at a time. At each stage the switched set $A$ satisfies $\{\pi<s\}\subseteq A\subseteq\{\pi\le s\}$ for some $s$. A check violated by the hybrid must read switched and unswitched variables (otherwise it sees a codeword), so its support meets the front, and all its variables lie within $\pi$-distance $r$ of $s$. There are at most $(r+1)w$ such variables and each is in at most $q$ checks. On the grid each slab has $L^D$ points.
+\end{proof}
+\begin{theorem}[Non-local contrast]\tagU\label{thm:complete}
+For the repetition code on $n$ variables with an equality check on every ordered pair (spread $n-1$), every single-flip path from the all-false to the all-true word passes through a configuration violating at least $\lfloor n/2\rfloor(n-\lfloor n/2\rfloor)$ checks. For $n\ge1$ the two constant words are distinct codewords.
+\end{theorem}
+\begin{proof}
+Weights change by at most one per step, so some configuration on the path has weight exactly $\lfloor n/2\rfloor$; it violates every ordered pair with one true and one false coordinate.
+\end{proof}
+
+\section{Obligation core and the obstruction graph}\label{sec:core}
+The fixed readings are: I-2 (reading C) asserts that the NP-verified family construction model has a family in $\mathrm{NP}_{\mathrm{st}}\setminus\mathrm P_{\mathrm{st}}$; I-16 asserts that every discrete WCC decider of $\Sat$ exceeds every polynomial at infinitely many lengths; I-32 asserts Growth for the charged constant class deciding $\Sat$; I-32NU is the same with encoders given by polynomial-size circuits.
+\begin{theorem}[Obligation core]\label{thm:core}
+For all $\kappa,\beta,\gamma$: \tagE{} I-2 $\iff$ I-16 $\iff\PTM\ne\NPTM\iff$ I-32; \tagE{} I-32NU $\iff\Sat\notin\Ppoly$; \tagU{} I-32NU $\Rightarrow$ I-16; \tagE{} I-16 $\iff\forall c\,\forall k\,\exists x:\ R(c,k,x)=\mathrm{false}$, where $R$ is the explicit computable predicate of the repository that decodes $c$ as a table machine (malformed codes give $\mathrm{false}$), runs it on $x$ for $(|x|+2)^k$ steps and compares its first answer with brute-force $\Sat$ membership of $x$.
+\end{theorem}
+\begin{theorem}[Obstruction graph]\label{thm:graph}
+The following conjunction holds: Theorem~\ref{thm:invsep}(3); the non-invariance of CubeExcess and OrderExcess (Theorem~\ref{thm:noninv}); for every representation $R$ (with devices in the lowest universe), the transfer criterion to Turing machines (Theorem~\ref{thm:transfer}) and the confinement dichotomy (Theorem~\ref{thm:dichotomy}(1)); $\Poly=\PTM$ for the Turing representation, and $\FB\in\PTM$ with a lower bound for $\FB$ in the restricted representation (Theorem~\ref{thm:branches}); the one-bit characterization of $\PTM$ (first sentence of Theorem~\ref{thm:lattice}(1)); the equality of the stationary class with $\PTM$ (Theorem~\ref{thm:lattice}(2)); for every $d$, $\Sat\notin\mathrm P_{\mathrm{WCCD}}(d)\iff\PTM\ne\NPTM$ (Theorem~\ref{thm:lattice}(3)); and the unsoundness of the uncharged encoder (Theorem~\ref{thm:classes}(4)).
+\end{theorem}
+\begin{proof}
+Each conjunct is one of the cited theorems.
+\end{proof}
+
+\section{Assessment}
+The equivalence theorems (\tagE) show that, for each representation-independent formulation considered, proving the lower bound is the same task as proving $\PTM\ne\NPTM$ (or $\Sat\notin\Ppoly$). They do not assert either side. The unconditional theorems (\tagU) are obstructions that hold outright: the proposed measures are representation-dependent (Theorem~\ref{thm:noninv}) and maximized in $\PTM$ (Theorem~\ref{thm:cube}); confinement bounds the interface polynomially (Theorem~\ref{thm:mesh}), making the exponential-interface hypothesis equivalent to the absence of deciders (Theorem~\ref{thm:vacuity}); locality in fixed dimension caps energy barriers sublinearly (Theorem~\ref{thm:sweep}); and the medium of the uniform model carries no cost (Theorem~\ref{thm:lattice}). Obligations I-2, I-16 and I-32 remain Open.
+
+\appendix
+\section{Formal verification}\label{app:lean}
+\begin{center}\small
+\begin{longtable}{p{0.16\textwidth}p{0.76\textwidth}}
+\toprule
+Manuscript & Lean declaration(s) (modules under \lean{lean/PVNP/})\\
+\midrule
+Thm.~\ref{thm:reductions} & \lean{RepresentationInvariance}: \lean{mem_P_TM_iff_FP_decide}, \lean{FP_select}, \lean{mem_P_TM_of_manyOne}, \lean{manyOne_of_mem_P_TM}, \lean{pequiv_of_mem_P_TM}\\
+Thm.~\ref{thm:invsep} & \lean{invariant_const_on_P}, \lean{notMem_P_TM_invariant}, \lean{P_ne_NP_of_invariant}, \lean{separating_invariant_iff}\\
+Thm.~\ref{thm:noninv} & \lean{parity_equiv_firstBit}, \lean{firstBit_interface}, \lean{CubeInterface.PARITY_interface}, \lean{firstBit_threshold}, \lean{orderExcess_PARITY}, \lean{cubeExcess_not_invariant}, \lean{orderExcess_not_invariant}\\
+Thm.~\ref{thm:transfer} & \lean{ResourceTransfer.Rep}: \lean{lowerBound_iff}, \lean{transfer_iff}, \lean{transfer_to_TM_iff}, \lean{transfer_to_TM_iff_at}\\
+Thm.~\ref{thm:dichotomy} & \lean{Rep.confinement_dichotomy}, \lean{Rep.separating_lowerBound_iff}\\
+Thm.~\ref{thm:branches} & \lean{tmRep_poly}, \lean{rdevRep_sound}, \lean{rdevRep_lowerBound}\\
+Thm.~\ref{thm:four} & \lean{four_properties_iff}, \lean{optimal_class}, \lean{optimal_lowerBound_iff}\\
+Thm.~\ref{thm:lattice} & \lean{mem_P_TM_iff_oneBit}, \lean{lattice_zero_infinity}, \lean{P_stat_eq_P_TM}, \lean{dimension_invariance}, \lean{SAT_not_mem_WCCD_iff}\\
+Thm.~\ref{thm:classes} & \lean{ObstructionGraph}: \lean{class_dichotomy}, \lean{edge_complete_classes}, \lean{edge_restricted}, \lean{uncharged_encoder_unsound}\\
+Thm.~\ref{thm:mesh} & \lean{GeometricConfinement}: \lean{frontier_subset_grid}, \lean{sep_le_mesh}, \lean{sep_le_mesh_real}\\
+Thm.~\ref{thm:vacuity} & \lean{growth_iff_of_poly_bound}, \lean{growthReal_iff_of_poly_bound}, \lean{mesh_poly_bound}, \lean{meshGrowth_iff}, \lean{meshGrowthReal_iff}, \lean{expanderGrowth_toReal}\\
+Thm.~\ref{thm:meshedges} & \lean{expanderGrowth_const_iff_vacuity}, \lean{expanderGrowthT_iff_vacuity}, \lean{expanderGrowth_SAT_exhaustive_false_vacuity}, \lean{mesh_class_decides_PARITY}, \lean{ObstructionGraph.edge_interface}\\
+Thm.~\ref{thm:cube} & \lean{CubeInterface}: \lean{PARITY_mem_P_TM}, \lean{PARITY_interface}, \lean{PARITY_no_threshold}, \lean{directed_add_twist}, \lean{bigInterface_large}, \lean{bigInterface_not_useful}, \lean{orderAtLeast_not_useful}, \lean{order_lower_bound_in_P}\\
+Thm.~\ref{thm:cubegrowth} & \lean{SAT_dense_directional}, \lean{cubeGrowth_SAT_dense}, \lean{cubeGrowth_PARITY}, \lean{cubeGrowth_not_separating}\\
+Thm.~\ref{thm:sweep} & \lean{LocalityBarrier}: \lean{energy_hybrid_le}, \lean{barrier_path}, \lean{grid_slab_card}, \lean{grid_barrier}, \lean{grid_slab_pow}\\
+Thm.~\ref{thm:complete} & \lean{complete_barrier}, \lean{completeCode_spread}, \lean{completeCode_witness}\\
+Thm.~\ref{thm:core} & \lean{ObligationCore.obligations_core}\\
+Thm.~\ref{thm:graph} & \lean{ObstructionGraph.obstruction_graph}\\
+\bottomrule
+\end{longtable}
+\end{center}
+\paragraph{History.} \lean{CubeInterface} and \lean{ObligationCore}: commit \lean{b8ee5ffc5819c1d21404fa7a2187847233de9bad} (10 December 2026, Phase XXXIV, pull request 147). \lean{RepresentationInvariance}, \lean{ResourceTransfer}, \lean{GeometricConfinement}, \lean{LocalityBarrier}, \lean{ObstructionGraph}: commit \lean{521c8ea3b6e16cfdafc5e75a3c8af8ef8aaaadf2} (10 December 2026, Phase XXXV, pull request 150). Source commit for this manuscript: \lean{962fadebfe5a969f2a6344e4f820da20fa9a63f3}.
+\paragraph{Verification record.} Lean 4 v4.23.0, Mathlib v4.23.0. Workflow ``PVNP Lean supporting theorems'', run 48685048068, success, at \lean{6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5} (the merge of pull request 150); the Lean trees of \lean{6e90865} and \lean{962fade} are identical. No Lean file was changed and no Lean build was rerun for this manuscript; \lean{verify.lean} prints the axioms of the cited declarations.
+
+\section{Provenance and AI-use declaration}
+\emph{Original research.} The physical lower-bound programme and obligations I-2, I-16, I-32 are from Parts I--III of the author's programme (original releases 7 May 2025, 26 November 2025, 1 December 2025 \cite{partI,partII,partIII}). \emph{Formalization.} Phase XXXIV and XXXV commits of 10 December 2026; the commits carry co-author trailers naming Anthropic Claude, and the commit history is the authoritative record. \emph{This manuscript.} Prepared 1 January 2027 from the unchanged Lean source with Anthropic Claude, used through Claude Code, which translated the formal proofs into prose, typeset the manuscript, drafted the literature comparison and checked statement fidelity. No new mathematical result was introduced. External review is pending.
+
+\begin{thebibliography}{99}
+\bibitem{aw} S.~Aaronson and A.~Wigderson, Algebrization: a new barrier in complexity theory, \emph{ACM Trans. Comput. Theory} 1 (2009), Art.~2.
+\bibitem{ab} S.~Arora and B.~Barak, \emph{Computational Complexity: A Modern Approach}, Cambridge University Press, 2009.
+\bibitem{bgs} T.~Baker, J.~Gill and R.~Solovay, Relativizations of the P $=?$ NP question, \emph{SIAM J. Comput.} 4 (1975), 431--442.
+\bibitem{bt} S.~Bravyi and B.~Terhal, A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes, \emph{New J. Phys.} 11 (2009), 043029.
+\bibitem{odonnell} R.~O'Donnell, \emph{Analysis of Boolean Functions}, Cambridge University Press, 2014.
+\bibitem{rr} A.~A.~Razborov and S.~Rudich, Natural proofs, \emph{J. Comput. System Sci.} 55 (1997), 24--35.
+\bibitem{partI} R.~J.~Reyes, Part I: curvature-bounded wave computation, original release 7 May 2025, doi:10.5281/zenodo.17743607.
+\bibitem{partII} R.~J.~Reyes, Part II: discrete WCC--Turing equivalence, original release 26 November 2025, doi:10.5281/zenodo.17732642.
+\bibitem{partIII} R.~J.~Reyes, Part III: classical complexity and curvature-bounded physical computation, original release 1 December 2025, doi:10.5281/zenodo.17783074.
+\bibitem{source} R.~J.~Reyes, PVNP Lean development, private repository \texttt{rickyjreyes/PVNP}, commit \lean{962fadebfe5a969f2a6344e4f820da20fa9a63f3}.
+\bibitem{inventory} R.~J.~Reyes, Manuscript--Lean inventory, \lean{pvnp/proofs/manuscript-lean-inventory.md}, in \cite{source}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+symbols.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\Sat}{\mathrm{SAT}_{\mathrm{dense}}}
+\newcommand{\VSat}{\mathrm{V}_{\mathrm{SAT}}}
+\newcommand{\PTM}{\mathrm{P}_{\mathrm{TM}}}
+\newcommand{\NPTM}{\mathrm{NP}_{\mathrm{TM}}}
+\newcommand{\ftime}{\mathrm{ftime}}
+\newcommand{\dtr}{\mathrm{dtrace}}
+\title{A Quadratic First-Answer Time Lower Bound for Dense CNF Satisfiability on Single-Tape Turing Machines}
+\author{Richard J. Reyes\\{\small Independent Researcher}\\{\small ORCID: \href{https://orcid.org/0009-0005-5975-8718}{0009-0005-5975-8718}}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conventional mathematical presentation of Lean~4--verified lower bounds for deciding satisfiability of CNF formulas, in a fixed dense bit encoding $\Sat$, on deterministic single-tape Turing machines. For every single-tape machine $M$ that correctly decides $\Sat$, with state set $\Lambda$ and $L_M=\lfloor\log_2(3|\Lambda|+1)\rfloor+1$, and for every $N_0$, there is a rejected input $x$ with $|x|\ge N_0$ on which $M$ needs at least $|x|^{2}/(384\,L_M)$ steps to give its first answer. Moreover, for every length budget $H$ beyond an explicit machine-dependent threshold there is a rejected input $x$ with $H/3<|x|\le H$ and first-answer time at least $H^{2}/(3456\,L_M)$. The inputs are dense encodings of CNF formulas built from a Boolean matrix difference problem; the proof is Hennie's crossing-sequence splicing combined with a double-counting bound over all cuts of a padding block. We also present the two earlier bounds of the same development, $(3ng+1)\ell\le 2T(3n(2n+g))$ for a split family and $(3ng+1)\ell\le2T(3n(2\cdot 2^{n}+g))$ for a set family, and three facts that fix the scope: the same input family has linear-size promise circuits; the verifier language $\VSat\in\PTM$ satisfies a quadratic crossing bound of the same form; and $\Sat\notin\PTM$, which would imply $\PTM\ne\NPTM$, is not established. All lower bounds are unconditional and hold for every correct single-tape decider.
+\end{abstract}
+\noindent\textbf{Keywords:} single-tape Turing machines, crossing sequences, lower bounds, satisfiability, communication complexity, Lean 4.\\
+\textbf{MSC 2020:} 68Q17, 68Q04, 03D10, 68V15.
+
+\section{Introduction}
+Single-tape Turing machines are the one uniform model in which quadratic time lower bounds for explicit languages have been known since the 1960s: Hennie \cite{hennie} introduced crossing sequences and proved quadratic lower bounds for recognizing palindromes, and the method was later organized through communication complexity \cite[Ch.~12]{kn}. The author's PVNP repository \cite{source} formalizes this method from the definition of a single-tape machine upward and applies it to the repository's CNF-satisfiability language $\Sat$. This paper presents those formal results in conventional form. No statement, hypothesis or constant has been changed; the Lean correspondence is listed in Appendix~\ref{app:lean} and audited hypothesis by hypothesis in the accompanying theorem-fidelity audit.
+
+\paragraph{Contribution.} Let $M$ range over single-tape machines and $L_M=\lfloor\log_2(|\Lambda\times\mathrm{Dir}|+1)\rfloor+1=\lfloor\log_2(3|\Lambda|+1)\rfloor+1$.
+\begin{enumerate}
+\item \emph{Splicing} (Theorem~\ref{thm:hennie}). If two inputs $u v$ and $u'v'$ with $|u|=|u'|\ge1$ produce the same crossing trace at the cut $|u|$ up to their first answers, then $u v'$ gets a first answer within the sum of the two times, equal to one of the two answers according to the parity of the trace length. Consequently, a decided language contains $uv'$ when it contains both, and excludes $uv'$ when it excludes both.
+\item \emph{Fooling-family bound} (Theorem~\ref{thm:fooling}). Injective decision traces at $G$ distinct cuts on a family of $F$ inputs force $G\ell\le2T_b$ whenever $2(|\Lambda\times\mathrm{Dir}|+1)^{\ell}\le F$ and every first answer occurs by time $T_b$.
+\item \emph{Three SAT families} (Theorems~\ref{thm:split}, \ref{thm:sets}, \ref{thm:matrix}). The split, set and matrix families give, respectively, $T(N)=\Omega(N^{3/2}/\log|\Lambda|)$, $T(N)=\Omega(N^2/(\log N\log|\Lambda|))$, and the per-input bound $|x|^2\le384\,L_M\,\ftime_M(x)$ on rejected inputs of unbounded length.
+\item \emph{Every budget} (Theorem~\ref{thm:budget}). For every $H\ge N(L_M+4)$ there is a rejected $x$ with $|x|\le H<3|x|$ and $H^2\le3456\,L_M\,\ftime_M(x)$; only correctness of $M$ on every input is assumed.
+\item \emph{Scope} (Theorems~\ref{thm:circuit}, \ref{thm:vsat}, Proposition~\ref{prop:cond}). The matrix family has promise circuits of size at most $1+4n2^n$; the polynomial-time language $\VSat$ has single-tape time $\Omega(N^2/\log|\Lambda|)$ by the same method; and $\Sat\notin\PTM$ implies $\PTM\ne\NPTM$ but is not proved.
+\end{enumerate}
+The quadratic bound of item~3 (\lean{CrossingSATMatrix.quadratic_arbitrarily_large}) removes the $\log N$ factor present in the set-family bound; the repository's top-level summaries still quote the set-family form, and the stronger statement is the one verified in Lean and presented here. All lower bounds are unconditional.
+
+\section{Prior work and the exact relation to it}
+\paragraph{Crossing sequences.} Hennie \cite{hennie} proved that one-tape off-line machines need quadratic time for palindrome-like languages, by showing that two inputs with equal crossing sequences at a boundary can be spliced. Theorem~\ref{thm:hennie} is Hennie's splicing lemma in a first-answer form: the Lean statement additionally bounds the time of the spliced run by $s_x+s_y$ and identifies its answer by the parity of the trace length, and it applies to machines that are not required to halt.
+\paragraph{Communication complexity.} Kushilevitz and Nisan \cite[Ch.~12]{kn} derive one-tape time lower bounds of order $n$ times the communication complexity of a two-party function laid out on the two sides of a padding block. The matrix family of Section~\ref{sec:matrix} follows this scheme: the two outer blocks encode sets $S,U$ of entries in a universe of $b=n2^n$ elements, satisfiability is $S\not\subseteq U$, the diagonal instances $(S,S)$ form a fooling set of size $2^{b}$, and the padding has length $\Theta(b)$. What the formal development adds is (i) a satisfiability encoding in which the padding and the information are both linear in the input length, so that no $\log N$ factor is lost, (ii) explicit constants ($384$, $3456$), (iii) first-answer semantics without a halting assumption, and (iv) a machine-checked proof from the definition of the machine. We have not located a published statement of a quadratic single-tape bound for a CNF-satisfiability encoding and make no priority claim for it; the technique is the classical one.
+\paragraph{Formal libraries.} CSLib Frontier \cite{cslib} proves a quadratic-over-logarithmic SAT lower bound (\lean{singleTape_sat_quadratic_log_lower}) under its own \lean{encCNF} encoding and decision convention. Here the quadratic result is for the specified dense representation and native first-answer machine. Direct equivalence of the encodings and models has not been established; this is not a claim of an unconditional improvement for CSLib's encoding. Priority relative to the full lower-bound literature remains unassessed.
+\paragraph{Barriers.} Crossing-sequence arguments bound single-tape time only. Theorem~\ref{thm:vsat} records, inside the development, that a polynomial-time language satisfies a bound of the same quadratic form, so the method cannot separate $\PTM$ from $\NPTM$.
+
+\section{Machine model and encoding}
+\begin{definition}[Single-tape machine]
+A machine $M$ has finite state set $\Lambda$, finite tape alphabet $\Gamma$ with blank, input map $\mathrm{inp}:\{0,1\}\to\Gamma$, start state, partial transition $\delta:\Lambda\times\Gamma\rightharpoonup\Lambda\times\Gamma\times\{L,S,R\}$, and flags $\mathrm{acc},\mathrm{rej}:\Lambda\to\{0,1\}$. A configuration is $(q,\text{tape}:\mathbb Z\to\Gamma,\text{head}\in\mathbb Z)$; one step applies $\delta$ (a configuration where $\delta$ is undefined is a fixed point). On input $x$ the tape holds $\mathrm{inp}(x_i)$ at cells $0,\dots,|x|-1$ and the head starts at $0$. The displayed answer at time $s$ is $\mathrm{out}_x(s)=\mathrm{true}$ if $\mathrm{acc}(q_s)$, else $\mathrm{false}$ if $\mathrm{rej}(q_s)$, else none. $M$ \emph{decides $L$ within $T$} if for every $x$ there is $s\le T(|x|)$ with $\mathrm{out}_x(s)=b\ne$ none, $\mathrm{out}_x(s')=$ none for $s'<s$, and $b=\mathrm{true}\iff x\in L$. $M$ is \emph{correct for $L$} if for every $x$ such an $s$ exists for some finite bound. The \emph{first-answer time} $\ftime_M(x)$ is the least $s$ with $\mathrm{out}_x(s)\ne$ none ($0$ if none exists).
+\end{definition}
+\begin{definition}[Crossing trace]
+For a cut $\kappa\in\mathbb Z$ (between cells $\kappa-1$ and $\kappa$), a step from configuration $c$ crosses right if $\mathrm{head}(c)<\kappa\le\mathrm{head}(\mathrm{next}(c))$ and left if $\kappa\le\mathrm{head}(c)$ and $\mathrm{head}(\mathrm{next}(c))<\kappa$; the event records the post-step state and the direction. The trace $\mathrm{trace}(\kappa,c,t)$ is the list of events in the first $t$ steps, and $\dtr_M(\kappa,x)=\mathrm{trace}(\kappa,\mathrm{init}(x),\ftime_M(x))$, a word over $\Lambda\times\mathrm{Dir}$.
+\end{definition}
+\begin{definition}[Dense CNF encoding]
+Literals, clauses and formulas are as usual (a literal $(v,s)$ is true under $a$ iff $a(v)=s$). For $n\ge1$, the clause $c$ is encoded by the $3n$ bits $[(j,1)\in c],[(j,0)\in c],[j+1=n]$ for $j<n$, and a formula by the concatenation of its clause codes. $\Sat$ is the set of words accepted by the repository's verified certificate checker with a witness no longer than the input; for every formula $F$ whose variables are below $n$, $\mathrm{enc}_n(F)\in\Sat\iff F$ is satisfiable (\lean{encDense_mem_SAT_iff}).
+\end{definition}
+
+\section{Splicing and double counting}
+\begin{theorem}[Splicing]\label{thm:hennie}
+Let $u,v,u',v'$ be words with $|u|=|u'|\ge1$. Suppose $\mathrm{out}_{uv}(s_x)=b_x$ with no earlier answer, $\mathrm{out}_{u'v'}(s_y)=b_y$ with no earlier answer, and $\mathrm{trace}(|u|,\mathrm{init}(uv),s_x)=\mathrm{trace}(|u|,\mathrm{init}(u'v'),s_y)$. Then there is $s_z\le s_x+s_y$ such that $uv'$ has no answer before $s_z$ and $\mathrm{out}_{uv'}(s_z)=b_x$ if the common trace has even length and $b_y$ otherwise.
+\end{theorem}
+\begin{proof}[Proof sketch of the formal proof]
+The run on $uv'$ is assembled from the left-side segments of the run on $uv$ and the right-side segments of the run on $u'v'$. Both runs start on the left of the cut (head at $0<|u|$). Between consecutive crossings each run stays on one side, where its behaviour depends only on the state at entry and on the tape contents of that side; the tape content on the left in the run on $uv'$ coincides with that in the run on $uv$, and on the right with that in the run on $u'v'$, because the common trace hands over the same state at each crossing. By induction over the crossings, the run on $uv'$ follows the $uv$-run while on the left and the $u'v'$-run while on the right, spending at most the time of the corresponding segments. After the last crossing the run is on the left if the number of crossings is even and on the right otherwise, and it meets the first answer of the corresponding run, with no answer earlier since neither run answered earlier. The Lean proof \lean{CrossingHennie.splice_core} formalizes exactly this induction.
+\end{proof}
+\begin{corollary}[Acceptance and rejection splicing]\label{cor:splice}
+If $M$ decides $L$ within some $T$, and in Theorem~\ref{thm:hennie} both answers are true, then $uv'\in L$; if both are false, then $uv'\notin L$.
+\end{corollary}
+\begin{proof}
+The spliced run gives a first answer, equal to the common value; since $M$ decides $L$, its first answer on $uv'$ is the membership bit.
+\end{proof}
+\begin{lemma}[Crossings per step]\label{lem:count}
+For every finite set $S$ of cuts, every configuration $c$ and every $t$, $\sum_{\kappa\in S}|\mathrm{trace}(\kappa,c,t)|\le t$.
+\end{lemma}
+\begin{proof}
+The head moves by at most one cell per step, so each step crosses at most one cut.
+\end{proof}
+\begin{theorem}[Fooling-family bound]\label{thm:fooling}
+Let $(x_i)_{i\in I}$ be a finite family of inputs, $\mathrm{cut}:\mathbb N\to\mathbb Z$ injective, and $G,T_b,\ell\in\mathbb N$. If $\ftime_M(x_i)\le T_b$ for all $i$, the map $i\mapsto\dtr_M(\mathrm{cut}(j),x_i)$ is injective for each $j<G$, and $2(|\Lambda\times\mathrm{Dir}|+1)^{\ell}\le|I|$, then $G\ell\le2T_b$.
+\end{theorem}
+\begin{proof}
+Let $C=|\Lambda\times\mathrm{Dir}|$, $F=|I|$, $f(i,j)=|\dtr_M(\mathrm{cut}(j),x_i)|$. By Lemma~\ref{lem:count} and injectivity of $\mathrm{cut}$, $\sum_{j<G}f(i,j)\le\ftime_M(x_i)\le T_b$ for each $i$. Fix $j<G$. Traces of length $<\ell$ are determined by their padded form in $(\Lambda\times\mathrm{Dir}\cup\{\bot\})^{\ell}$, so by injectivity at most $(C+1)^{\ell}$ indices have $f(i,j)<\ell$; the others contribute at least $\ell$ each. Hence $\ell F\le\ell(C+1)^{\ell}+\sum_if(i,j)$. Summing over $j<G$ and exchanging sums, $G\ell F\le G\ell(C+1)^{\ell}+FT_b$. Since $2(C+1)^{\ell}\le F$, this gives $G\ell F\le\frac12G\ell F+FT_b$, so $G\ell\le2T_b$.
+\end{proof}
+
+\section{The split and set families}
+\begin{theorem}[Split family]\label{thm:split}
+If $M$ decides $\Sat$ within $T$, then for all $n\ge1$, $g$, $\ell$ with $2(|\Lambda\times\mathrm{Dir}|+1)^{\ell}\le2^{n}$,
+\[(3ng+1)\,\ell\le2\,T\big(3n(2n+g)\big).\]
+In particular $(3n^2+1)\lfloor(n-1)/L_M\rfloor\le2T(9n^2)$ for $n\ge1$, and for every $C$ there is $N$ with $CN<T(N)$.
+\end{theorem}
+\begin{proof}
+For $a,b\in\{0,1\}^n$ the formula $\mathrm{split}(n,g,a,b)$ over $z_0,\dots,z_{n-1}$ has an $a$-block ($z_i\lor z_i\lor z_i$ if $a_i=1$, a tautology otherwise), $g$ padding tautologies and a $b$-block ($\lnot z_i\lor\lnot z_i\lor\lnot z_i$ if $b_i=1$, a tautology otherwise); it is satisfiable iff $a\cap b=\emptyset$, and its encoding has the $a$-block in the first $3n^2$ cells, $3ng$ padding cells, then the $b$-block, total length $3n(2n+g)$. The diagonal instances $(a,\lnot a)$ are accepted, and for $a\ne a'$ one of the crossed instances $(a,\lnot a')$, $(a',\lnot a)$ is rejected. By Corollary~\ref{cor:splice}, at each of the $3ng+1$ cuts in the padding the decision traces are injective on the $2^{n}$ diagonal instances (\lean{dtrace_injective}). Theorem~\ref{thm:fooling} gives the bound. The special case takes $g=n$ and $\ell=\lfloor(n-1)/L_M\rfloor$, for which $(C+1)<2^{L_M}$ gives $2(C+1)^{\ell}\le2^{L_M\ell+1}\le2^{n}$. The linear-time statement follows by choosing $n=L_M(6C+6)+1$.
+\end{proof}
+\begin{theorem}[Set family]\label{thm:sets}
+If $M$ decides $\Sat$ within $T$, then for all $n\ge1$, $g$, $\ell$ with $2(|\Lambda\times\mathrm{Dir}|+1)^{\ell}\le2^{2^n}$,
+\[(3ng+1)\,\ell\le2\,T\big(3n(2\cdot2^n+g)\big),\qquad\text{and}\qquad (3n2^n+1)\Big\lfloor\frac{2^n-1}{L_M}\Big\rfloor\le2\,T(9n2^n).\]
+\end{theorem}
+\begin{proof}
+For $S,S'\subseteq\{0,1\}^n$ the formula $\mathrm{setF}(n,g,S,S')$ has a first block excluding every point outside $S$ (one clause of width $n$ per point, a tautology for points of $S$), $g$ padding tautologies, and a last block excluding every point of $S'$; it is satisfiable iff $S\not\subseteq S'$, and its encoding has length $3n(2\cdot2^n+g)$. Diagonal instances $(S,S)$ are rejected. If two diagonal instances have equal decision traces at a padding cut, rejection splicing (Corollary~\ref{cor:splice}) shows $(S,S')$ is rejected, i.e.\ $S\subseteq S'$, and symmetrically; so traces are injective on the $2^{2^n}$ diagonal instances at each of $3ng+1$ cuts. Theorem~\ref{thm:fooling} gives the first bound; the second takes $g=2^n$, $\ell=\lfloor(2^n-1)/L_M\rfloor$.
+\end{proof}
+\begin{remark}
+With $N=9n2^n$ the second bound reads $T(N)\ge(3n2^n+1)\lfloor(2^n-1)/L_M\rfloor/2$, i.e.\ $T(N)=\Omega(N^2/(\log N\cdot\log|\Lambda|))$. The module documentation observes that crossing-sequence counting cannot certify more than $O(N^2)$ single-tape steps (at most $N+1$ cuts and at most $N$ forced crossings per cut); this is documentation, not a Lean theorem.
+\end{remark}
+
+\section{The matrix family and the quadratic bound}\label{sec:matrix}
+Let $n\ge1$, $\mathrm{Pt}_n=\{0,1\}^n$, and let an \emph{entry} be a pair $(p,j)\in\mathrm{Pt}_n\times\{0,\dots,n-1\}$; a \emph{matrix} is a set of entries. There are $2^{n2^n}$ matrices. Use variables $z_0,\dots,z_{n-1}$ (a row address) and $v_0,\dots,v_{n-1}$ (column marks, variable indices $n,\dots,2n-1$). For a point $p$ and a mark set $\mu\subseteq\{0,\dots,n-1\}$ the row clause is $(z\ne p)\lor\bigvee_{j\in\mu}v_j$, where $z\ne p$ is the width-$n$ clause $\bigvee_i(z_i\ne p_i)$. Define
+\begin{itemize}
+\item $\mathrm{block}(S,1)$: for each $p$ (in a fixed enumeration), the row clause with $\mu=\{j:(p,j)\in S\}$;
+\item $\mathrm{mid}_n$: for each ordered pair $(i,j)$ the clause $\lnot v_i\lor\lnot v_j$ if $i\ne j$ and a tautology if $i=j$, followed by $2^n$ padding tautologies;
+\item $\mathrm{block}(U,0)$: for each $p$, the row clause with $\mu=\{j:(p,j)\notin U\}$;
+\end{itemize}
+and $\mathrm{inst}(S,U)=\mathrm{enc}_{2n}(\mathrm{block}(S,1)\,\mathrm{mid}_n\,\mathrm{block}(U,0))$. Put $A_n=6n2^n$, $G_n=6n(n^2+2^n)$, $N_n=2A_n+G_n$.
+\begin{lemma}[Semantics and layout]\label{lem:matrix}
+$\mathrm{inst}(S,U)\in\Sat$ iff some entry of $S$ is not in $U$. In particular $\mathrm{inst}(S,S)\notin\Sat$. Each outer block occupies $A_n$ bits, the middle $G_n$ bits, and $|\mathrm{inst}(S,U)|=N_n$.
+\end{lemma}
+\begin{proof}
+If $w$ satisfies the formula, let $p=(w(z_0),\dots,w(z_{n-1}))$. The row clauses for $p$ in the outer blocks give $j$ with $(p,j)\in S$, $w(v_j)=1$ and $j'$ with $(p,j')\notin U$, $w(v_{j'})=1$; the middle block forces $j=j'$. Conversely, if $(p,j)\in S\setminus U$, set $z=p$, $v_j=1$ and all other marks $0$: row clauses for $q\ne p$ hold through $z\ne q$, the two row clauses for $p$ hold through $v_j$, and exclusivity holds. Lengths: each clause has $3\cdot2n$ bits; the outer blocks have $2^n$ clauses, the middle $n^2+2^n$. Variables are below $2n$, so $\mathrm{enc}_{2n}$ is faithful.
+\end{proof}
+\begin{theorem}[Matrix bound]\label{thm:matrix}
+Let $M$ decide $\Sat$ within some $T$.
+\begin{enumerate}
+\item For $n\ge1$ and $\ell$ with $2(|\Lambda\times\mathrm{Dir}|+1)^{\ell}\le2^{n2^n}$: $(G_n+1)\,\ell\le2\,T(N_n)$.
+\item For $n\ge4$ with $L_M<n2^n$ there is a matrix $S$ with $N_n^2\le384\,L_M\,\ftime_M(\mathrm{inst}(S,S))$.
+\item For every $N_0$ there is $x$ with $N_0\le|x|$, $x\notin\Sat$ and $|x|^2\le384\,L_M\,\ftime_M(x)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) If the decision traces of $\mathrm{inst}(S,S)$ and $\mathrm{inst}(U,U)$ agree at the cut $A_n+j$ with $j\le G_n$, split both words at that cut; both are rejected, so by rejection splicing $\mathrm{inst}(S,U)$ is rejected, i.e.\ $S\subseteq U$ (Lemma~\ref{lem:matrix}); by symmetry $S=U$. So traces are injective at the $G_n+1$ cuts $A_n+j$, $j\le G_n$, on $2^{n2^n}$ rejected inputs of length $N_n$ whose first answers occur by $T(N_n)$. Apply Theorem~\ref{thm:fooling}.
+
+(2) Let $b=n2^n$, $L=L_M$, $\ell=\lfloor(b-1)/L\rfloor$. Since $L<b$, $\ell\ge1$ and $b\le2L\ell$. As $|\Lambda\times\mathrm{Dir}|+1<2^{L}$, $2(|\Lambda\times\mathrm{Dir}|+1)^{\ell}\le2^{L\ell+1}\le2^{b}$. Choose $S$ maximizing $\ftime_M(\mathrm{inst}(S,S))$; the counting of (1) with $T_b=\ftime_M(\mathrm{inst}(S,S))$ gives $(G_n+1)\ell\le2\,\ftime_M(\mathrm{inst}(S,S))$. For $n\ge4$, $n^2\le2^n$, hence $N_n=18n2^n+6n^3\le24b$ and $G_n+1\ge6b$, so $3b\ell\le\ftime_M(\mathrm{inst}(S,S))$. Therefore $N_n^2\le576b^2\le1152\,Lb\ell\le384\,L\,\ftime_M(\mathrm{inst}(S,S))$.
+
+(3) Take $n=N_0+L_M+4$; then $n\ge4$, $L_M<n\le n2^n$, and $N_n\ge n\ge N_0$. Apply (2) and Lemma~\ref{lem:matrix}.
+\end{proof}
+Part (3) says: every correct single-tape decider of $\Sat$ spends at least $|x|^2/(384L_M)$ steps before its first answer on rejected inputs $x$ of unbounded length. In particular its worst-case time satisfies $T(N)\ge N^2/(384\,L_M)$ for infinitely many $N$, with no $\log N$ loss.
+
+\begin{theorem}[Every budget]\label{thm:budget}
+Let $M$ be correct for $\Sat$ \textup{(}every input gets a correct first answer at some finite time\textup{)}. For every $H\ge N_{L_M+4}$ there is $x$ with $|x|\le H<3|x|$, $x\notin\Sat$ and $H^2\le3456\,L_M\,\ftime_M(x)$.
+\end{theorem}
+\begin{proof}
+For each length the finitely many first-answer times are bounded, so $M$ decides $\Sat$ within the pointwise bound $T(n)=\max_{|x|=n}\ftime_M(x)$. Let $n$ be the largest $j\le H$ with $N_j\le H$; then $n\ge L_M+4$ and $H<N_{n+1}\le3N_n$ (a direct estimate for $n\ge4$). Theorem~\ref{thm:matrix}(2) gives $S$ with $N_n^2\le384L_M\ftime_M(\mathrm{inst}(S,S))$; take $x=\mathrm{inst}(S,S)$, so $|x|=N_n\le H<3|x|$ and $H^2\le9N_n^2\le3456\,L_M\,\ftime_M(x)$.
+\end{proof}
+
+\section{Scope}
+\begin{theorem}[Promise circuits]\label{thm:circuit}
+For $n\ge1$ there is a single-layer Boolean circuit $C$ on $N_n$ inputs of size at most $1+4n2^n$ such that for all matrices $S,U$ and all $x$ with $x=\mathrm{inst}(S,U)$: $C(x)=1\iff x\in\Sat$.
+\end{theorem}
+\begin{proof}
+For each entry $e=(p,j)$ there is a fixed position $k_e<A_n$ in each outer block whose bit is $[e\in S]$ in the first block and $[e\notin U]$ in the last block (the literal-presence bit of $v_j$ in the row clause of $p$). The circuit is $\bigvee_e(x_{k_e}\land x_{A_n+G_n+k_e})$, which by Lemma~\ref{lem:matrix} computes membership on the promise.
+\end{proof}
+\begin{theorem}[The method does not separate]\label{thm:vsat}
+The verifier language $\VSat=\{\mathrm{pair}(x,w):\text{the checker accepts }x\text{ with witness }w\}$ is decided by a single-tape machine within $2(N+3)^2$ steps, so $\VSat\in\PTM$; and every single-tape $M$ deciding $\VSat$ within $T$ satisfies $(6n+1)\lfloor(n-1)/L_M\rfloor\le2T(13n+1)$ for all $n\ge1$. Consequently the property ``every single-tape decider within $T$ satisfies $(6n+1)\lfloor(n-1)/L_M\rfloor\le2T(13n+1)$ for all $n\ge1$'' holds for a language of $\PTM$ and is not separating.
+\end{theorem}
+\begin{proof}[Source]
+\lean{SATV.satTM_decides}, \lean{VerifierCrossing.vsat_time_lower_bound_sq}, \lean{LowerBoundFramework.crossing_not_separating}: the family is the formula ``exclude the point $a$'' with one padding tautology, paired with witness $b$; it is accepted iff $b\ne a$, the diagonal $b=a$ is rejected, and rejection splicing makes traces injective on the $2^n$ diagonal instances.
+\end{proof}
+\begin{proposition}[Conditional implication]\label{prop:cond}
+Let $\mathrm{SATLowerBound}$ be the statement $\Sat\notin\PTM$. Then $\mathrm{SATLowerBound}\Rightarrow\PTM\ne\NPTM$. $\mathrm{SATLowerBound}$ is not proved in the repository and is not claimed here.
+\end{proposition}
+\begin{proof}
+$\Sat\in\NPTM$ (\lean{SATV.SAT_dense_mem_NP_TM}); if $\PTM=\NPTM$ then $\Sat\in\PTM$.
+\end{proof}
+Theorems~\ref{thm:matrix} and \ref{thm:budget} are fixed-polynomial lower bounds for the single-tape model. Theorem~\ref{thm:vsat} shows that the same quadratic form is met by a polynomial-time language, and Theorem~\ref{thm:circuit} that the hard family is easy for circuits under the promise.
+
+\appendix
+\section{Formal verification}\label{app:lean}
+Declarations and files (all under \lean{lean/PVNP/}):
+\begin{center}\small
+\begin{longtable}{p{0.2\textwidth}p{0.72\textwidth}}
+\toprule
+Manuscript & Lean declaration(s)\\
+\midrule
+Definitions & \lean{Discrete.TM}, \lean{TM.Decides}, \lean{CrossingTrace.trace}, \lean{CrossingSAT.ftime}, \lean{CrossingSAT.dtrace}, \lean{SATV.encDense}, \lean{SATV.encDense_mem_SAT_iff}, \lean{SATTarget.Correct}\\
+Thm.~\ref{thm:hennie}, Cor.~\ref{cor:splice} & \lean{CrossingHennie.hennie}, \lean{CrossingHennie.splice_mem}, \lean{CrossingSATSets.splice_nmem}, \lean{CrossingSATSets.decides_false}\\
+Lemma~\ref{lem:count} & \lean{CrossingSAT.sum_trace_length_le}\\
+Thm.~\ref{thm:fooling} & \lean{CrossingSATSets.fooling_time_bound}\\
+Thm.~\ref{thm:split} & \lean{CrossingSAT.encSplit_mem_iff}, \lean{CrossingSAT.dtrace_injective}, \lean{CrossingSAT.sat_time_lower_bound}, \lean{CrossingSAT.sat_time_lower_bound_sq}, \lean{CrossingSAT.sat_not_linear_time}\\
+Thm.~\ref{thm:sets} & \lean{CrossingSATSets.encSet_mem_iff}, \lean{CrossingSATSets.dtraceSet_injective}, \lean{CrossingSATSets.sat_time_lower_bound_sets}, \lean{CrossingSATSets.sat_time_lower_bound_near_sq}\\
+Lemma~\ref{lem:matrix} & \lean{CrossingSATMatrix.instanceWord_mem}, \lean{CrossingSATMatrix.word_length}\\
+Thm.~\ref{thm:matrix} & \lean{CrossingSATMatrix.matrix_time}, \lean{CrossingSATMatrix.quadratic_diagonal}, \lean{CrossingSATMatrix.quadratic_arbitrarily_large}\\
+Thm.~\ref{thm:budget} & \lean{CrossingSATMatrix.quadratic_every_budget} (\lean{QuadraticHorizon.lean})\\
+Thm.~\ref{thm:circuit} & \lean{CrossingSATMatrix.matrix_promise_circuit}\\
+Thm.~\ref{thm:vsat} & \lean{SATV.satTM_decides}, \lean{SATV.V_SAT_mem_P_TM}, \lean{VerifierCrossing.vsat_time_lower_bound_sq}, \lean{LowerBoundFramework.crossing_not_separating}\\
+Prop.~\ref{prop:cond} & \lean{CrossingSAT.SATLowerBound}, \lean{CrossingSAT.P_ne_NP_of_satLowerBound}\\
+\bottomrule
+\end{longtable}
+\end{center}
+\paragraph{History.} Crossing traces: commit \lean{8e12b77} (5 November 2026, Phase VII). Splicing, split family and set family: commits \lean{0ad8dc8493e812b931baecc0ee9ed500fd995cb2} and \lean{f6a42d0e16df89b8a4ede3ac420c75c684fd819c} (6 November 2026, Phase VIII). Matrix family: commit \lean{03aa90d1029f851ed2e3805d630761ae7776b1d1} (5 November 2026, authored by the repository owner). Every-budget form: commit \lean{88d789a} (6 November 2026, Phase XI). Verifier comparison: commits \lean{eaf8fa0} (Phase IX) and \lean{1c8cca9} (1 December 2026). Source commit for this manuscript: \lean{962fadebfe5a969f2a6344e4f820da20fa9a63f3}.
+\paragraph{Verification record.} Lean 4 v4.23.0, Mathlib v4.23.0. Workflow ``PVNP Lean supporting theorems'', run 48685048068, success, at \lean{6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5}; the Lean trees of \lean{6e90865} and \lean{962fade} are identical. The workflow builds the library and runs the axiom audit, which includes every declaration listed here. No Lean file was changed and no Lean build was rerun for this manuscript; \lean{verify.lean} prints the axioms of the cited declarations.
+
+\section{Provenance and AI-use declaration}
+\emph{Original research.} The single-tape SAT lower-bound programme belongs to the author's PVNP project (Part~I, originally released 7 May 2025 \cite{partI}; Part~II, 26 November 2025 \cite{partII}). \emph{Formalization.} Dates and commits are listed above; several formalization commits carry co-author trailers naming Anthropic Claude, and the matrix-family commit is authored by the repository owner; the commit history is the authoritative record. \emph{This manuscript.} Prepared 1 January 2027 from the unchanged Lean source with Anthropic Claude, used through Claude Code, which translated the formal proofs into prose, typeset the manuscript, drafted the literature comparison and checked statement fidelity. OpenAI ChatGPT assisted with the complementary CSLib literature comparison and the consolidation of the two manuscript drafts. No new mathematical result was introduced. External review is pending.
+
+\begin{thebibliography}{99}
+\bibitem{cslib} CSLib Frontier, \emph{Computability.Complexity.Problems.SAT.SingleTape}, online Lean documentation, theorem \lean{singleTape_sat_quadratic_log_lower}. \url{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Complexity/Problems/SAT/SingleTape.html}.
+\bibitem{hennie} F.~C.~Hennie, One-tape, off-line Turing machine computations, \emph{Information and Control} 8 (1965), 553--578.
+\bibitem{kn} E.~Kushilevitz and N.~Nisan, \emph{Communication Complexity}, Cambridge University Press, 1997.
+\bibitem{partI} R.~J.~Reyes, Part I: curvature-bounded wave computation, original release 7 May 2025, doi:10.5281/zenodo.17743607.
+\bibitem{partII} R.~J.~Reyes, Part II: discrete WCC--Turing equivalence, original release 26 November 2025, doi:10.5281/zenodo.17732642.
+\bibitem{source} R.~J.~Reyes, PVNP Lean development, private repository \texttt{rickyjreyes/PVNP}, commit \lean{962fadebfe5a969f2a6344e4f820da20fa9a63f3}.
+\end{thebibliography}
+\end{document}
