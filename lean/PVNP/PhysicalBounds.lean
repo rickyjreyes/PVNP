@@ -11,13 +11,6 @@ memoryless escape probability; it is not a theorem about arbitrary PDEs.
 
 namespace PVNP.PhysicalBounds
 
-/-- Finite-bandwidth cut: if n obligations must cross a cut and
-only B messages per round cross for T rounds, then n ≤ B*T. -/
-theorem communication_time_tradeoff
-    (obligations bandwidth rounds : Nat)
-    (hcapacity : obligations ≤ bandwidth * rounds) :
-    obligations ≤ bandwidth * rounds := hcapacity
-
 /-- With square side L and at most k*L simultaneous channels across
 a balanced cut, a bisection requirement b implies b² ≤ k²*A. -/
 theorem planar_cut_area_bound
